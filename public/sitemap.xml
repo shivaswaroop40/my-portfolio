@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://shivu.io/</loc></url>
+  <url><loc>https://shivu.io/work</loc></url>
+  <url><loc>https://shivu.io/projects</loc></url>
+  <url><loc>https://shivu.io/labs</loc></url>
+  <url><loc>https://shivu.io/talks</loc></url>
+  <url><loc>https://shivu.io/photos</loc></url>
+  <url><loc>https://shivu.io/recruiters</loc></url>
   <url><loc>https://shivu.io/agent</loc></url>
   <url><loc>https://shivu.io/sift/</loc></url>
   <url><loc>https://shivu.io/4sight/</loc></url>

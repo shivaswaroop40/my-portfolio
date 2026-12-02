@@ -59,8 +59,19 @@ async function proxyPages(request, url, base) {
 const AGENT_UA =
   /\b(bot|crawler|spider|crawling|gptbot|chatgpt|oai-searchbot|claudebot|claude-web|claude-user|anthropic|perplexity|google-extended|geminibot|cohere|ccbot|bytespider|amazonbot|applebot|duckassistbot|meta-external|mistralai|youbot|phindbot|exabot|curl|wget|httpie|python-requests|python-urllib|aiohttp|httpx|go-http-client|node-fetch|undici|axios|libwww|okhttp|java\/|ruby|lua-resty)\b/i;
 
+// Search engines and link-preview fetchers index or unfurl the real page, so
+// they get HTML even though they are bots.
+const HTML_BOT_UA =
+  /\b(googlebot|google-inspectiontool|bingbot|duckduckbot|yandexbot|baiduspider|slurp|linkedinbot|slackbot|twitterbot|facebookexternalhit|facebot|whatsapp|discordbot|telegrambot|pinterestbot|redditbot|mastodon|bluesky|ia_archiver|archive\.org_bot)\b/i;
+const HTML_BOT_CATEGORIES = new Set([
+  'Search Engine Crawler', 'Search Engine Optimization', 'Page Preview', 'Archiver',
+]);
+
 // Paths that make sense to answer with the markdown mirror.
-const PAGE_PATHS = new Set(['/', '/index.html', '/agent', '/agent/']);
+const PAGE_PATHS = new Set([
+  '/', '/index.html', '/agent', '/agent/',
+  '/work', '/projects', '/labs', '/talks', '/photos', '/recruiters',
+]);
 
 function wantsMarkdown(request, url) {
   if (url.searchParams.get('format') === 'md') return true;
@@ -70,10 +81,11 @@ function wantsMarkdown(request, url) {
   // A client that explicitly prefers markdown/plain over html.
   if (/text\/(markdown|plain)/i.test(accept) && !/text\/html/i.test(accept)) return true;
 
-  const cfCategory = request.cf && request.cf.verifiedBotCategory;
-  if (cfCategory && cfCategory !== 'Search Engine Optimization') return true;
-
   const ua = request.headers.get('user-agent') || '';
+  const cfCategory = request.cf && request.cf.verifiedBotCategory;
+  if (HTML_BOT_CATEGORIES.has(cfCategory) || HTML_BOT_UA.test(ua)) return false;
+  if (cfCategory) return true;
+
   if (ua === '' || AGENT_UA.test(ua)) return true;
 
   return false;

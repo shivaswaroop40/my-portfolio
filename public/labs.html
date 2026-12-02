@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labs and open source · Shiva Swaroop N K</title>
+    <meta name="description" content="Open source work and the hands-on Kubernetes challenges and tutorials Shiva Swaroop N K has written for iximiuz Labs.">
+    <link rel="canonical" href="https://shivu.io/labs">
+    <meta name="theme-color" content="#1A1C2C">
+    <meta property="og:title" content="Labs and open source · Shiva Swaroop N K">
+    <meta property="og:description" content="Open source work and the hands-on Kubernetes challenges and tutorials Shiva Swaroop N K has written for iximiuz Labs.">
+    <meta property="og:url" content="https://shivu.io/labs">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://shivu.io/assets/profile.png">
+    <meta property="og:image:alt" content="Portrait of Shiva Swaroop N K">
+    <meta property="og:site_name" content="Shiva Swaroop N K">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@podsandkapi">
+    <meta name="twitter:creator" content="@podsandkapi">
+    <meta name="twitter:title" content="Labs and open source · Shiva Swaroop N K">
+    <meta name="twitter:description" content="Open source work and the hands-on Kubernetes challenges and tutorials Shiva Swaroop N K has written for iximiuz Labs.">
+    <meta name="twitter:image" content="https://shivu.io/assets/profile.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+    <link rel="alternate" type="text/markdown" href="/agent.md" title="Markdown version for agents">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="page-head">
+        <a class="brand" href="/">Shiva Swaroop N K</a>
+    </header>
+
+    <nav class="section-nav" aria-label="Site">
+        <ul>
+            <li><a href="/">Cluster</a></li>
+            <li><a href="/work">Work</a></li>
+            <li><a href="/projects">Projects</a></li>
+            <li><a href="/labs" aria-current="page">Labs</a></li>
+            <li><a href="/talks">Talks</a></li>
+            <li><a href="/photos">Photos</a></li>
+            <li><a href="/recruiters">For recruiters</a></li>
+            <li><a href="/#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="page">
+        <main id="main">
+            <section class="section" id="oss" aria-labelledby="oss-heading">
+                <h1 class="section-title" id="oss-heading">Open source</h1>
+                <p class="section-note">
+                    Everything I build in the open lives on
+                    <a href="https://github.com/shivaswaroop40" target="_blank" rel="noopener noreferrer">GitHub</a>.
+                    The one I keep coming back to is
+                    <a href="https://github.com/shivaswaroop40/containerImages" target="_blank" rel="noopener noreferrer">containerImages</a>:
+                    multi-arch builds to GHCR, Cosign signatures, Trivy scans, SBOMs, and a
+                    Kyverno policy that turns away anything unsigned at the cluster door.
+                    It started as the demo for my supply-chain talk and became the pipeline
+                    I actually use.
+                </p>
+            </section>
+
+            <section class="section" id="practice" aria-labelledby="practice-heading">
+                <h2 class="section-title" id="practice-heading">Challenges &amp; tutorials I've built</h2>
+                <p class="section-note">
+                    I author hands-on challenges and tutorials on
+                    <a href="https://labs.iximiuz.com/a/shiva-swaroop" target="_blank" rel="noopener noreferrer">iximiuz Labs</a>:
+                    real VMs, real broken clusters, no multiple choice. Solving other
+                    people's is fun; writing one that breaks in exactly the right way is
+                    the harder puzzle.
+                </p>
+
+                <p class="section-note">
+                    The two newest are tutorials: build the thing one layer at a time and
+                    watch what Kubernetes does with it.
+                </p>
+                <article class="entry">
+                    <div class="entry-head">
+                        <h3><a href="https://labs.iximiuz.com/tutorials/build-a-kubernetes-operator-from-scratch-a6eecb2c" target="_blank" rel="noopener noreferrer">How Kubernetes Operators Work: Building a Controller From Scratch</a></h3>
+                        <p class="entry-period">Tutorial</p>
+                    </div>
+                    <p>
+                        An operator for a small Pet API, first as a 15-line bash loop and then
+                        as a Go controller with controller-runtime. Every Pet gets a Pod, gets
+                        hungry as time passes, and runs away if nobody feeds it. The reconcile
+                        loop shows itself along the way.
+                    </p>
+                    <ul class="tags"><li>Kubernetes</li><li>operators</li><li>Go</li><li>controller-runtime</li></ul>
+                </article>
+                <article class="entry">
+                    <div class="entry-head">
+                        <h3><a href="https://labs.iximiuz.com/tutorials/open-a-kubernetes-zoo-9ad54ae8" target="_blank" rel="noopener noreferrer">How Kubernetes CRDs Work: Designing a Validated API From Scratch</a></h3>
+                        <p class="entry-period">Tutorial</p>
+                    </div>
+                    <p>
+                        A CustomResourceDefinition for the same Pet API, one layer at a time.
+                        By the end the API server rejects invalid Pets, fills in defaults, keeps
+                        status separate and prints useful columns. No controller, no code.
+                    </p>
+                    <ul class="tags"><li>Kubernetes</li><li>CRDs</li><li>OpenAPI schema</li><li>API server</li></ul>
+                </article>
+                <article class="entry">
+                    <div class="entry-head">
+                        <h3><a href="https://labs.iximiuz.com/challenges/CKA-Practice-Migrate-an-Ingress-to-Gateway-API-c29893bc" target="_blank" rel="noopener noreferrer">CKA Practice: Migrate an Ingress to Gateway API</a></h3>
+                        <p class="entry-period">Challenge · medium</p>
+                    </div>
+                    <p>
+                        An app served over HTTPS by ingress-nginx has to move to Gateway API
+                        with zero downtime: stand up a Gateway and HTTPRoute on staging,
+                        verify traffic, flip production over, then retire the Ingress.
+                    </p>
+                    <ul class="tags"><li>Kubernetes</li><li>Gateway API</li><li>Ingress</li><li>CKA</li></ul>
+                </article>
+                <article class="entry">
+                    <div class="entry-head">
+                        <h3><a href="https://labs.iximiuz.com/challenges/per-pod-mtls-with-podcertificaterequest-144fe512" target="_blank" rel="noopener noreferrer">Issue Per-Pod mTLS Certificates with PodCertificateRequest</a></h3>
+                        <p class="entry-period">Challenge · medium</p>
+                    </div>
+                    <p>
+                        Kubernetes 1.37 can hand every pod its own short-lived X.509 identity,
+                        no mesh and no sidecar. The API issues nothing without a signer,
+                        though, and a request nobody answers waits forever. Get a stalled
+                        workload its certificates and make the server enforce mutual TLS.
+                    </p>
+                    <ul class="tags"><li>Kubernetes</li><li>mTLS</li><li>PKI</li><li>workload identity</li></ul>
+                </article>
+                <article class="entry">
+                    <div class="entry-head">
+                        <h3><a href="https://labs.iximiuz.com/challenges/cka-practice-renew-control-plane-certificates-94a449de" target="_blank" rel="noopener noreferrer">CKA Practice: Renew Expiring Control Plane Certificates</a></h3>
+                        <p class="entry-period">Challenge · medium</p>
+                    </div>
+                    <p>
+                        kubectl is dead: the kube-apiserver certificate expired and the
+                        control plane went with it, while the workload quietly keeps serving.
+                        Diagnose the expiry offline, renew, and prove the cluster recovered.
+                    </p>
+                    <ul class="tags"><li>Kubernetes</li><li>kubeadm</li><li>certificates</li><li>CKA</li></ul>
+                </article>
+                <article class="entry">
+                    <div class="entry-head">
+                        <h3><a href="https://labs.iximiuz.com/challenges/recover-broken-apiserver-static-pod-b8e1a53b" target="_blank" rel="noopener noreferrer">CKA Practice: Recover a Broken Static Control-Plane Pod</a></h3>
+                        <p class="entry-period">Challenge · medium</p>
+                    </div>
+                    <p>
+                        Every kubectl command fails and the usual tools tell you nothing,
+                        because the thing that answers them is what broke. Work from the node
+                        itself, through crictl and the kubelet, to bring the API server back.
+                    </p>
+                    <ul class="tags"><li>Kubernetes</li><li>static pods</li><li>crictl</li><li>CKA</li></ul>
+                </article>
+                <article class="entry">
+                    <div class="entry-head">
+                        <h3><a href="https://labs.iximiuz.com/challenges/recover-notready-node-kubelet-config-af6617e0" target="_blank" rel="noopener noreferrer">CKA Practice: Recover a NotReady Node After a Kubelet Configuration Error</a></h3>
+                        <p class="entry-period">Challenge · easy</p>
+                    </div>
+                    <p>
+                        A worker node dropped to NotReady and took part of the workload with
+                        it. The runtime is fine and the control plane is healthy; the trail
+                        leads from kubectl symptoms down into systemd and the kubelet config.
+                    </p>
+                    <ul class="tags"><li>Kubernetes</li><li>kubelet</li><li>systemd</li><li>CKA</li></ul>
+                </article>
+            </section>
+
+            <footer class="site-foot">
+                <ul class="social-row">
+                    <li><a href="https://github.com/shivaswaroop40" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a href="https://linkedin.com/in/shivaswaroop-nittoor-krishnamurthy-67551a14b" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a href="https://x.com/podsandkapi" target="_blank" rel="noopener noreferrer">X</a></li>
+                    <li><a href="mailto:shivaswaroop40@gmail.com">Email</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                </ul>
+                <p class="foot-ask">
+                    If you've reached this far, thank you for taking time out of your busy day!
+                    Now send me a weird networking fact or a song recommendation. Seriously.
+                </p>
+                <p class="foot-meta">
+                    <span>© 2026 Shiva Swaroop N K</span>
+                    <span aria-hidden="true">·</span>
+                    <a href="/agent">Agents: this site speaks markdown</a>
+                </p>
+                <p class="agent-note" id="agent-note" hidden>
+                    Hello, agent. You may prefer <a href="/agent.md">/agent.md</a>, <a href="/llms.txt">/llms.txt</a>, or <a href="/resume.json">/resume.json</a>.
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="/main.js" defer></script>
+</body>
+</html>

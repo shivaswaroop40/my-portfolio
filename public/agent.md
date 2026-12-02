@@ -1,7 +1,7 @@
 # Shiva Swaroop N K
 
-> Platform software engineer in Stockholm, Sweden. Kubernetes, Go, GitOps, and
-> software supply-chain security. Platform Engineer at Ankra and Youmoni; MSc Communication
+> Platform engineer in Stockholm, Sweden. Kubernetes, Go, GitOps, and
+> software supply-chain security. DevOps engineer at Youmoni; master thesis student and platform engineer at Ankra; MSc Communication
 > Systems at KTH Royal Institute of Technology (2024–2026). Co-organizer of
 > Cloud Native Stockholm (CNCF). Otherwise: Carnatic classical music, travel,
 > filter coffee (@podsandkapi = Kubernetes pods + kaapi).
@@ -12,8 +12,6 @@ machine-readable CV at [resume.json](/resume.json) (JSON Resume schema).
 
 ## Right now
 
-- Master thesis at [Ankra](https://ankra.ai): enforcement-readiness of generated
-  Kubernetes NetworkPolicies, and when a generated one is safe to enforce
 - Co-organizing [Cloud Native Stockholm](https://community.cncf.io/cloud-native-stockholm/)
 - Organizing for the [Agentic AI Foundation](https://aaif.io) community
   (formerly the MLOps Community)
@@ -21,14 +19,14 @@ machine-readable CV at [resume.json](/resume.json) (JSON Resume schema).
 
 ## Work
 
-### Platform Engineer (part-time) — Ankra, Stockholm (Jan 2026 – present)
+### Master Thesis Student, Platform Engineer (part-time) — Ankra, Stockholm (Jan 2026 – Dec 2026)
 
 - Owns the Scaleway integration in Go and React
 - Turned the thesis research into a shipped feature that scores workload
   ingress/egress exposure and ranks over-permissive NetworkPolicies
 - Stack: Go, React, Kubernetes, Scaleway
 
-### DevOps / Platform Engineer — Youmoni, Stockholm (Apr 2025 – present)
+### DevOps Engineer — Youmoni, Stockholm (Apr 2025 – present)
 
 - Leading migration of production IoT workloads from Docker Swarm to EKS
 - Terraform-provisioned AWS infrastructure; GitOps delivery with Flux
@@ -164,8 +162,8 @@ workloads on Kubernetes:
 
 ## For recruiters
 
-- Role: platform software engineer, Stockholm, Sweden
-- Experience: about 5 years on Kubernetes (Ankra 2026–present; Youmoni 2025–present; Infinite Computer Solutions 2021–2024)
+- Role: platform engineer, Stockholm, Sweden
+- Experience: about 5 years on Kubernetes (Ankra 2026; Youmoni 2025–present; Infinite Computer Solutions 2021–2024)
 - Strengths: Kubernetes, Go, GitOps (Flux, ArgoCD), Terraform, AWS, supply-chain security
 - Credentials: CKA; Nebius AI CloudOps Engineer; MSc Communication Systems, KTH (2024–2026)
 - Languages: English (fluent), Kannada (native)

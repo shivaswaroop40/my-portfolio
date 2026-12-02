@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shiva Swaroop N K</title>
-    <meta name="description" content="Shiva Swaroop N K, platform software engineer in Stockholm. Kubernetes and GitOps for work, Carnatic music and travel otherwise. Co-organizer of Cloud Native Stockholm (CNCF).">
+    <meta name="description" content="Shiva Swaroop N K, platform engineer in Stockholm. Kubernetes and GitOps for work, Carnatic music and travel otherwise. Co-organizer of Cloud Native Stockholm (CNCF).">
     <link rel="canonical" href="https://shivu.io/">
     <meta name="theme-color" content="#1A1C2C">
     <meta property="og:title" content="Shiva Swaroop N K">
-    <meta property="og:description" content="Platform software engineer in Stockholm. Kubernetes, GitOps, Carnatic music, and the road.">
+    <meta property="og:description" content="Platform engineer in Stockholm. Kubernetes, GitOps, Carnatic music, and the road.">
     <meta property="og:url" content="https://shivu.io/">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://shivu.io/assets/profile.png">
@@ -19,11 +19,11 @@
     <meta name="twitter:site" content="@podsandkapi">
     <meta name="twitter:creator" content="@podsandkapi">
     <meta name="twitter:title" content="Shiva Swaroop N K">
-    <meta name="twitter:description" content="Platform software engineer in Stockholm. Kubernetes, GitOps, Carnatic music, and the road.">
+    <meta name="twitter:description" content="Platform engineer in Stockholm. Kubernetes, GitOps, Carnatic music, and the road.">
     <meta name="twitter:image" content="https://shivu.io/assets/profile.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
     <link rel="alternate" type="text/markdown" href="/agent.md" title="Markdown version for agents">
@@ -34,7 +34,7 @@
       "name": "Shiva Swaroop Nittoor Krishnamurthy",
       "alternateName": "Shiva Swaroop N K",
       "url": "https://shivu.io",
-      "jobTitle": "Platform Software Engineer",
+      "jobTitle": "Platform Engineer",
       "worksFor": [
         { "@type": "Organization", "name": "Ankra" },
         { "@type": "Organization", "name": "Youmoni" }
@@ -78,32 +78,109 @@
     <header class="hero">
         <img class="hero-art" src="/assets/checkpoint-flag.webp" alt="" width="1200" height="685" fetchpriority="high">
         <div class="hero-copy">
-            <h1><a href="/">Shiva Swaroop&nbsp;N&nbsp;K</a></h1>
-            <p class="hero-role">Platform software engineer</p>
+            <h1>Shiva Swaroop&nbsp;N&nbsp;K</h1>
+            <p class="hero-role">Platform Engineer</p>
             <p class="hero-tag">This is my corner of the internet, part résumé, part scrapbook. Take your time poking around.</p>
+            <p class="hero-links"><a href="/recruiters">For recruiters</a> <a href="mailto:shivaswaroop40@gmail.com">Email</a></p>
         </div>
         <p class="hero-checkpoint">Checkpoint reached: Stockholm</p>
     </header>
 
-    <nav class="section-nav" aria-label="Sections">
+    <nav class="section-nav" aria-label="Site">
         <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#now">Now</a></li>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#oss">Open source</a></li>
-            <li><a href="#practice">Labs</a></li>
-            <li><a href="#talks">Talks</a></li>
-            <li><a href="#slides">Slides</a></li>
-            <li><a href="#photos">Photos</a></li>
-            <li><a href="#recruiters">For recruiters</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="/" aria-current="page">Cluster</a></li>
+            <li><a href="/work">Work</a></li>
+            <li><a href="/projects">Projects</a></li>
+            <li><a href="/labs">Labs</a></li>
+            <li><a href="/talks">Talks</a></li>
+            <li><a href="/photos">Photos</a></li>
+            <li><a href="/recruiters">For recruiters</a></li>
+            <li><a href="/#contact">Contact</a></li>
         </ul>
     </nav>
 
     <div class="page">
         <main id="main">
-            <div class="intro">
+            <section class="section cluster" id="now" aria-labelledby="cluster-heading">
+                <div class="cluster-head">
+                    <h2 class="section-title" id="cluster-heading">The cluster</h2>
+                    <p class="cluster-count" id="cluster-count" hidden></p>
+                </div>
+                <p class="section-note">
+                    Everything I've got going on. Click a box for the long version.
+                </p>
+                <ul class="legend" aria-label="What the statuses mean">
+                    <li data-status="running"><strong>Running</strong> right now</li>
+                    <li data-status="scheduled"><strong>Scheduled</strong> on a timer</li>
+                    <li data-status="starting"><strong>Starting</strong> early days</li>
+                    <li data-status="pending"><strong>Pending</strong> waiting on me</li>
+                    <li data-status="completed"><strong>Completed</strong> done</li>
+                </ul>
+                <div class="namespaces">
+                    <div class="ns" role="group" aria-labelledby="ns-work">
+                        <h3 class="ns-title" id="ns-work">Work</h3>
+                        <p class="ns-k8s" aria-hidden="true">namespace: work</p>
+                        <ul class="pods">
+                            <li><a class="pod" href="/work#work-ankra" data-status="running"><span class="pod-name">Ankra</span><span class="pod-what">Master thesis student, platform engineer</span><span class="pod-status">Running · until Dec 2026</span></a></li>
+                            <li><a class="pod" href="/work#work-youmoni" data-status="running"><span class="pod-name">Youmoni</span><span class="pod-what">DevOps engineer</span><span class="pod-status">Running · since Apr 2025</span></a></li>
+                            <li><a class="pod" href="/projects#project-thesis" data-status="completed"><span class="pod-name">Master thesis</span><span class="pod-what">KTH and Ankra</span><span class="pod-status">Completed · 2026</span></a></li>
+                            <li><a class="pod" href="/work#work-infinite" data-status="completed"><span class="pod-name">Infinite Computer Solutions</span><span class="pod-what">Software engineer, Bengaluru</span><span class="pod-status">Completed · 2021 to 2024</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="ns" role="group" aria-labelledby="ns-community">
+                        <h3 class="ns-title" id="ns-community">Community</h3>
+                        <p class="ns-k8s" aria-hidden="true">namespace: community</p>
+                        <ul class="pods">
+                            <li><a class="pod" href="/talks" data-status="running"><span class="pod-name">Cloud Native Stockholm</span><span class="pod-what">Co-organizer</span><span class="pod-status">Running</span></a></li>
+                            <li><a class="pod" href="/talks" data-status="running"><span class="pod-name">Agentic AI Foundation</span><span class="pod-what">Organizer</span><span class="pod-status">Running</span></a></li>
+                            <li><a class="pod" href="/talks" data-status="completed"><span class="pod-name">Five talks</span><span class="pod-what">Stockholm and Helsinki meetups</span><span class="pod-status">Completed · latest Sep 2026</span></a></li>
+                            <li><a class="pod" href="/talks#writing" data-status="pending"><span class="pod-name">The blog</span><span class="pod-what">Shiv Writes About Stuff</span><span class="pod-status">Pending · no new post in a year</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="ns" role="group" aria-labelledby="ns-building">
+                        <h3 class="ns-title" id="ns-building">Building</h3>
+                        <p class="ns-k8s" aria-hidden="true">namespace: building</p>
+                        <ul class="pods">
+                            <li><a class="pod" href="/labs#practice" data-status="running"><span class="pod-name">iximiuz Labs</span><span class="pod-what">2 tutorials, 5 challenges</span><span class="pod-status">Running</span></a></li>
+                            <li><a class="pod" href="/labs#oss" data-status="running"><span class="pod-name">Open source</span><span class="pod-what">containerImages</span><span class="pod-status">Running</span></a></li>
+                            <li><a class="pod" href="/projects#project-sift" data-status="scheduled"><span class="pod-name">Sift</span><span class="pod-what">Daily news digest</span><span class="pod-status">Scheduled · runs every day</span></a></li>
+                            <li><a class="pod" href="/projects#project-carnatic" data-status="starting"><span class="pod-name">carnatic.xyz</span><span class="pod-what">Carnatic music on the web</span><span class="pod-status">Starting</span></a></li>
+                            <li><a class="pod" href="/projects#project-4sight" data-status="completed"><span class="pod-name">4sight</span><span class="pod-what">3D explorer for time</span><span class="pod-status">Completed</span></a></li>
+                        </ul>
+                    </div>
+                    <div class="ns" role="group" aria-labelledby="ns-life">
+                        <h3 class="ns-title" id="ns-life">Life</h3>
+                        <p class="ns-k8s" aria-hidden="true">namespace: life</p>
+                        <ul class="pods">
+                            <li><a class="pod" href="#about" data-status="running"><span class="pod-name">Europe before 28</span><span class="pod-what">Every country in Europe</span><span class="pod-status">Running</span></a></li>
+                            <li><a class="pod" href="/photos" data-status="running"><span class="pod-name">From the road</span><span class="pod-what">Photos</span><span class="pod-status">Running</span></a></li>
+                            <li><div class="pod" data-status="running"><span class="pod-name">Reading</span><span class="pod-what"><em>We the People of India</em> by T.M. Krishna, and Advaita Vedanta</span><span class="pod-status">Running</span></div></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="sidecar">
+                    <div class="sidecar-text">
+                        <h3 class="sidecar-title">Sidecar: Carnatic music</h3>
+                        <p>
+                            Always playing next to everything above. Have a listen.
+                        </p>
+                    </div>
+                    <div class="sidecar-play">
+                        <button type="button" id="music-toggle" class="music-btn" aria-pressed="false">
+                            <span class="music-btn-icon" aria-hidden="true">♪</span>
+                            <span class="music-btn-label">Play Reethigowla</span>
+                        </button>
+                        <p class="foot-credit">
+                            An excerpt from <cite>Ragaam Reethigowla</cite>, used with permission from
+                            MedicoVita. <a href="https://www.youtube.com/watch?v=hDZ9g1E2qgg" target="_blank" rel="noopener noreferrer">Full recording on YouTube</a>.
+                        </p>
+                    </div>
+                    <audio id="ambient-music" preload="none" loop>
+                        <source src="/assets/audio/reethigowla.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </section>
+
             <section class="section" id="about" aria-labelledby="about-heading">
                 <div class="about-head">
                     <img class="about-photo" src="/assets/profile.png" alt="Shiva Swaroop N K" width="56" height="56">
@@ -111,9 +188,10 @@
                 </div>
                 <div class="about-text">
                     <p>
-                        Hello! I'm a platform engineer at <a href="https://youmoni.com" target="_blank" rel="noopener noreferrer">Youmoni</a>
-                        and <a href="https://ankra.ai" target="_blank" rel="noopener noreferrer">Ankra</a>,
-                        and a masters student at KTH, all at once (I like keeping my plate full).
+                        Hello! I'm a DevOps engineer at <a href="https://youmoni.com" target="_blank" rel="noopener noreferrer">Youmoni</a>,
+                        and a master thesis student and platform engineer at
+                        <a href="https://ankra.ai" target="_blank" rel="noopener noreferrer">Ankra</a>,
+                        all at once (I like keeping my plate full).
                         Long story short, the job is Kubernetes all the way down.
                     </p>
                     <p>
@@ -124,498 +202,6 @@
                         <a href="https://x.com/podsandkapi" target="_blank" rel="noopener noreferrer">@podsandkapi</a>.
                     </p>
                 </div>
-            </section>
-
-            <section class="section quest-log" id="now" aria-labelledby="now-heading">
-                <h2 class="section-title" id="now-heading">Quest log</h2>
-                <ul class="now-list">
-                    <li>Master thesis at <a href="https://ankra.ai" target="_blank" rel="noopener noreferrer">Ankra</a>: when is a generated Kubernetes NetworkPolicy actually safe to enforce?</li>
-                    <li>Co-organizing <a href="https://community.cncf.io/cloud-native-stockholm/" target="_blank" rel="noopener noreferrer">Cloud Native Stockholm</a></li>
-                    <li>Organizing for the <a href="https://aaif.io" target="_blank" rel="noopener noreferrer">Agentic AI Foundation</a> community (formerly the MLOps Community)</li>
-                    <li>Reading <em>We the People of India</em> by T.M. Krishna</li>
-                </ul>
-            </section>
-            </div>
-
-            <section class="section" id="work" aria-labelledby="work-heading">
-                <h2 class="section-title" id="work-heading">Work</h2>
-
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3>Platform Engineer · <span class="entry-org">Ankra</span></h3>
-                        <p class="entry-period">Stockholm · Jan 2026 - present · part-time</p>
-                    </div>
-                    <p>
-                        Where my thesis research went to production. I own the Scaleway
-                        integration in Go and React, and turned the NetworkPolicy work into a
-                        feature that scores how exposed each workload is.
-                    </p>
-                    <ul class="tags" aria-label="Technologies">
-                        <li>Go</li><li>React</li><li>Kubernetes</li><li>Scaleway</li><li>NetworkPolicy</li>
-                    </ul>
-                </article>
-
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3>DevOps / Platform Engineer · <span class="entry-org">Youmoni</span></h3>
-                        <p class="entry-period">Stockholm · Apr 2025 - present</p>
-                    </div>
-                    <p>
-                        I'm currently moving our production IoT workloads from Docker Swarm to
-                        EKS. Terraform under everything, deploys through Flux and Kyverno keeping
-                        the policies in check. Safe to say there's never a dull day.
-                    </p>
-                    <ul class="tags" aria-label="Technologies">
-                        <li>AWS</li><li>EKS</li><li>Terraform</li><li>Flux</li><li>Kyverno</li><li>Python</li>
-                    </ul>
-                </article>
-
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3>Software Engineer · <span class="entry-org">Infinite Computer Solutions</span></h3>
-                        <p class="entry-period">Bengaluru · Mar 2021 - Jul 2024</p>
-                    </div>
-                    <p>
-                        My first job out of college. I wrote Terraform modules that cut
-                        provisioning time by about 30% and wired GitLab CI into ArgoCD, which
-                        took services from weekly to daily releases. I also led the
-                        image-signing work with Buildah and Cosign, with Kyverno enforcing
-                        provenance, limits and network restrictions, and internal audit scores
-                        rose 20%. That last one is where my supply-chain security interest
-                        started.
-                    </p>
-                    <ul class="tags" aria-label="Technologies">
-                        <li>AWS</li><li>Azure</li><li>Terraform</li><li>GitLab</li><li>Kubernetes</li><li>Ansible</li>
-                    </ul>
-                </article>
-
-                <div class="edu">
-                    <p>
-                        <strong>MSc Communication Systems</strong>, KTH Royal Institute of Technology, Stockholm · 2024 - 2026<br>
-                        <strong>BE Telecommunication</strong>, M.S. Ramaiah Institute of Technology, Bengaluru · 2017 - 2021
-                    </p>
-                </div>
-
-                <div class="edu">
-                    <p>
-                        <strong>Certified Kubernetes Administrator (CKA)</strong> · CNCF / The Linux Foundation<br>
-                        <strong>Nebius AI CloudOps Engineer</strong> · Nebius Academy
-                    </p>
-                </div>
-            </section>
-
-            <section class="section" id="projects" aria-labelledby="projects-heading">
-                <h2 class="section-title" id="projects-heading">Selected projects</h2>
-                <div class="cards">
-
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3>Enforcement-readiness of generated Kubernetes NetworkPolicies</h3>
-                        <p class="entry-period">Master thesis · Ankra · 2026</p>
-                    </div>
-                    <p>
-                        Every tool out there can generate a <code>NetworkPolicy</code> that blocks
-                        attacks. But can it tell you if the policy is safe to turn on without
-                        breaking your app? Turns out, no. The papers don't check either, they
-                        evaluate against the same traffic the tool observed. So I ran real
-                        attacks and real traffic against five generators on seven live
-                        applications. Every one blocked every attack, and on the same input they
-                        blocked 30% to 88% of legitimate connections. Those connections only
-                        open on specific events, which traffic capture rarely sees, while the
-                        app's own declared config recovered 90%. The checker is out as
-                        <a href="https://github.com/shivaswaroop40/netpol-readiness" target="_blank" rel="noopener noreferrer">netpol-readiness</a>,
-                        a Go tool that lists what a policy would block before you enforce it.
-                    </p>
-                    <ul class="tags"><li>eBPF</li><li>Cilium</li><li>Hubble</li><li>Kubernetes</li><li>NetworkPolicy</li><li>Go</li></ul>
-                </article>
-
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3><a href="https://github.com/shivaswaroop40/containerImages" target="_blank" rel="noopener noreferrer">containerImages</a></h3>
-                        <p class="entry-period">Open source</p>
-                    </div>
-                    <p>
-                        The pipeline I use for my own container images. Multi-arch builds to GHCR,
-                        signed with Cosign, scanned with Trivy and an SBOM to top it off. Started
-                        as the companion to my supply-chain talk and stuck around.
-                    </p>
-                    <ul class="tags"><li>GitHub Actions</li><li>Cosign</li><li>Trivy</li><li>SBOM</li></ul>
-                </article>
-
-                <article class="entry">
-                    <img class="card-art" src="/assets/pixel-lighthouse.webp" alt="" width="670" height="1200" loading="lazy">
-                    <div class="entry-head">
-                        <h3><a href="/sift/">Sift</a></h3>
-                        <p class="entry-period">Side project · updated daily</p>
-                    </div>
-                    <p>
-                        A daily digest I built because I was tired of reading the firehose. A
-                        script reads every feed that matters for a field, an LLM scores each new
-                        item on depth, novelty and usefulness, and only the dozen worth reading
-                        make the front page. Four editions so far: tech, cybersecurity, chemical
-                        engineering and travel, each with its own RSS feed.
-                        <a href="https://github.com/shivaswaroop40/sift" target="_blank" rel="noopener noreferrer">Source on GitHub</a>.
-                    </p>
-                    <ul class="tags"><li>Astro</li><li>GitHub Actions</li><li>LLM triage</li><li>RSS</li></ul>
-                </article>
-
-                <article class="entry">
-                    <img class="card-art" src="/assets/loot-chest.webp" alt="" width="900" height="1200" loading="lazy">
-                    <div class="entry-head">
-                        <h3><a href="/4sight/">4sight</a></h3>
-                        <p class="entry-period">Side project · team of three</p>
-                    </div>
-                    <p>
-                        Time is the fourth dimension, so I built a 3D explorer where every scene
-                        is a function of time. Scrub, play backwards or warp time, and an iPhone
-                        assembles itself in seconds while a cloud of dust collapses into the
-                        solar system over 4.6 billion years. I wrote the time engine, renderer
-                        and UI.
-                        <a href="https://github.com/shivaswaroop40/4sight" target="_blank" rel="noopener noreferrer">Source on GitHub</a>.
-                    </p>
-                    <ul class="tags"><li>React</li><li>TypeScript</li><li>Three.js</li><li>Vite</li></ul>
-                </article>
-
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3><a href="https://github.com/shivaswaroop40/carnatic.xyz" target="_blank" rel="noopener noreferrer">carnatic.xyz</a></h3>
-                        <p class="entry-period">Side project · in progress</p>
-                    </div>
-                    <p>
-                        What happens when I mix my two favourite things? A web home for Carnatic
-                        classical music, running on Next.js and Cloudflare Workers. It's early
-                        days for this one.
-                    </p>
-                    <ul class="tags"><li>Next.js</li><li>Cloudflare Workers</li></ul>
-                </article>
-
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3>KTH lab work</h3>
-                        <p class="entry-period">2024 - 2025</p>
-                    </div>
-                    <p>
-                        Coursework at KTH has been surprisingly fun. Two Kubernetes clusters
-                        joined over VXLAN serving Llama&nbsp;2 (with RDMA storage!), a PKI built
-                        from the ground up and a tiny software ISP speaking OSPF and BGP in
-                        Kathara.
-                    </p>
-                    <ul class="tags"><li>VXLAN</li><li>RDMA</li><li>PKI</li><li>OSPF</li><li>BGP</li></ul>
-                </article>
-                </div>
-            </section>
-
-            <section class="section" id="oss" aria-labelledby="oss-heading">
-                <h2 class="section-title" id="oss-heading">Open source</h2>
-                <p class="section-note">
-                    Everything I build in the open lives on
-                    <a href="https://github.com/shivaswaroop40" target="_blank" rel="noopener noreferrer">GitHub</a>.
-                    The one I keep coming back to is
-                    <a href="https://github.com/shivaswaroop40/containerImages" target="_blank" rel="noopener noreferrer">containerImages</a>:
-                    multi-arch builds to GHCR, Cosign signatures, Trivy scans, SBOMs, and a
-                    Kyverno policy that turns away anything unsigned at the cluster door.
-                    It started as the demo for my supply-chain talk and became the pipeline
-                    I actually use.
-                </p>
-            </section>
-
-            <section class="section" id="practice" aria-labelledby="practice-heading">
-                <h2 class="section-title" id="practice-heading">Challenges &amp; tutorials I've built</h2>
-                <p class="section-note">
-                    I author hands-on challenges and tutorials on
-                    <a href="https://labs.iximiuz.com/a/shiva-swaroop" target="_blank" rel="noopener noreferrer">iximiuz Labs</a>:
-                    real VMs, real broken clusters, no multiple choice. Solving other
-                    people's is fun; writing one that breaks in exactly the right way is
-                    the harder puzzle.
-                </p>
-
-                <p class="section-note">
-                    The two newest are tutorials: build the thing one layer at a time and
-                    watch what Kubernetes does with it.
-                </p>
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3><a href="https://labs.iximiuz.com/tutorials/build-a-kubernetes-operator-from-scratch-a6eecb2c" target="_blank" rel="noopener noreferrer">How Kubernetes Operators Work: Building a Controller From Scratch</a></h3>
-                        <p class="entry-period">Tutorial</p>
-                    </div>
-                    <p>
-                        An operator for a small Pet API, first as a 15-line bash loop and then
-                        as a Go controller with controller-runtime. Every Pet gets a Pod, gets
-                        hungry as time passes, and runs away if nobody feeds it. The reconcile
-                        loop shows itself along the way.
-                    </p>
-                    <ul class="tags"><li>Kubernetes</li><li>operators</li><li>Go</li><li>controller-runtime</li></ul>
-                </article>
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3><a href="https://labs.iximiuz.com/tutorials/open-a-kubernetes-zoo-9ad54ae8" target="_blank" rel="noopener noreferrer">How Kubernetes CRDs Work: Designing a Validated API From Scratch</a></h3>
-                        <p class="entry-period">Tutorial</p>
-                    </div>
-                    <p>
-                        A CustomResourceDefinition for the same Pet API, one layer at a time.
-                        By the end the API server rejects invalid Pets, fills in defaults, keeps
-                        status separate and prints useful columns. No controller, no code.
-                    </p>
-                    <ul class="tags"><li>Kubernetes</li><li>CRDs</li><li>OpenAPI schema</li><li>API server</li></ul>
-                </article>
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3><a href="https://labs.iximiuz.com/challenges/CKA-Practice-Migrate-an-Ingress-to-Gateway-API-c29893bc" target="_blank" rel="noopener noreferrer">CKA Practice: Migrate an Ingress to Gateway API</a></h3>
-                        <p class="entry-period">Challenge · medium</p>
-                    </div>
-                    <p>
-                        An app served over HTTPS by ingress-nginx has to move to Gateway API
-                        with zero downtime: stand up a Gateway and HTTPRoute on staging,
-                        verify traffic, flip production over, then retire the Ingress.
-                    </p>
-                    <ul class="tags"><li>Kubernetes</li><li>Gateway API</li><li>Ingress</li><li>CKA</li></ul>
-                </article>
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3><a href="https://labs.iximiuz.com/challenges/per-pod-mtls-with-podcertificaterequest-144fe512" target="_blank" rel="noopener noreferrer">Issue Per-Pod mTLS Certificates with PodCertificateRequest</a></h3>
-                        <p class="entry-period">Challenge · medium</p>
-                    </div>
-                    <p>
-                        Kubernetes 1.37 can hand every pod its own short-lived X.509 identity,
-                        no mesh and no sidecar. The API issues nothing without a signer,
-                        though, and a request nobody answers waits forever. Get a stalled
-                        workload its certificates and make the server enforce mutual TLS.
-                    </p>
-                    <ul class="tags"><li>Kubernetes</li><li>mTLS</li><li>PKI</li><li>workload identity</li></ul>
-                </article>
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3><a href="https://labs.iximiuz.com/challenges/cka-practice-renew-control-plane-certificates-94a449de" target="_blank" rel="noopener noreferrer">CKA Practice: Renew Expiring Control Plane Certificates</a></h3>
-                        <p class="entry-period">Challenge · medium</p>
-                    </div>
-                    <p>
-                        kubectl is dead: the kube-apiserver certificate expired and the
-                        control plane went with it, while the workload quietly keeps serving.
-                        Diagnose the expiry offline, renew, and prove the cluster recovered.
-                    </p>
-                    <ul class="tags"><li>Kubernetes</li><li>kubeadm</li><li>certificates</li><li>CKA</li></ul>
-                </article>
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3><a href="https://labs.iximiuz.com/challenges/recover-broken-apiserver-static-pod-b8e1a53b" target="_blank" rel="noopener noreferrer">CKA Practice: Recover a Broken Static Control-Plane Pod</a></h3>
-                        <p class="entry-period">Challenge · medium</p>
-                    </div>
-                    <p>
-                        Every kubectl command fails and the usual tools tell you nothing,
-                        because the thing that answers them is what broke. Work from the node
-                        itself, through crictl and the kubelet, to bring the API server back.
-                    </p>
-                    <ul class="tags"><li>Kubernetes</li><li>static pods</li><li>crictl</li><li>CKA</li></ul>
-                </article>
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3><a href="https://labs.iximiuz.com/challenges/recover-notready-node-kubelet-config-af6617e0" target="_blank" rel="noopener noreferrer">CKA Practice: Recover a NotReady Node After a Kubelet Configuration Error</a></h3>
-                        <p class="entry-period">Challenge · easy</p>
-                    </div>
-                    <p>
-                        A worker node dropped to NotReady and took part of the workload with
-                        it. The runtime is fine and the control plane is healthy; the trail
-                        leads from kubectl symptoms down into systemd and the kubelet config.
-                    </p>
-                    <ul class="tags"><li>Kubernetes</li><li>kubelet</li><li>systemd</li><li>CKA</li></ul>
-                </article>
-            </section>
-
-            <section class="section" id="talks" aria-labelledby="talks-heading">
-                <h2 class="section-title" id="talks-heading">Speaking &amp; community</h2>
-                <p class="section-note">
-                    Same person who overthinks YAML on weekdays. I co-organize
-                    <a href="https://community.cncf.io/cloud-native-stockholm/" target="_blank" rel="noopener noreferrer">Cloud Native Stockholm</a>
-                    and organize for the <a href="https://aaif.io" target="_blank" rel="noopener noreferrer">Agentic AI Foundation</a>
-                    community (the one formerly known as the MLOps Community). I show up at
-                    meetups because the community is half the point of this field.
-                </p>
-                <ul class="talk-list">
-                    <li>
-                        <div>
-                            <strong>Cloud Native Stockholm</strong>
-                            <span class="talk-role">Speaker: “Is this policy safe to turn on?” · <a href="/talks/safe-to-turn-on/">slides</a></span>
-                        </div>
-                        <span class="talk-date">Sep 2026</span>
-                    </li>
-                    <li>
-                        <div>
-                            <strong>Finland Kubernetes &amp; CNCF Meetup</strong>
-                            <span class="talk-role">Speaker</span>
-                        </div>
-                        <span class="talk-date">Nov 2025</span>
-                    </li>
-                    <li>
-                        <div>
-                            <strong>Platform Engineering Stockholm</strong>
-                            <span class="talk-role">Speaker: “From Swarm to Cattle: An Orchestration Story”</span>
-                        </div>
-                        <span class="talk-date">Oct 2025</span>
-                    </li>
-                    <li>
-                        <div>
-                            <strong>Stockholm Cloud Native Community Group</strong>
-                            <span class="talk-role">Speaker: “Is Your Software Supply-Chain Secure?” · <a href="https://github.com/shivaswaroop40/containerImages/releases/download/talk-slides/CNCF.pdf" target="_blank" rel="noopener noreferrer">slides (PDF)</a> · panelist on cloud-native AI</span>
-                        </div>
-                        <span class="talk-date">Feb 2025</span>
-                    </li>
-                    <li>
-                        <div>
-                            <strong>Finland Kubernetes &amp; CNCF Meetup</strong>
-                            <span class="talk-role">Speaker</span>
-                        </div>
-                        <span class="talk-date">Feb 2025</span>
-                    </li>
-                </ul>
-            </section>
-
-            <section class="section" id="slides" aria-labelledby="slides-heading">
-                <h2 class="section-title" id="slides-heading">Talk slides</h2>
-                <p class="section-note">
-                    Decks from the talks above, hosted here so the QR code on the last slide lands somewhere.
-                </p>
-                <ul class="talk-list">
-                    <li>
-                        <div>
-                            <strong><a href="/talks/safe-to-turn-on/">Is this policy safe to turn on?</a></strong>
-                            <span class="talk-role">Cloud Native Stockholm · five Kubernetes NetworkPolicy generators scored on the attacks they block and the connections they cut. From the master thesis. Arrow keys to move, N for notes.</span>
-                        </div>
-                        <span class="talk-date">Sep 2026</span>
-                    </li>
-                    <li>
-                        <div>
-                            <strong><a href="https://github.com/shivaswaroop40/containerImages/releases/download/talk-slides/CNCF.pdf" target="_blank" rel="noopener noreferrer">Is Your Software Supply-Chain Secure?</a></strong>
-                            <span class="talk-role">Stockholm Cloud Native Community Group · build, scan, sign, verify, and have the cluster refuse anything that skipped the process. PDF, with the demo pipeline in <a href="https://github.com/shivaswaroop40/containerImages" target="_blank" rel="noopener noreferrer">containerImages</a>.</span>
-                        </div>
-                        <span class="talk-date">Feb 2025</span>
-                    </li>
-                </ul>
-            </section>
-
-            <section class="section section-photos" id="photos" aria-labelledby="photos-heading">
-                <h2 class="section-title" id="photos-heading">From the road</h2>
-                <p class="section-note">
-                    Scraps from the road and the in-between days: hikes, cities, wrong turns
-                    that turned out fine. Nothing curated, just frames I like revisiting.
-                    Scroll sideways.
-                </p>
-                <div class="filmstrip" tabindex="0" aria-label="Photo album, scrolls horizontally">
-                    <figure>
-                        <img src="/photos/img_7485.jpg" alt="Riddarholmen island in Stockholm at golden hour, church spire above ochre buildings and boats along the quay" loading="lazy" width="1400" height="1050">
-                        <figcaption>Riddarholmen, Stockholm</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_6161.jpg" alt="Summer dusk over a small marina seen between pine branches, masts reflected in still water" loading="lazy" width="1050" height="1400">
-                        <figcaption>Summer dusk by the water, Stockholm</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_7520.jpg" alt="A frost-covered park at sunrise with people walking a brick path" loading="lazy" width="1400" height="1050">
-                        <figcaption>First frost of the season, Stockholm</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_7119.jpg" alt="A red Bergen light-rail tram signed Bergen sentrum on a wet street" loading="lazy" width="1050" height="1400">
-                        <figcaption>The Bybanen tram, Bergen</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_7210.jpg" alt="Signpost on Mount Fløyen pointing to cities around the world with distances" loading="lazy" width="1050" height="1400">
-                        <figcaption>The signpost on Fløyen, Bergen</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_7262.jpg" alt="Bergen and its harbor seen from above, sun breaking through clouds over the mountain" loading="lazy" width="1050" height="1400">
-                        <figcaption>Bergen from Mount Fløyen</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_7354.jpg" alt="Mist rolling over a mountain lake, photographed through a train window" loading="lazy" width="1050" height="1400">
-                        <figcaption>From the train window, Bergen line</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_7372.jpg" alt="A black A-frame cabin by a lake in snow-dusted mountains, seen from a train" loading="lazy" width="1050" height="1400">
-                        <figcaption>A cabin past Finse, on the Bergen line</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_7590.jpg" alt="Helsinki Cathedral above Christmas market huts strung with lights" loading="lazy" width="1050" height="1400">
-                        <figcaption>Helsinki Cathedral, Christmas market below</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_7599.jpg" alt="The round multi-storey rotunda of the National Library of Finland, ringed with bookshelves under a glass dome" loading="lazy" width="1050" height="1400">
-                        <figcaption>The National Library of Finland, Helsinki</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_6401.jpg" alt="The Palace of Holyroodhouse in Edinburgh under a cloudy sky" loading="lazy" width="1400" height="1050">
-                        <figcaption>Holyrood, Edinburgh</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_7897.jpg" alt="A hazy pastel beach sunset with three people at the waterline and a crescent moon above" loading="lazy" width="1050" height="1400">
-                        <figcaption>Dusk on the Arabian Sea</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_8220.jpg" alt="An orange sunset over a lake with a promenade railing and streetlights coming on" loading="lazy" width="1400" height="1050">
-                        <figcaption>Lake walk at dusk, Bengaluru</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_8267.jpg" alt="Streetlights reflecting in a calm lake under a mackerel sky at dusk" loading="lazy" width="1050" height="1400">
-                        <figcaption>The same lake, another evening</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_8501.jpg" alt="A narrow Delhi lane hung with glowing lanterns and fairy lights between cafe signs" loading="lazy" width="1050" height="1400">
-                        <figcaption>Hauz Khas lanes, Delhi</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_8280.jpg" alt="A hand holding a cup of artisan ice cream, half chocolate, half caramel" loading="lazy" width="787" height="1400">
-                        <figcaption>Ice cream at Churn, Bengaluru</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="/photos/img_8613.jpg" alt="A wooden shop sign reading nidhāna in Kannada script above a doorway that says The Slow" loading="lazy" width="1050" height="1400">
-                        <figcaption>ನಿಧಾನ. Kannada for “slow”</figcaption>
-                    </figure>
-                </div>
-            </section>
-
-            <section class="section" id="writing" aria-labelledby="writing-heading">
-                <h2 class="section-title" id="writing-heading">Writing</h2>
-                <p class="section-note">
-                    I keep a blog called <a href="/blog"><em>Shiv Writes About Stuff</em></a>
-                    where I write about what I learn, build and break along the way (not all of
-                    it technical). My grandpa always told me to write about everything I saw,
-                    did and experienced, and now I enjoy doing it. Full disclosure though, I
-                    haven't written in a year. Gotta lock in.
-                </p>
-                <p class="section-note">
-                    I do write at work though. These are for the
-                    <a href="https://ankra.ai/blog" target="_blank" rel="noopener noreferrer">Ankra blog</a>,
-                    hands-on guides for running real workloads on Kubernetes.
-                </p>
-                <ul class="talk-list">
-                    <li>
-                        <div>
-                            <strong><a href="https://ankra.ai/blog/postgres-on-kubernetes" target="_blank" rel="noopener noreferrer">Postgres on Kubernetes Is No Longer a Dare</a></strong>
-                            <span class="talk-role">The &ldquo;never run a database on Kubernetes&rdquo; rule predates CSI and operators. What production Postgres takes in 2026, and when managed still wins.</span>
-                        </div>
-                        <span class="talk-date">Aug 2026</span>
-                    </li>
-                    <li>
-                        <div>
-                            <strong><a href="https://ankra.ai/blog/minimalist-guide" target="_blank" rel="noopener noreferrer">The Minimalist&rsquo;s Guide to Homelab Setup</a></strong>
-                            <span class="talk-role">Deploying the essential homelab applications with Ankra in a few clicks.</span>
-                        </div>
-                        <span class="talk-date">Aug 2025</span>
-                    </li>
-                </ul>
-            </section>
-
-            <section class="section" id="recruiters" aria-labelledby="recruiters-heading">
-                <h2 class="section-title" id="recruiters-heading">For recruiters</h2>
-                <p class="section-note">
-                    The short version. Contact details are just below, and the full CV is at
-                    <a href="/resume.json">/resume.json</a>.
-                </p>
-                <ul class="contact-list contact-list-wide">
-                    <li><span>Role</span>Platform software engineer, Stockholm</li>
-                    <li><span>Experience</span>About 5 years on Kubernetes: Ankra (2026 - present), Youmoni (2025 - present), Infinite Computer Solutions (2021 - 2024)</li>
-                    <li><span>Strengths</span>Kubernetes, Go, GitOps (Flux, ArgoCD), Terraform, AWS, supply-chain security</li>
-                    <li><span>Credentials</span>CKA; Nebius AI CloudOps Engineer; MSc Communication Systems, KTH (2024 - 2026)</li>
-                    <li><span>Languages</span>English (fluent), Kannada (native)</li>
-                </ul>
             </section>
 
             <section class="section" id="contact" aria-labelledby="contact-heading">
@@ -644,19 +230,6 @@
                     If you've reached this far, thank you for taking time out of your busy day!
                     Now send me a weird networking fact or a song recommendation. Seriously.
                 </p>
-                <div class="foot-music">
-                    <button type="button" id="music-toggle" class="music-btn" aria-pressed="false">
-                        <span class="music-btn-icon" aria-hidden="true">♪</span>
-                        <span class="music-btn-label">Play Reethigowla</span>
-                    </button>
-                    <p class="foot-credit">
-                        An excerpt from <cite>Ragaam Reethigowla</cite>, used with permission from
-                        MedicoVita. <a href="https://www.youtube.com/watch?v=hDZ9g1E2qgg" target="_blank" rel="noopener noreferrer">Full recording on YouTube</a>.
-                    </p>
-                </div>
-                <audio id="ambient-music" preload="none" loop>
-                    <source src="/assets/audio/reethigowla.mp3" type="audio/mpeg">
-                </audio>
                 <p class="foot-meta">
                     <span>© 2026 Shiva Swaroop N K</span>
                     <span aria-hidden="true">·</span>
@@ -668,6 +241,10 @@
             </footer>
         </main>
     </div>
+
+    <button type="button" id="sidecar-chip" class="sidecar-chip" hidden>
+        <span aria-hidden="true">♪</span> Pause Reethigowla
+    </button>
 
     <script src="/main.js" defer></script>
 </body>
