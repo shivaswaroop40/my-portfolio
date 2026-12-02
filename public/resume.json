@@ -20,6 +20,7 @@
       "location": "Stockholm, Sweden",
       "url": "https://ankra.ai",
       "startDate": "2026-01",
+      "endDate": "2026-12",
       "summary": "Platform engineering for a Kubernetes management platform.",
       "highlights": [
         "Owns the Scaleway integration in Go and React",
@@ -161,6 +162,6 @@
   "meta": {
     "canonical": "https://shivu.io/resume.json",
     "version": "v2.2.0",
-    "lastModified": "2026-10-05"
+    "lastModified": "2026-12-02"
   }
 }

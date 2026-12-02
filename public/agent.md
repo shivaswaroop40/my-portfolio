@@ -19,7 +19,7 @@ machine-readable CV at [resume.json](/resume.json) (JSON Resume schema).
 
 ## Work
 
-### Master Thesis Student, Platform Engineer (part-time) — Ankra, Stockholm (Jan 2026 – present)
+### Master Thesis Student, Platform Engineer (part-time) — Ankra, Stockholm (Jan 2026 – Dec 2026)
 
 - Owns the Scaleway integration in Go and React
 - Turned the thesis research into a shipped feature that scores workload
@@ -163,7 +163,7 @@ workloads on Kubernetes:
 ## For recruiters
 
 - Role: platform engineer, Stockholm, Sweden
-- Experience: about 5 years on Kubernetes (Ankra 2026–present; Youmoni 2025–present; Infinite Computer Solutions 2021–2024)
+- Experience: about 5 years on Kubernetes (Ankra 2026; Youmoni 2025–present; Infinite Computer Solutions 2021–2024)
 - Strengths: Kubernetes, Go, GitOps (Flux, ArgoCD), Terraform, AWS, supply-chain security
 - Credentials: CKA; Nebius AI CloudOps Engineer; MSc Communication Systems, KTH (2024–2026)
 - Languages: English (fluent), Kannada (native)

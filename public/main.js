@@ -10,7 +10,8 @@
     };
     var oldAnchor = location.hash.slice(1);
     if (location.pathname === '/' && Object.prototype.hasOwnProperty.call(MOVED, oldAnchor)) {
-        location.replace(MOVED[oldAnchor]);
+        var to = MOVED[oldAnchor].split('#');
+        location.replace(to[0] + location.search + (to[1] ? '#' + to[1] : ''));
         return;
     }
 
@@ -39,7 +40,6 @@
         if (chip) {
             chip.addEventListener('click', function () {
                 audio.pause();
-                musicBtn.focus({ preventScroll: true });
             });
         }
     }

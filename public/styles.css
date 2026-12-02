@@ -217,16 +217,7 @@ code {
     margin: 0 0 1.2rem;
 }
 
-/* --- About + quest log ---------------------------------------------------- */
-
-.intro {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-    gap: 40px;
-    align-items: start;
-    padding-top: 44px;
-}
-.intro > .section { padding: 0; }
+/* --- About --------- ---------------------------------------------------- */
 
 .about-head {
     display: flex;
@@ -246,30 +237,6 @@ code {
 
 .about-text p { max-width: var(--measure); margin: 0 0 14px; color: var(--muted); }
 .about-text p:first-child { color: var(--text); }
-
-.intro > .quest-log {
-    background: var(--surface);
-    border: 2px solid var(--border);
-    padding: 22px 24px;
-}
-.quest-log .section-title { color: var(--text); font-size: 28px; margin-bottom: 12px; }
-
-.now-list { list-style: none; margin: 0; padding: 0; }
-.now-list li {
-    position: relative;
-    padding: 10px 0 10px 30px;
-    border-top: 1px solid var(--border);
-}
-.now-list li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 16px;
-    width: 14px;
-    height: 14px;
-    background: var(--coin);
-    box-shadow: 3px 3px 0 var(--ink);
-}
 
 /* --- Entries: work, labs, projects ---------------------------------------- */
 
@@ -446,14 +413,6 @@ code {
 }
 
 .foot-ask { max-width: var(--measure); margin: 0 0 24px; font-size: 19px; }
-
-.foot-music {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
-}
 
 .music-btn {
     display: inline-flex;
@@ -696,9 +655,12 @@ a.pod:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink);
     cursor: pointer;
 }
 .sidecar-chip[hidden] { display: none; }
+/* keep the chip off the last line of the footer */
+body:has(.sidecar-chip:not([hidden])) .site-foot { padding-bottom: 88px; }
 
 /* arriving from a pod: mark the entry it pointed at */
 .entry:target { outline: 3px solid var(--coin); outline-offset: 8px; }
+.entry { scroll-margin-top: 24px; }
 .cards .entry:target { outline-offset: 3px; }
 
 @media (prefers-reduced-motion: no-preference) {
