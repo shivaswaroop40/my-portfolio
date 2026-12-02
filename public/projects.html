@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects · Shiva Swaroop N K</title>
+    <meta name="description" content="Projects by Shiva Swaroop N K: the NetworkPolicy master thesis, containerImages, Sift, 4sight, carnatic.xyz and KTH lab work.">
+    <link rel="canonical" href="https://shivu.io/projects">
+    <meta name="theme-color" content="#1A1C2C">
+    <meta property="og:title" content="Projects · Shiva Swaroop N K">
+    <meta property="og:description" content="Projects by Shiva Swaroop N K: the NetworkPolicy master thesis, containerImages, Sift, 4sight, carnatic.xyz and KTH lab work.">
+    <meta property="og:url" content="https://shivu.io/projects">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://shivu.io/assets/profile.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+    <link rel="alternate" type="text/markdown" href="/agent.md" title="Markdown version for agents">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="page-head">
+        <a class="brand" href="/">Shiva Swaroop N K</a>
+    </header>
+
+    <nav class="section-nav" aria-label="Site">
+        <ul>
+            <li><a href="/">Cluster</a></li>
+            <li><a href="/work">Work</a></li>
+            <li><a href="/projects" aria-current="page">Projects</a></li>
+            <li><a href="/labs">Labs</a></li>
+            <li><a href="/talks">Talks</a></li>
+            <li><a href="/photos">Photos</a></li>
+            <li><a href="/recruiters">For recruiters</a></li>
+            <li><a href="/#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="page">
+        <main id="main">
+            <section class="section" id="projects" aria-labelledby="projects-heading">
+                <h1 class="section-title" id="projects-heading">Selected projects</h1>
+                <div class="cards">
+
+                <article class="entry" id="project-thesis">
+                    <div class="entry-head">
+                        <h3>Enforcement-readiness of generated Kubernetes NetworkPolicies</h3>
+                        <p class="entry-period">Master thesis · Ankra · 2026</p>
+                    </div>
+                    <p>
+                        Every tool out there can generate a <code>NetworkPolicy</code> that blocks
+                        attacks. But can it tell you if the policy is safe to turn on without
+                        breaking your app? Turns out, no. The papers don't check either, they
+                        evaluate against the same traffic the tool observed. So I ran real
+                        attacks and real traffic against five generators on seven live
+                        applications. Every one blocked every attack, and on the same input they
+                        blocked 30% to 88% of legitimate connections. Those connections only
+                        open on specific events, which traffic capture rarely sees, while the
+                        app's own declared config recovered 90%. The checker is out as
+                        <a href="https://github.com/shivaswaroop40/netpol-readiness" target="_blank" rel="noopener noreferrer">netpol-readiness</a>,
+                        a Go tool that lists what a policy would block before you enforce it.
+                    </p>
+                    <ul class="tags"><li>eBPF</li><li>Cilium</li><li>Hubble</li><li>Kubernetes</li><li>NetworkPolicy</li><li>Go</li></ul>
+                </article>
+
+                <article class="entry">
+                    <div class="entry-head">
+                        <h3><a href="https://github.com/shivaswaroop40/containerImages" target="_blank" rel="noopener noreferrer">containerImages</a></h3>
+                        <p class="entry-period">Open source</p>
+                    </div>
+                    <p>
+                        The pipeline I use for my own container images. Multi-arch builds to GHCR,
+                        signed with Cosign, scanned with Trivy and an SBOM to top it off. Started
+                        as the companion to my supply-chain talk and stuck around.
+                    </p>
+                    <ul class="tags"><li>GitHub Actions</li><li>Cosign</li><li>Trivy</li><li>SBOM</li></ul>
+                </article>
+
+                <article class="entry" id="project-sift">
+                    <img class="card-art" src="/assets/pixel-lighthouse.webp" alt="" width="670" height="1200" loading="lazy">
+                    <div class="entry-head">
+                        <h3><a href="/sift/">Sift</a></h3>
+                        <p class="entry-period">Side project · updated daily</p>
+                    </div>
+                    <p>
+                        A daily digest I built because I was tired of reading the firehose. A
+                        script reads every feed that matters for a field, an LLM scores each new
+                        item on depth, novelty and usefulness, and only the dozen worth reading
+                        make the front page. Four editions so far: tech, cybersecurity, chemical
+                        engineering and travel, each with its own RSS feed.
+                        <a href="https://github.com/shivaswaroop40/sift" target="_blank" rel="noopener noreferrer">Source on GitHub</a>.
+                    </p>
+                    <ul class="tags"><li>Astro</li><li>GitHub Actions</li><li>LLM triage</li><li>RSS</li></ul>
+                </article>
+
+                <article class="entry" id="project-4sight">
+                    <img class="card-art" src="/assets/loot-chest.webp" alt="" width="900" height="1200" loading="lazy">
+                    <div class="entry-head">
+                        <h3><a href="/4sight/">4sight</a></h3>
+                        <p class="entry-period">Side project · team of three</p>
+                    </div>
+                    <p>
+                        Time is the fourth dimension, so I built a 3D explorer where every scene
+                        is a function of time. Scrub, play backwards or warp time, and an iPhone
+                        assembles itself in seconds while a cloud of dust collapses into the
+                        solar system over 4.6 billion years. I wrote the time engine, renderer
+                        and UI.
+                        <a href="https://github.com/shivaswaroop40/4sight" target="_blank" rel="noopener noreferrer">Source on GitHub</a>.
+                    </p>
+                    <ul class="tags"><li>React</li><li>TypeScript</li><li>Three.js</li><li>Vite</li></ul>
+                </article>
+
+                <article class="entry" id="project-carnatic">
+                    <div class="entry-head">
+                        <h3><a href="https://github.com/shivaswaroop40/carnatic.xyz" target="_blank" rel="noopener noreferrer">carnatic.xyz</a></h3>
+                        <p class="entry-period">Side project · in progress</p>
+                    </div>
+                    <p>
+                        What happens when I mix my two favourite things? A web home for Carnatic
+                        classical music, running on Next.js and Cloudflare Workers. It's early
+                        days for this one.
+                    </p>
+                    <ul class="tags"><li>Next.js</li><li>Cloudflare Workers</li></ul>
+                </article>
+
+                <article class="entry" id="project-kth">
+                    <div class="entry-head">
+                        <h3>KTH lab work</h3>
+                        <p class="entry-period">2024 - 2025</p>
+                    </div>
+                    <p>
+                        Coursework at KTH has been surprisingly fun. Two Kubernetes clusters
+                        joined over VXLAN serving Llama&nbsp;2 (with RDMA storage!), a PKI built
+                        from the ground up and a tiny software ISP speaking OSPF and BGP in
+                        Kathara.
+                    </p>
+                    <ul class="tags"><li>VXLAN</li><li>RDMA</li><li>PKI</li><li>OSPF</li><li>BGP</li></ul>
+                </article>
+                </div>
+            </section>
+
+            <footer class="site-foot">
+                <ul class="social-row">
+                    <li><a href="https://github.com/shivaswaroop40" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a href="https://linkedin.com/in/shivaswaroop-nittoor-krishnamurthy-67551a14b" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a href="https://x.com/podsandkapi" target="_blank" rel="noopener noreferrer">X</a></li>
+                    <li><a href="mailto:shivaswaroop40@gmail.com">Email</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                </ul>
+                <p class="foot-ask">
+                    If you've reached this far, thank you for taking time out of your busy day!
+                    Now send me a weird networking fact or a song recommendation. Seriously.
+                </p>
+                <p class="foot-meta">
+                    <span>© 2026 Shiva Swaroop N K</span>
+                    <span aria-hidden="true">·</span>
+                    <a href="/agent">Agents: this site speaks markdown</a>
+                </p>
+                <p class="agent-note" id="agent-note" hidden>
+                    Hello, agent. You may prefer <a href="/agent.md">/agent.md</a>, <a href="/llms.txt">/llms.txt</a>, or <a href="/resume.json">/resume.json</a>.
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="/main.js" defer></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Shiva Swaroop Nittoor Krishnamurthy",
-    "label": "Platform Software Engineer",
+    "label": "Platform Engineer",
     "email": "shivaswaroop40@gmail.com",
     "url": "https://shivu.io",
     "summary": "Platform engineer with about five years on Kubernetes and a networking background. Kubernetes, Go, GitOps, Terraform, and software supply-chain security. Co-organizer of Cloud Native Stockholm (CNCF).",
@@ -16,7 +16,7 @@
   "work": [
     {
       "name": "Ankra",
-      "position": "Platform Engineer (part-time)",
+      "position": "Master Thesis Student, Platform Engineer (part-time)",
       "location": "Stockholm, Sweden",
       "url": "https://ankra.ai",
       "startDate": "2026-01",
@@ -28,7 +28,7 @@
     },
     {
       "name": "Youmoni",
-      "position": "DevOps / Platform Engineer",
+      "position": "DevOps Engineer",
       "location": "Stockholm, Sweden",
       "url": "https://youmoni.com",
       "startDate": "2025-04",

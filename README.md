@@ -7,6 +7,10 @@ engineer in Stockholm. Plain HTML and CSS, no build step.
 
 - **`public/`** — the whole site: static HTML/CSS/JS, optimized photos, and the
   machine-readable routes (`agent.md`, `llms.txt`, `resume.json`).
+  The home page is the cluster; Work, Projects, Labs, Talks, Photos and For
+  recruiters are separate pages (`work.html` and so on, served at `/work`).
+  There is no build step, so the nav strip and footer are repeated in each
+  file: change them in all seven.
 - **`worker/index.js`** — a Cloudflare Worker in front of the assets. It handles
   **agent mode** (AI agents, crawlers, and CLI clients get markdown, detected via
   User-Agent, `Accept: text/markdown`, `?format=md`, or Cloudflare's verified-bot

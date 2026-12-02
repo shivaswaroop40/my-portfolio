@@ -60,7 +60,10 @@ const AGENT_UA =
   /\b(bot|crawler|spider|crawling|gptbot|chatgpt|oai-searchbot|claudebot|claude-web|claude-user|anthropic|perplexity|google-extended|geminibot|cohere|ccbot|bytespider|amazonbot|applebot|duckassistbot|meta-external|mistralai|youbot|phindbot|exabot|curl|wget|httpie|python-requests|python-urllib|aiohttp|httpx|go-http-client|node-fetch|undici|axios|libwww|okhttp|java\/|ruby|lua-resty)\b/i;
 
 // Paths that make sense to answer with the markdown mirror.
-const PAGE_PATHS = new Set(['/', '/index.html', '/agent', '/agent/']);
+const PAGE_PATHS = new Set([
+  '/', '/index.html', '/agent', '/agent/',
+  '/work', '/projects', '/labs', '/talks', '/photos', '/recruiters',
+]);
 
 function wantsMarkdown(request, url) {
   if (url.searchParams.get('format') === 'md') return true;

@@ -1,9 +1,9 @@
 # Shiva Swaroop N K
 
 > Personal site and portfolio of Shiva Swaroop N K (Shiva Swaroop Nittoor
-> Krishnamurthy), platform software engineer in Stockholm. Kubernetes,
+> Krishnamurthy), platform engineer in Stockholm. Kubernetes,
 > GitOps, software supply-chain security; Carnatic music and travel otherwise.
-> Platform Engineer at Ankra and Youmoni; MSc at KTH; CKA and Nebius AI CloudOps Engineer
+> DevOps engineer at Youmoni; master thesis student and platform engineer at Ankra; MSc at KTH; CKA and Nebius AI CloudOps Engineer
 > certified; co-organizer of Cloud Native Stockholm (CNCF) and community
 > organizer for the Agentic AI Foundation (formerly MLOps Community).
 
