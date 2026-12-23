@@ -62,8 +62,8 @@ machine-readable CV at [resume.json](/resume.json) (JSON Resume schema).
   blocked 30% to 88% of legitimate connections. Those connections open only on
   specific events, which traffic capture rarely sees, while the app's declared
   config recovered 90%. Released as
-  [netpol-readiness](https://github.com/shivaswaroop40/netpol-readiness), a Go
-  tool that lists what a policy would block before you enforce it.
+  [netpol-readiness](https://github.com/shivaswaroop40/netpol-readiness), a Python
+  tool with a [Go port](https://github.com/shivaswaroop40/npready-go) that lists what a policy would block before you enforce it.
 - **[Sift](https://shivu.io/sift/)** ([source](https://github.com/shivaswaroop40/sift)) —
   daily digest per field. A script reads every feed for a domain, an LLM scores
   each new item on depth, novelty and utility, and the top dozen become that
