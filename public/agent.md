@@ -154,6 +154,11 @@ Challenges:
 Blog: *Shiv Writes About Stuff*, https://shivu.io/blog (hosted on Notion).
 What he learns, builds, and breaks; not all of it technical.
 
+For the Parseable blog (https://www.parseable.com/blog), a benchmark of what
+it costs an AI agent to find a root cause on three telemetry stacks:
+
+- Total Tokens to Root Cause (Dec 2026) — https://www.parseable.com/blog/total-tokens-to-root-cause
+
 For the Ankra blog (https://ankra.ai/blog), hands-on guides for running real
 workloads on Kubernetes:
 

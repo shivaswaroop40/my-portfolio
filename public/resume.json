@@ -128,6 +128,13 @@
   ],
   "publications": [
     {
+      "name": "Total Tokens to Root Cause",
+      "publisher": "Parseable",
+      "releaseDate": "2026-12-02",
+      "url": "https://www.parseable.com/blog/total-tokens-to-root-cause",
+      "summary": "One AI agent, the same 24 hours of telemetry on Grafana LGTM, ClickHouse and Parseable, and 30 incident questions. What a correct answer costs on each stack."
+    },
+    {
       "name": "Postgres on Kubernetes Is No Longer a Dare",
       "publisher": "Ankra",
       "releaseDate": "2026-08-03",
