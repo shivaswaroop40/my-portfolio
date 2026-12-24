@@ -141,10 +141,11 @@
         }, 3200);
     }
 
-    var desk = document.querySelector('.metro');
+    var desk = document.querySelector('.still');
     if (desk) onDesk(); else onTrail();
 
-    // Home page: he hops between stations on the map and heads down into the one you pick.
+    // Home page: he hops between the things on the table and dives into the one you pick.
+    // still.js draws the things and tells each link where its top is (data-perch).
     function onDesk() {
         var DWELL_MS = 100;
         var DIVE_MS = 280;
@@ -152,7 +153,7 @@
 
         var actor = {
             mode: 'idle',    // idle | jump | land | dive
-            at: desk.querySelector('[data-start]'),
+            at: desk.querySelector('[data-home]'),
             heading: null,   // the element the current jump ends on
             x: 0,
             y: 0,
@@ -167,27 +168,15 @@
         var dwell = 0;
         var overdue = 0;
 
-        // Layout offsets inside the station, so a bump or squash in progress does not move him.
-        function box(el, node) {
-            var link = el.getBoundingClientRect();
+        function box(el) {
+            var own = el.getBoundingClientRect();
             var stage = desk.getBoundingClientRect();
-            return {
-                left: link.left - stage.left + node.offsetLeft,
-                top: link.top - stage.top + node.offsetTop,
-                width: node.offsetWidth,
-                height: node.offsetHeight
-            };
-        }
-
-        // On the landmark if the station has one, otherwise on its dot.
-        function footing(el) {
-            return el.querySelector('img.stop-art') || el.querySelector('.stop-dot');
+            return { left: own.left - stage.left, top: own.top - stage.top, width: own.width, height: own.height };
         }
 
         function perch(el) {
-            var node = footing(el);
-            var at = node.matches('img') ? el.getAttribute('data-perch').split(' ') : [50, 10];
-            var b = box(el, node);
+            var at = (el.getAttribute('data-perch') || '50 0').split(' ');
+            var b = box(el);
             return { x: b.left + b.width * at[0] / 100, y: b.top + b.height * at[1] / 100 };
         }
 
@@ -222,22 +211,18 @@
         function land(now) {
             actor.mode = 'land';
             actor.since = now;
-            [footing(actor.at), canvas].forEach(function (el) {
-                el.animate({ transform: ['translateY(4px)', 'none'] }, { duration: LAND_MS * 2, easing: 'ease-out' });
-            });
+            actor.at.dispatchEvent(new CustomEvent('shiv-land'));
+            canvas.animate({ transform: ['translateY(4px)', 'none'] }, { duration: LAND_MS * 2, easing: 'ease-out' });
         }
 
         function dive(now) {
             actor.mode = 'dive';
             actor.since = now;
-            var dot = actor.at.querySelector('.stop-dot');
-            var b = box(actor.at, dot);
+            var into = (actor.at.getAttribute('data-heart') || '50 50').split(' ');
+            var b = box(actor.at);
             actor.from = { x: actor.x, y: actor.y };
-            actor.to = { x: b.left + b.width / 2, y: b.top + b.height / 2 };
-            dot.animate(
-                { transform: ['none', 'scale(1.5)', 'scale(0.9)', 'none'], offset: [0, 0.6, 0.85, 1] },
-                { duration: DIVE_MS + 120, easing: 'ease-out' }
-            );
+            actor.to = { x: b.left + b.width * into[0] / 100, y: b.top + b.height * into[1] / 100 };
+            actor.at.dispatchEvent(new CustomEvent('shiv-dive'));
         }
 
         function finish() {
@@ -247,7 +232,7 @@
             target.onArrive = null;
             clearTimeout(overdue);
             onArrive();
-            // A same-page link leaves him inside the station; let him climb back out.
+            // A same-page link leaves him inside the thing; let him climb back out.
             setTimeout(stand, 600);
         }
 
@@ -313,7 +298,7 @@
             go(el, null);
         }
 
-        Array.prototype.forEach.call(desk.querySelectorAll('.stop-link'), function (el) {
+        Array.prototype.forEach.call(desk.querySelectorAll('.thing'), function (el) {
             el.addEventListener('pointerenter', function (event) {
                 if (event.pointerType !== 'mouse') return;
                 clearTimeout(dwell);
@@ -326,7 +311,7 @@
         });
 
         desk.addEventListener('click', function (event) {
-            var el = event.target.closest('.stop-link');
+            var el = event.target.closest('.thing');
             if (!el || reduced.matches) return;
             if (!el.href) return wander(el);
             if (event.defaultPrevented || event.button !== 0 ||
@@ -346,14 +331,17 @@
         new ResizeObserver(function () {
             if (actor.mode === 'idle') stand();
         }).observe(desk);
+        desk.addEventListener('still-layout', function () {
+            if (actor.mode === 'idle') stand();
+        });
         // The web font arrives late and moves everything under him.
         if (document.fonts) document.fonts.ready.then(function () {
             if (actor.mode === 'idle') stand();
         });
     }
 
-    // Every other page: the line runs along the bottom, with a stop per heading, and he
-    // rides it as far as you have read.
+    // Every other page: a line runs along the bottom with a stop per heading, and he walks
+    // it as far as you have read.
     function onTrail() {
         var DROP_MS = 420;
         var DROP_FROM = 240;
@@ -361,8 +349,6 @@
         var trail = document.createElement('div');
         trail.className = 'trail';
         trail.setAttribute('aria-hidden', 'true');
-        var LINES = { '/projects': 'building', '/labs': 'building', '/talks': 'community', '/photos': 'life' };
-        trail.setAttribute('data-line', LINES[location.pathname.replace(/\.html$/, '')] || 'work');
         var marks = Array.prototype.map.call(
             document.querySelectorAll('main .section-title, main .entry h3'),
             function (heading) {
@@ -386,7 +372,7 @@
         var cheered = false;
         var raf = 0;
 
-        function floor() { return trail.offsetHeight - 19; }
+        function floor() { return trail.offsetHeight - 16; }
 
         function read() {
             var room = document.documentElement.scrollHeight - window.innerHeight;

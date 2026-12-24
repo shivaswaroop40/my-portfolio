@@ -6,7 +6,7 @@
     <title>Shiva Swaroop N K</title>
     <meta name="description" content="Shiva Swaroop N K, platform engineer in Stockholm. Kubernetes and GitOps for work, Carnatic music and travel otherwise. Co-organizer of Cloud Native Stockholm (CNCF).">
     <link rel="canonical" href="https://shivu.io/">
-    <meta name="theme-color" content="#F5F6F2">
+    <meta name="theme-color" content="#F6F1E7">
     <meta property="og:title" content="Shiva Swaroop N K">
     <meta property="og:description" content="Platform engineer in Stockholm. Kubernetes, GitOps, Carnatic music, and the road.">
     <meta property="og:url" content="https://shivu.io/">
@@ -23,8 +23,18 @@
     <meta name="twitter:image" content="https://shivu.io/assets/profile.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/environments/RoomEnvironment.js":"/vendor/three/RoomEnvironment.js","three/addons/geometries/RoundedBoxGeometry.js":"/vendor/three/RoundedBoxGeometry.js"}}</script>
     <link rel="stylesheet" href="/styles.css">
+    <style>
+        /* The way into the game: a pill under the drum's label, inside a 44px target. */
+        .tala-entry { display: grid; place-items: center; width: max-content; min-height: 44px; margin: 0 auto; font-size: 14px; font-weight: 600; line-height: 1; color: #B4472B; text-decoration: none; }
+        .tala-entry span { padding: 7px 13px 8px; background: var(--ink); border: 1px solid #B4472B; border-radius: 999px; }
+        .tala-entry:hover, .tala-entry:focus-visible { color: var(--ink); }
+        .tala-entry:hover span, .tala-entry:focus-visible span { background: #B4472B; }
+        @media (min-width: 1000px) and (max-width: 1180px) { .tala-entry { font-size: 12.5px; } .tala-entry span { padding-inline: 9px; } }
+        .is-live .tala-entry { position: absolute; translate: -50% 0; pointer-events: auto; }
+    </style>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
     <link rel="alternate" type="text/markdown" href="/agent.md" title="Markdown version for agents">
     <script type="application/ld+json">
@@ -75,91 +85,35 @@
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav class="section-nav" aria-label="Site">
-        <ul>
-            <li><a href="/" aria-current="page">Home</a></li>
-            <li><a href="/work">Work</a></li>
-            <li><a href="/projects">Projects</a></li>
-            <li><a href="/labs">Labs</a></li>
-            <li><a href="/talks">Talks</a></li>
-            <li><a href="/photos">Photos</a></li>
-            <li><a href="/recruiters">For recruiters</a></li>
-            <li><a href="/#contact">Contact</a></li>
-        </ul>
+    <nav class="top-links" aria-label="Site">
+        <a class="top-cta" href="/recruiters">The one-page version</a>
+        <button type="button" id="sound-toggle" aria-pressed="false" hidden>Sound off</button>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
     </nav>
 
     <main id="main">
-        <header class="masthead">
-            <p class="masthead-route">Bengaluru <span aria-hidden="true">→</span><span class="visually-hidden">to</span> Stockholm</p>
-            <h1>Shiva Swaroop N K</h1>
-            <p class="masthead-role">Platform engineer. Kubernetes for work, Carnatic music and the road otherwise.</p>
-            <p class="masthead-how">
-                This is the map of everything I do. Point at a station and I'll hop over.
-                Pick one and I'll head down with you.
-                <a href="/recruiters">In a hurry? The one-page version</a>
-            </p>
-        </header>
-
-        <div class="metro">
-            <svg class="metro-lines" viewBox="0 0 1180 600" aria-hidden="true" focusable="false">
-                <path data-line="life" d="M70 318 V158 Q70 118 110 118 H572"/>
-                <path data-line="community" d="M650 318 V158 Q650 118 690 118 H1140"/>
-                <path data-line="building" d="M390 318 V478 Q390 518 430 518 H1140"/>
-                <path data-line="work" d="M70 318 H1140"/>
-            </svg>
-            <p class="metro-end" style="--x: 70px; --y: 318px">Bengaluru</p>
-            <section class="line" data-line="work" aria-labelledby="line-work">
-                <h2 class="line-name" id="line-work" style="--x: 100px; --y: 318px">Work line</h2>
-                <ul class="stops">
-                    <li class="stop" data-status="completed" style="--x: 175px; --y: 318px"><a class="stop-link" data-perch="50 100" href="/work"><span class="stop-art"></span><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Ramaiah</span><span class="stop-what">BE Telecom · 2017-21</span></span></a></li>
-                    <li class="stop stop-hub label-left" data-status="completed" style="--x: 390px; --y: 318px"><a class="stop-link" data-perch="50 100" href="/work#work-infinite"><span class="stop-art"></span><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Infinite</span><span class="stop-what">Software engineer · 2021-24</span></span></a></li>
-                    <li class="stop stop-hub" data-status="completed" style="--x: 650px; --y: 318px"><a class="stop-link" data-perch="50 100" href="/work"><span class="stop-art"></span><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">KTH</span><span class="stop-what">MSc · 2024-26</span></span></a></li>
-                    <li class="stop" data-status="running" style="--x: 800px; --y: 318px"><a class="stop-link" data-perch="50 100" href="/work#work-youmoni"><span class="stop-art"></span><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Youmoni</span><span class="stop-what">DevOps engineer · since 2025</span></span></a></li>
-                    <li class="stop" data-status="running" style="--x: 1000px; --y: 318px"><a class="stop-link" data-perch="40.4 15" data-start href="/work#work-ankra"><img class="stop-art" src="/assets/objects/laptop.svg" alt="" width="56" height="56"><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Ankra</span><span class="stop-what">Platform engineer · until Dec 2026</span></span></a></li>
-                    <li class="stop stop-end" data-status="running" style="--x: 1140px; --y: 318px"><a class="stop-link" data-perch="50 10.4" href="#contact"><img class="stop-art" src="/assets/objects/tumbler.svg" alt="" width="56" height="56"><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Stockholm</span><span class="stop-what">Say hi, kapi is on me</span></span></a></li>
-                </ul>
-            </section>
-            <section class="line" data-line="community" aria-labelledby="line-community">
-                <h2 class="line-name" id="line-community" style="--x: 712px; --y: 118px">Community line</h2>
-                <ul class="stops">
-                    <li class="stop" data-status="running" style="--x: 780px; --y: 118px"><a class="stop-link" data-perch="50 100" href="/talks"><span class="stop-art"></span><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Cloud Native Stockholm</span><span class="stop-what">Co-organizer</span></span></a></li>
-                    <li class="stop" data-status="running" style="--x: 900px; --y: 118px"><a class="stop-link" data-perch="50 100" href="/talks"><span class="stop-art"></span><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Agentic AI Foundation</span><span class="stop-what">Organizer</span></span></a></li>
-                    <li class="stop" data-status="running" style="--x: 1020px; --y: 118px"><a class="stop-link" data-perch="50 7.9" href="/talks"><img class="stop-art" src="/assets/objects/microphone.svg" alt="" width="56" height="56"><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Talks</span><span class="stop-what">Five so far</span></span></a></li>
-                    <li class="stop stop-end" data-status="running" style="--x: 1140px; --y: 118px"><a class="stop-link" data-perch="71.7 23.3" href="/talks#writing"><img class="stop-art" src="/assets/objects/notebook.svg" alt="" width="56" height="56"><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Writing</span><span class="stop-what">Parseable and Ankra</span></span></a></li>
-                </ul>
-            </section>
-            <section class="line" data-line="building" aria-labelledby="line-building">
-                <h2 class="line-name" id="line-building" style="--x: 452px; --y: 518px">Building line</h2>
-                <ul class="stops">
-                    <li class="stop" data-status="completed" style="--x: 520px; --y: 518px"><a class="stop-link" data-perch="46.2 5.4" href="/projects#project-thesis"><img class="stop-art" src="/assets/objects/resume.svg" alt="" width="56" height="56"><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Master thesis</span><span class="stop-what">KTH and Ankra · 2026</span></span></a></li>
-                    <li class="stop" data-status="running" style="--x: 644px; --y: 518px"><a class="stop-link" data-perch="50 13.8" href="/labs#practice"><img class="stop-art" src="/assets/objects/flask.svg" alt="" width="56" height="56"><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">iximiuz Labs</span><span class="stop-what">2 tutorials, 5 challenges</span></span></a></li>
-                    <li class="stop" data-status="running" style="--x: 768px; --y: 518px"><a class="stop-link" data-perch="50 26.7" href="/labs#oss"><img class="stop-art" src="/assets/objects/container.svg" alt="" width="56" height="56"><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Open source</span><span class="stop-what">containerImages</span></span></a></li>
-                    <li class="stop" data-status="running" style="--x: 892px; --y: 518px"><a class="stop-link" data-perch="50 100" href="/projects#project-sift"><span class="stop-art"></span><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Sift</span><span class="stop-what">Daily news digest</span></span></a></li>
-                    <li class="stop" data-status="running" style="--x: 1016px; --y: 518px"><a class="stop-link" data-perch="50 100" href="/projects#project-carnatic"><span class="stop-art"></span><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">carnatic.xyz</span><span class="stop-what">Early days</span></span></a></li>
-                    <li class="stop stop-end" data-status="completed" style="--x: 1140px; --y: 518px"><a class="stop-link" data-perch="50 100" href="/projects#project-4sight"><span class="stop-art"></span><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">4sight</span><span class="stop-what">3D explorer for time</span></span></a></li>
-                </ul>
-            </section>
-            <section class="line" data-line="life" aria-labelledby="line-life">
-                <h2 class="line-name" id="line-life" style="--x: 128px; --y: 118px">Life line</h2>
-                <ul class="stops">
-                    <li class="stop" data-status="running" style="--x: 200px; --y: 118px"><button type="button" class="stop-link" data-perch="50.8 24.2" id="music-toggle" aria-pressed="false"><img class="stop-art" src="/assets/objects/mridangam.svg" alt="" width="56" height="56"><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Carnatic music</span><span class="stop-what music-btn-label">Play Reethigowla</span></span></button></li>
-                    <li class="stop" data-status="running" style="--x: 328px; --y: 118px"><a class="stop-link" data-perch="50.8 7.1" href="#about"><img class="stop-art" src="/assets/objects/suitcase.svg" alt="" width="56" height="56"><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Europe before 28</span><span class="stop-what">Every country</span></span></a></li>
-                    <li class="stop" data-status="running" style="--x: 456px; --y: 118px"><a class="stop-link" data-perch="51.2 27.1" href="/photos"><img class="stop-art" src="/assets/objects/camera.svg" alt="" width="56" height="56"><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Photos</span><span class="stop-what">From the road</span></span></a></li>
-                    <li class="stop stop-end" data-status="running" style="--x: 572px; --y: 118px"><div class="stop-link" data-perch="48.8 25.8"><img class="stop-art" src="/assets/objects/books.svg" alt="" width="56" height="56"><span class="stop-dot"></span><span class="stop-text"><span class="stop-name">Reading</span><span class="stop-what">T.M. Krishna, Advaita Vedanta</span></span></div></li>
-                </ul>
-            </section>
-            <div class="metro-key">
-                <p><strong>How to read it.</strong> Four lines, one station per thing. They all start from the Work line, at the point in my life where they began.</p>
-                <ul>
-                    <li data-status="running"><span class="stop-dot"></span>Running now</li>
-                    <li data-status="completed"><span class="stop-dot"></span>Done</li>
-                    <li class="stop-hub"><span class="stop-dot"></span>Where a new line began</li>
-                </ul>
-            </div>
+        <section class="still" aria-label="My things">
+            <header class="intro">
+                <h1>Shiva Swaroop N&nbsp;K</h1>
+                <p class="intro-role">Platform Engineer in Stockholm.</p>
+            </header>
+            <canvas class="still-canvas" aria-hidden="true"></canvas>
+            <ul class="things">
+                <li><a class="thing" data-thing="laptop" data-home href="/work"><span class="thing-name">Work</span><span class="thing-what">Youmoni, Ankra and before</span></a></li>
+                <li><a class="thing" data-thing="blocks" href="/projects"><span class="thing-name">Projects</span><span class="thing-what">Thesis, Sift, 4sight</span></a></li>
+                <li><a class="thing" data-thing="flask" href="/labs"><span class="thing-name">Labs</span><span class="thing-what">iximiuz and open source</span></a></li>
+                <li><a class="thing" data-thing="microphone" href="/talks"><span class="thing-name">Talks</span><span class="thing-what">The same, but out loud</span></a></li>
+                <li><a class="thing" data-thing="books" href="/talks#writing"><span class="thing-name">Writing</span><span class="thing-what">Things I couldn’t keep to myself</span></a></li>
+                <li><a class="thing" data-thing="camera" href="/photos"><span class="thing-name">Photos</span><span class="thing-what">From the road</span></a></li>
+                <li><button type="button" class="thing" data-thing="mridangam" id="music-toggle" aria-pressed="false"><span class="thing-name">Carnatic music</span><span class="thing-what music-btn-label">Play Reethigowla</span></button>
+                    <a class="tala-entry" href="/tala"><span>Play the tala game</span></a></li>
+                <li><a class="thing" data-thing="tumbler" href="#contact"><span class="thing-name">Say hi</span><span class="thing-what">Kapi is on me</span></a></li>
+            </ul>
             <audio id="ambient-music" preload="none" loop>
                 <source src="/assets/audio/reethigowla.mp3" type="audio/mpeg">
             </audio>
-        </div>
+        </section>
 
         <div class="page">
             <section class="section" id="about" aria-labelledby="about-heading">
@@ -169,10 +123,10 @@
                 </div>
                 <div class="about-text">
                     <p>
-                        Hello! I'm a DevOps engineer at <a href="https://youmoni.com" target="_blank" rel="noopener noreferrer">Youmoni</a>,
-                        and a master thesis student and platform engineer at
+                        Hello! I'm a DevOps engineer at <a href="https://youmoni.com" target="_blank" rel="noopener noreferrer">Youmoni</a>.
+                        Until recently I was also a master thesis student and platform engineer at
                         <a href="https://ankra.ai" target="_blank" rel="noopener noreferrer">Ankra</a>,
-                        all at once (I like keeping my plate full).
+                        both at once (I like keeping my plate full).
                         Long story short, the job is Kubernetes all the way down.
                     </p>
                     <p>
@@ -231,7 +185,19 @@
         <span aria-hidden="true">♪</span> Pause Reethigowla
     </button>
 
+    <script>
+        // still.js lays the drum's button over the drum. The game link follows it.
+        document.querySelector('.still').addEventListener('still-layout', function () {
+            var drum = document.getElementById('music-toggle').style;
+            var entry = document.querySelector('.tala-entry').style;
+            entry.left = parseFloat(drum.left) + parseFloat(drum.width) / 2 + 'px';
+            entry.top = parseFloat(drum.top) + parseFloat(drum.height) + 'px';
+        });
+    </script>
     <script src="/main.js" defer></script>
     <script src="/shiv.js" defer></script>
+    <script src="/strokes.js" defer></script>
+    <script src="/sound.js" defer></script>
+    <script type="module" src="/still.js"></script>
 </body>
 </html>

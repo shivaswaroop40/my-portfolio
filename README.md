@@ -44,7 +44,11 @@ npx wrangler deploy   # deploy to Cloudflare (shivu.io)
 CI: pushes to `main` deploy via `.github/workflows/deploy.yml`
 (needs `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` repo secrets).
 
-## 404
+## Keep the tala
 
-The 404 page still has the 2048 game with a local leaderboard. Some things are
-load-bearing.
+"Keep the tala" is a call-and-response mridangam rhythm game at `/tala` and on
+the 404 page (`public/tala.js`, `public/tala.css`). Today's phrase is the same
+for every visitor on a given UTC day. The Today and All time boards are shared
+across visitors through `/api/tala/scores`, stored in the `Leaderboard` Durable
+Object in `worker/scores.js`. Scores come from the browser, so they can be
+faked.

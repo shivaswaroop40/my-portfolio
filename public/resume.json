@@ -159,7 +159,8 @@
   ],
   "languages": [
     { "language": "English", "fluency": "Fluent" },
-    { "language": "Kannada", "fluency": "Native" }
+    { "language": "Kannada", "fluency": "Native" },
+    { "language": "Swedish", "fluency": "Beginner" }
   ],
   "interests": [
     { "name": "Carnatic classical music" },

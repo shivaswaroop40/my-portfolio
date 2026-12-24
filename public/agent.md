@@ -1,7 +1,7 @@
 # Shiva Swaroop N K
 
 > Platform engineer in Stockholm, Sweden. Kubernetes, Go, GitOps, and
-> software supply-chain security. DevOps engineer at Youmoni; master thesis student and platform engineer at Ankra; MSc Communication
+> software supply-chain security. DevOps engineer at Youmoni; previously master thesis student and platform engineer at Ankra; MSc Communication
 > Systems at KTH Royal Institute of Technology (2024–2026). Co-organizer of
 > Cloud Native Stockholm (CNCF). Otherwise: Carnatic classical music, travel,
 > filter coffee (@podsandkapi = Kubernetes pods + kaapi).
@@ -89,6 +89,12 @@ machine-readable CV at [resume.json](/resume.json) (JSON Resume schema).
   supply-chain reference pipeline he actually uses: multi-arch builds to GHCR,
   Cosign signing, Trivy scanning, SBOMs, and a Kyverno ClusterPolicy that
   rejects unsigned images at admission.
+- **[kiac](https://github.com/saiyam1814/kiac)** (contributor, 2026) — local
+  Kubernetes on Apple's container framework. Merged:
+  [one-flag flannel on the full kernel](https://github.com/saiyam1814/kiac/pull/49),
+  [hash:ip,port ipsets for Calico](https://github.com/saiyam1814/kiac/pull/104),
+  [full-kernel pin bump](https://github.com/saiyam1814/kiac/pull/107). In review:
+  [one-flag Calico](https://github.com/saiyam1814/kiac/pull/108).
 - More on [GitHub](https://github.com/shivaswaroop40).
 
 ## Challenges and tutorials authored
@@ -171,7 +177,7 @@ workloads on Kubernetes:
 - Experience: about 5 years on Kubernetes (Ankra 2026; Youmoni 2025–present; Infinite Computer Solutions 2021–2024)
 - Strengths: Kubernetes, Go, GitOps (Flux, ArgoCD), Terraform, AWS, supply-chain security
 - Credentials: CKA; Nebius AI CloudOps Engineer; MSc Communication Systems, KTH (2024–2026)
-- Languages: English (fluent), Kannada (native)
+- Languages: English (fluent), Kannada (native), Swedish (beginner)
 - Full CV: https://shivu.io/resume.json
 
 ## Contact

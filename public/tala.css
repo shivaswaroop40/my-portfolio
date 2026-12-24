@@ -1,0 +1,380 @@
+/* Keep the tala: the game at /tala, and the 404 page that embeds it. */
+
+.lost { max-width: 1440px; margin: 0 auto; padding: clamp(12px, 2vh, 28px) var(--gutter) 64px; }
+.lost-head h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(36px, 4.4vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+.lost-head p { margin: 10px 0 0; font-size: 18px; line-height: 1.45; }
+
+/* The page of its own */
+.tala-page { max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); }
+.tala-intro { padding-top: 16px; }
+.tala-intro h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(36px, 4.4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+.lost .tala-heading {
+    margin: clamp(16px, 3vh, 36px) 0 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1.1;
+}
+
+.tala {
+    --terracotta: #B4472B;
+    display: grid;
+    gap: 48px;
+    margin-top: 10px;
+}
+.tala [hidden], .tala[hidden] { display: none; }
+@media (min-width: 960px) {
+    .tala { grid-template-columns: minmax(0, 1fr) 264px; gap: 64px; align-items: start; }
+}
+
+.tala-game { position: relative; min-width: 0; scroll-margin: 8px; }
+/* Clear of the sticky links. */
+@media (min-width: 1200px) { .tala-page .tala-game { scroll-margin-top: 72px; } }
+.tala-switch { display: flex; width: max-content; min-width: 0; margin: 0 auto; padding: 3px; border: 0; background: var(--surface); border-radius: 999px; }
+.tala-switch label { position: relative; cursor: pointer; }
+.tala-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.tala-switch span { display: grid; place-items: center; min-height: 38px; padding: 0 16px; font-size: 15px; font-weight: 500; color: var(--muted); border-radius: 999px; white-space: nowrap; }
+.tala-switch input:checked + span { color: var(--text); background: var(--ink); box-shadow: 0 1px 4px rgba(74, 48, 24, 0.18); }
+.tala-switch input:focus-visible + span { outline: 3px solid var(--coin); outline-offset: 2px; }
+.tala-switch:disabled label { cursor: default; }
+.tala-switch:disabled input:not(:checked) + span { opacity: 0.6; }
+/* On the title's line, at the far end. */
+.tala-sound { position: absolute; right: 0; bottom: 100%; min-height: 44px; padding: 0 4px; font: inherit; font-size: 15px; color: var(--muted); background: none; border: 0; cursor: pointer; }
+.tala-sound[aria-pressed="true"] { color: var(--terracotta); }
+.tala-sound:hover { color: var(--text); }
+.tala-hud { display: flex; justify-content: flex-end; gap: 24px; margin: 0; pointer-events: none; }
+:is(.is-live, .is-tuning) .tala-hud { position: absolute; z-index: 2; top: 0; right: 0; }
+.tala:is([data-mode="ready"], [data-mode="over"]) .tala-hud { visibility: hidden; }
+.tala-hud dt { font-size: 14px; line-height: 1.3; color: var(--muted); }
+.tala-hud dd { min-width: 2ch; margin: 0; font-weight: 600; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.tala-hud div:nth-child(2) dd { min-width: 5ch; }
+.tala-strikes { display: inline-flex; gap: 5px; }
+.tala-strikes i { width: 12px; height: 12px; border: 2px solid var(--terracotta); border-radius: 50%; }
+.tala-strikes .is-spent { background: var(--terracotta); }
+
+
+/* What is happening on the left, the button or the verdict on the right. */
+.tala-say { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px; min-height: 48px; }
+.tala-status { margin: 0; font-family: var(--font-display); font-size: 26px; line-height: 1.15; text-align: right; }
+.tala-action { display: grid; align-items: center; justify-items: start; min-height: 48px; }
+.tala-action > * { grid-area: 1 / 1; }
+.tala-verdict { margin: 0; font-size: 18px; font-weight: 600; color: var(--muted); }
+.tala-verdict.is-perfect, .tala-verdict.is-good { color: var(--coin); }
+.tala-verdict.is-wrong, .tala-verdict.is-missed { color: var(--terracotta); }
+.tala-button {
+    min-height: 48px;
+    padding: 0 26px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--text);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+}
+.tala-button:hover { background: var(--terracotta); }
+.tala-button:disabled { color: var(--muted); background: var(--border); cursor: default; }
+
+/* Under the stage. Both halves keep their room, so the page never changes height. */
+.tala-under { display: grid; margin-top: 8px; }
+.tala-setup, .tala-track { grid-area: 1 / 1; min-width: 0; }
+.tala-setup { padding-top: 8px; }
+.tala[data-mode="playing"] .tala-setup, .tala:not([data-mode="playing"]) .tala-track { visibility: hidden; }
+
+/* The cycle: the phrase above, the eight hand signs of Adi tala below. */
+.tala-track { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; }
+.tala-caption { width: 5.4em; margin: 48px 0 0; font-size: 14px; line-height: 1.3; color: var(--muted); }
+.tala-cycle { position: relative; }
+.tala-slots { position: relative; height: 58px; }
+.tala-counts { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-top: 2px solid var(--border); }
+.tala-count { position: relative; display: grid; justify-items: center; padding-top: 10px; color: #8E8271; }
+/* The cycle is 4 + 2 + 2. */
+.tala-count:nth-child(5)::before, .tala-count:nth-child(7)::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.tala-count svg { width: 48px; height: 48px; padding: 5px; border-radius: 50%; fill: currentColor; }
+.tala-count .is-counted { fill: var(--terracotta); }
+.tala-count path.is-counted { fill: none; stroke: var(--terracotta); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tala-count small { font-size: 15px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--muted); }
+.tala-count.is-now { color: var(--text); }
+.tala-count.is-now svg { background: #F0D9C2; box-shadow: 0 0 0 3px #F0D9C2; }
+.tala-count.is-now small { font-weight: 700; color: var(--text); }
+.tala-marker {
+    position: absolute;
+    top: 53px;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    background: var(--terracotta);
+    border-radius: 50%;
+}
+.tala-slot {
+    position: absolute;
+    bottom: 6px;
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 24px;
+    margin-left: -25px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    border-radius: 12px;
+}
+.tala-slot.is-between { bottom: 32px; }
+.tala-slot:not(.is-shown)::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+}
+.tala-slot.is-perfect, .tala-slot.is-good { color: var(--ink); background: var(--coin); }
+.tala-slot.is-early, .tala-slot.is-late { color: var(--coin); box-shadow: inset 0 0 0 2px var(--coin); }
+.tala-slot.is-wrong, .tala-slot.is-missed { color: var(--terracotta); text-decoration: line-through; }
+
+
+/* The stage: him, the drum and its mirror, and after a run the score. */
+.tala-stage { container-type: inline-size; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
+.tala-drum { display: none; }
+.tala-player { position: relative; justify-self: center; width: 180px; }
+.tala-player canvas { display: block; width: 180px; height: 120px; position: relative; image-rendering: pixelated; }
+/* The same soft patch the drum has under it. */
+.tala-player::before { content: ""; position: absolute; left: -8%; right: -8%; bottom: -10%; height: 34%; background: radial-gradient(closest-side, rgba(74, 48, 24, 0.36) 50%, transparent); }
+.tala-bubble {
+    position: absolute;
+    left: 100%;
+    top: 4px;
+    font-family: var(--font-display);
+    font-size: 40px;
+    line-height: 1;
+    color: var(--terracotta);
+}
+
+.tala-pads {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(6px, 2vw, 20px);
+    max-width: 560px;
+    width: 100%;
+    margin: 16px auto 0;
+}
+.tala-pads:focus { outline: none; }
+.tala-pad {
+    padding: 0;
+    font: inherit;
+    color: var(--text);
+    background: none;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.tala-label { display: grid; justify-items: center; gap: 10px; }
+/* A mridangam head, for the flat pads: leather rim, pale skin, black centre. */
+.tala-skin {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    font-family: var(--font-display);
+    font-size: clamp(18px, 2.4vw, 26px);
+    line-height: 1;
+    color: var(--ink);
+    background: radial-gradient(circle closest-side, #2A211B 64%, #F9EFDA 65% 86%, #B98A5E 87% 99%, transparent 100%);
+}
+.tala-pad:hover .tala-skin { background: radial-gradient(circle closest-side, #2A211B 64%, #F9EFDA 65% 86%, #9A6B42 87% 99%, transparent 100%); }
+.tala-pad.is-lit .tala-skin { background: radial-gradient(circle closest-side, var(--terracotta) 64%, #F9EFDA 65% 86%, var(--terracotta) 87% 99%, transparent 100%); }
+.tala-pad kbd {
+    min-width: 28px;
+    padding: 3px 8px;
+    font: 600 14px/1.4 var(--font-body);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .tala-skin { transition: scale 0.12s ease-out; }
+    .tala-pad.is-lit .tala-skin { scale: 0.94; transition-duration: 0s; }
+}
+
+.tala-stage.is-tuning .tala-pads { visibility: hidden; }
+.tala[data-mode="over"] .tala-pads { display: none; }
+
+/* With WebGL the pads turn into clear hit zones laid over the drum by tala.js. */
+/* --rest is everything above and below the drum that has to share the window with it. */
+.tala-stage { --rest: 420px; }
+.lost .tala-stage { --rest: 480px; }
+:is(.is-live, .is-tuning) .tala-drum { display: block; grid-area: 1 / 1; width: 100%; height: clamp(290px, calc(100svh - var(--rest)), 336px); mask-image: linear-gradient(to top, transparent, #000 48px); }
+:is(.is-live, .is-tuning) .tala-player { position: absolute; bottom: 10px; left: 0; width: 144px; pointer-events: none; }
+/* Whole multiples of his 36x24 pixels. */
+:is(.is-live, .is-tuning) .tala-player canvas { width: 144px; height: 96px; }
+.is-live .tala-bubble { top: auto; bottom: 0; }
+.is-live .tala-pads { position: absolute; inset: 0; display: block; max-width: none; margin: 0; pointer-events: none; }
+.is-live .tala-pad { position: absolute; translate: -50% -50%; border-radius: 50%; pointer-events: auto; touch-action: none; }
+.is-live .tala-pad[data-stroke="tha"], .is-live .tala-pad[data-stroke="dhi"] { z-index: 1; }
+.is-live .tala-label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    translate: calc(-50% + var(--label-x, 0px)) calc(-50% + var(--label-y, 0px));
+    padding: 4px 5px 4px 12px;
+    background: rgba(255, 251, 243, 0.94);
+    border-radius: 999px;
+    box-shadow: 0 1px 5px rgba(74, 48, 24, 0.28);
+}
+.is-live .tala-skin { width: auto; aspect-ratio: auto; font-size: 20px; color: var(--text); background: none; scale: none; }
+.is-live .tala-pad:hover .tala-skin { background: none; }
+.is-live .tala-pad kbd { min-width: 24px; padding: 2px 6px; font-size: 13px; background: var(--bg); border-radius: 999px; }
+.is-live .tala-pad.is-lit .tala-skin { color: var(--ink); background: none; scale: none; }
+.is-live .tala-pad.is-lit .tala-label { background: var(--terracotta); }
+
+@container (max-width: 599px) {
+    :is(.is-live, .is-tuning) .tala-hud { left: 0; justify-content: space-between; }
+    .is-live .tala-label { gap: 5px; padding: 3px 4px 3px 9px; }
+    .is-live .tala-skin { font-size: 17px; }
+    .is-live .tala-bubble { font-size: 28px; }
+    .is-live .tala-pad kbd { min-width: 20px; padding: 1px 5px; font-size: 12px; }
+}
+@container (min-width: 600px) {
+    :is(.is-live, .is-tuning) .tala-drum { height: clamp(290px, calc(100svh - var(--rest)), 372px); }
+    :is(.is-live, .is-tuning) .tala-player { bottom: 40px; left: 1%; width: 180px; }
+    :is(.is-live, .is-tuning) .tala-player canvas { width: 180px; height: 120px; }
+    .is-live .tala-bubble { left: 0; right: 0; top: -52px; bottom: auto; text-align: center; font-size: 44px; }
+}
+@container (min-width: 700px) {
+    :is(.is-live, .is-tuning) .tala-player { width: 216px; }
+    :is(.is-live, .is-tuning) .tala-player canvas { width: 216px; height: 144px; }
+}
+
+/* The score sits on the stage like a card, so the drum stays where it was. */
+.tala-over { justify-self: center; width: min(100%, 23rem); padding: 14px 18px 16px; background: rgba(255, 251, 243, 0.985); border-radius: 16px; box-shadow: 0 6px 24px rgba(74, 48, 24, 0.2); }
+.is-live .tala-over { position: absolute; z-index: 3; top: 0; left: 0; right: 0; margin: 0 auto; }
+@container (min-width: 600px) {
+    .is-live .tala-over { left: max(196px, 27%); right: auto; }
+}
+.tala-over:focus { outline: none; }
+.tala-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin: 0; line-height: 1.3; }
+.tala-final { font-family: var(--font-display); font-size: 46px; line-height: 1; }
+.tala-best { color: var(--muted); }
+.tala-form { margin-top: 10px; }
+.tala-form label { display: block; margin-bottom: 6px; font-size: 15px; }
+.tala-row { display: flex; gap: 10px; }
+.tala-row input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 14px;
+    font: inherit;
+    text-transform: uppercase;
+    color: var(--text);
+    background: var(--ink);
+    border: 1px solid var(--muted);
+    border-radius: 10px;
+}
+.tala-note { min-height: 1.4em; margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.tala-copied:empty { display: none; }
+.tala-note.is-bad { color: var(--terracotta); }
+
+.tala-copy { min-height: 44px; margin-top: 8px; padding: 0 20px; font: inherit; font-weight: 600; color: var(--text); background: none; border: 1px solid var(--muted); border-radius: 999px; cursor: pointer; }
+.tala-copy:hover { color: var(--terracotta); border-color: var(--terracotta); }
+
+.tala-mirror-note { display: none; }
+.has-drum .tala-mirror-note { display: inline; }
+.tala-what { max-width: 36rem; margin: 12px auto 0; text-align: center; font-size: 15px; color: var(--muted); }
+.tala-live { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.tala-board h2 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 28px; line-height: 44px; }
+.tala-tabs { display: flex; gap: 20px; margin-top: 6px; border-bottom: 1px solid var(--border); }
+.tala-tabs button { min-height: 44px; padding: 0; font: inherit; font-size: 16px; color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
+.tala-tabs button:hover { color: var(--text); }
+.tala-tabs button[aria-selected="true"] { font-weight: 600; color: var(--text); border-bottom-color: var(--terracotta); }
+.tala-board ol { margin: 0; padding: 0; list-style: none; }
+.tala-board li {
+    display: grid;
+    grid-template-columns: 2.2ch minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+}
+.tala-board li span:first-child { color: var(--muted); }
+.tala-board li span:last-child { font-weight: 600; }
+.tala-board .is-you, .tala-board .is-you span:first-child { color: var(--ink); background: var(--terracotta); }
+.tala-board-note { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+.tala-board-note:empty { display: none; }
+
+@media (max-width: 1100px) { .tala-status { font-size: 22px; } }
+@media (max-width: 640px) {
+    .section-nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gutter)); }
+    .section-nav li { flex: none; }
+    .tala-say { grid-template-columns: 1fr; justify-items: center; gap: 2px; margin-bottom: 6px; }
+    .tala-status { text-align: center; }
+    .tala-action { justify-items: center; min-height: 48px; }
+    .tala-switch span { padding: 0 13px; }
+    .tala-track { display: block; }
+    .tala-caption { width: auto; margin: 0; line-height: 1.2; }
+    .tala-slot { width: 42px; margin-left: -21px; font-size: 13px; }
+    .tala-count { padding-top: 7px; }
+    .tala-count svg { width: 38px; height: 38px; padding: 4px; }
+    /* The card is taller than the space over the drum, so the stage borrows from below it. */
+    .tala[data-mode="over"] .tala-stage.is-live { padding-top: 84px; }
+    .tala[data-mode="over"] .is-live + .tala-under { margin-top: -76px; }
+    .tala[data-mode="over"] .tala-setup { align-self: end; }
+    .tala[data-mode="over"] .tala-what { display: none; }
+}
+
+/* A phone on its side: the title, the status and Start share a line. */
+@media (max-height: 520px) and (orientation: landscape) {
+    .page-head { display: none; }
+    .section-nav { padding-block: 2px; }
+    .tala-intro { padding-top: 6px; }
+    .tala-intro h1, .lost .tala-heading { font-size: 32px; line-height: 44px; }
+    .tala { margin-top: 0; }
+    .tala-game { scroll-margin: 2px; }
+    .tala-say { grid-template-columns: auto auto; justify-content: end; min-height: 44px; margin: -44px 0 0 230px; }
+    .tala-status { font-size: 21px; }
+    .tala-action { min-width: 100px; min-height: 44px; }
+    .tala-button { min-height: 44px; }
+    .tala-sound { z-index: 2; top: 48px; right: auto; bottom: auto; left: 0; }
+    .tala-stage { margin-top: 4px; }
+    :is(.is-live, .is-tuning) .tala-drum.tala-drum { height: calc(100svh - 150px); min-height: 200px; }
+    :is(.is-live, .is-tuning) .tala-player.tala-player { bottom: 14px; width: 144px; }
+    :is(.is-live, .is-tuning) .tala-player.tala-player canvas { width: 144px; height: 96px; }
+    .is-live .tala-bubble.tala-bubble { top: -34px; font-size: 30px; }
+    .tala-hud { gap: 14px; }
+    .tala-hud dt { font-size: 12px; }
+    .tala-hud dd { font-size: 14px; }
+    .tala-under { margin-top: 2px; }
+    .tala-what { display: none; }
+    .tala-caption { margin-top: 24px; font-size: 13px; }
+    .tala-slots { height: 46px; }
+    .tala-slot { bottom: 3px; height: 20px; }
+    .tala-slot.is-between { bottom: 24px; }
+    .tala-marker { top: 41px; }
+    .tala-count { padding-top: 6px; }
+    .tala-count svg { width: 30px; height: 30px; padding: 2px; }
+    .tala-count small { display: none; }
+    .tala-over { padding: 8px 16px 10px; }
+    .tala-final { font-size: 34px; }
+    .tala-form { margin-top: 2px; }
+}
+@media (max-width: 359px) { .tala-switch span { padding: 0 9px; font-size: 14px; } }

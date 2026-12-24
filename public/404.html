@@ -5,273 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page not found</title>
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#F5F6F2">
+    <meta name="theme-color" content="#F6F1E7">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/environments/RoomEnvironment.js":"/vendor/three/RoomEnvironment.js","three/addons/geometries/RoundedBoxGeometry.js":"/vendor/three/RoundedBoxGeometry.js"}}</script>
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/tala.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
-    <style>
-        .error-shell { max-width: 60rem; margin: 0 auto; padding: 0 var(--gutter) 3rem; }
-        .error-joke { text-align: center; max-width: 34rem; margin: 3rem auto 2.5rem; }
-        .error-joke .code {
-            margin: 0 0 0.75rem;
-            font-family: var(--font-pixel);
-            font-size: 18px;
-            color: var(--coin);
-        }
-        .error-joke h1 {
-            margin: 0 0 0.75rem;
-            font-family: var(--font-pixel);
-            font-weight: 700;
-            font-size: clamp(2rem, 6vw, 3rem);
-            line-height: 1.05;
-            color: var(--accent);
-        }
-        .error-joke .punch { color: var(--muted); margin: 0; }
-
-        .error-2048-wrap { display: grid; gap: 2rem; align-items: start; }
-        @media (min-width: 800px) {
-            .error-2048-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); }
-        }
-
-        #game-2048 {
-            position: relative;
-            min-width: 0;
-            padding: clamp(1rem, 3vw, 1.35rem);
-            background: var(--surface);
-            border: 2px solid var(--border);
-        }
-        .g2048-column { max-width: 400px; width: 100%; margin-inline: auto; }
-        .g2048-head {
-            display: flex; flex-wrap: wrap; align-items: baseline;
-            justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;
-        }
-        .g2048-head h2 {
-            margin: 0;
-            font-family: var(--font-pixel);
-            font-weight: 700;
-            font-size: clamp(1.25rem, 2.5vw, 1.5rem);
-        }
-        .g2048-scores { display: flex; gap: 0.5rem; }
-        .g2048-scorebox {
-            min-width: 4.5rem;
-            padding: 0.35rem 0.65rem;
-            text-align: center;
-            background: var(--bg);
-            border: 2px solid var(--border);
-        }
-        .g2048-scorebox span { display: block; font-family: var(--font-pixel); font-size: 15px; color: var(--muted); }
-        /* numbers use the body face */
-        .g2048-scorebox strong { font-weight: 700; font-size: 1.3rem; }
-
-        .g2048-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
-        .g2048-btn {
-            min-height: 44px;
-            padding: 0 0.9rem;
-            font-family: var(--font-pixel);
-            font-weight: 500;
-            font-size: 17px;
-            color: var(--text);
-            background: var(--bg);
-            border: 2px solid var(--border);
-            box-shadow: 3px 3px 0 var(--ink);
-            cursor: pointer;
-        }
-        .g2048-btn:hover { border-color: var(--coin); }
-        .g2048-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-        .g2048-btn--primary { background: var(--accent); border-color: var(--accent); color: var(--ink); }
-        .g2048-btn--primary:hover { border-color: var(--text); }
-        .g2048-btn--ghost { background: transparent; color: var(--muted); box-shadow: none; }
-        .g2048-btn--ghost:hover { color: var(--text); }
-        .g2048-arrows { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-left: auto; }
-        .g2048-arrows .g2048-btn { min-width: 44px; padding: 0; }
-
-        #g2048-board {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            grid-template-rows: repeat(4, minmax(0, 1fr));
-            gap: clamp(6px, 1.5vw, 10px);
-            width: 100%; aspect-ratio: 1;
-            margin: 0 0 0.75rem;
-            padding: clamp(6px, 1.5vw, 10px);
-            background: var(--ink);
-            border: 2px solid var(--border);
-            touch-action: none;
-        }
-        .g2048-cell {
-            display: flex; align-items: center; justify-content: center;
-            min-width: 0; min-height: 0;
-            background: var(--bg);
-        }
-        .g2048-tile {
-            width: 100%; height: 100%; min-width: 0; min-height: 0;
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 700;
-            font-size: clamp(0.9rem, 5vmin, 1.8rem);
-            color: var(--text);
-            box-shadow: inset -4px -4px 0 rgb(13 14 22 / 0.35);
-        }
-        @media (prefers-reduced-motion: no-preference) {
-            .g2048-tile { animation: g2048-pop 0.12s steps(3, end); }
-        }
-        @keyframes g2048-pop {
-            from { transform: scale(0.8); }
-            to { transform: scale(1); }
-        }
-        .g2048-tile[data-value="2"]    { background: var(--border); }
-        .g2048-tile[data-value="4"]    { background: #7E2553; }
-        .g2048-tile[data-value="8"]    { background: #AB5236; }
-        .g2048-tile[data-value="16"]   { background: #FFA300; color: var(--ink); }
-        .g2048-tile[data-value="32"]   { background: #FFEC27; color: var(--ink); }
-        .g2048-tile[data-value="64"]   { background: #00E436; color: var(--ink); }
-        .g2048-tile[data-value="128"],
-        .g2048-tile[data-value="256"]  { background: var(--coin); color: var(--ink); font-size: clamp(0.75rem, 4vmin, 1.4rem); }
-        .g2048-tile[data-value="512"],
-        .g2048-tile[data-value="1024"],
-        .g2048-tile[data-value="2048"] { background: var(--accent); color: var(--ink); font-size: clamp(0.6rem, 3.4vmin, 1.15rem); }
-
-        .g2048-hint { margin: 0; text-align: center; font-size: 15px; color: var(--muted); }
-
-        #g2048-overlay {
-            position: absolute; inset: 0;
-            margin: clamp(1rem, 3vw, 1.35rem);
-            display: flex; align-items: center; justify-content: center;
-            padding: 1.25rem; z-index: 5;
-            background: rgb(26 28 44 / 0.94);
-            border: 2px solid var(--border);
-        }
-        #g2048-overlay[hidden] { display: none !important; }
-        .g2048-overlay-inner { text-align: center; max-width: 320px; }
-        .g2048-overlay-inner h3 {
-            margin: 0 0 0.5rem;
-            font-family: var(--font-pixel);
-            font-weight: 700;
-            font-size: 1.6rem;
-            color: var(--accent);
-        }
-        .g2048-overlay-inner .g2048-overlay-score { margin: 0 0 1rem; color: var(--muted); line-height: 1.5; }
-        .g2048-overlay-inner input {
-            width: 100%;
-            min-height: 44px;
-            margin-bottom: 0.65rem;
-            padding: 0 0.75rem;
-            font: inherit;
-            color: var(--text);
-            background: var(--bg);
-            border: 2px solid var(--muted);
-        }
-        .g2048-overlay-actions { display: flex; flex-direction: column; gap: 0.5rem; }
-        .g2048-overlay-actions .g2048-row { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
-
-        .g2048-leaderboard-panel {
-            min-width: 0;
-            padding: clamp(1rem, 3vw, 1.25rem);
-            background: var(--surface);
-            border: 2px solid var(--border);
-        }
-        .g2048-leaderboard-panel h3 {
-            margin: 0 0 0.75rem;
-            font-family: var(--font-pixel);
-            font-weight: 700;
-            font-size: 1.4rem;
-        }
-        .g2048-leaderboard-panel .g2048-lb-note { margin: 0 0 0.85rem; font-size: 14px; line-height: 1.45; color: var(--muted); }
-        #g2048-leaderboard { list-style: none; margin: 0 0 1rem; padding: 0; }
-        #g2048-leaderboard li {
-            display: flex; align-items: center; gap: 0.5rem;
-            padding: 0.4rem 0; border-bottom: 1px solid var(--border);
-        }
-        #g2048-leaderboard li:last-child { border-bottom: none; }
-        .g2048-lb-rank { width: 1.5rem; font-weight: 700; color: var(--coin); }
-        .g2048-lb-name { flex: 1; overflow: hidden; text-overflow: ellipsis; }
-        .g2048-lb-score { font-weight: 600; color: var(--muted); }
-        .g2048-lb-empty { color: var(--muted); font-style: italic; border: none !important; padding: 0.5rem 0 !important; }
-        .visually-hidden {
-            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-        }
-    </style>
 </head>
 <body>
-    <header class="site-head">
-        <nav class="site-nav" aria-label="Primary">
-            <a class="brand" href="/">Shiva Swaroop</a>
-            <div class="nav-links">
-                <a href="/">← Back home</a>
-            </div>
-        </nav>
-    </header>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="error-shell">
-        <div class="error-joke">
-            <p class="code">404 not found</p>
-            <h1>Why did the developer quit?</h1>
-            <p class="punch">They didn’t get arrays. (Also, this URL doesn’t exist, but the grid below does. Same dimensions. Totally related.)</p>
-        </div>
+    <nav class="top-links" aria-label="Site">
+        <a class="top-cta" href="/">Take me home</a>
+    </nav>
 
-        <div class="error-2048-wrap">
-            <section
-                id="game-2048"
-                class="game-2048"
-                aria-labelledby="g2048-title"
-                aria-describedby="g2048-live"
-            >
-                <div class="g2048-column">
-                    <div class="g2048-head">
-                        <h2 id="g2048-title">2048 while you’re lost</h2>
-                        <div class="g2048-scores" aria-live="polite">
-                            <div class="g2048-scorebox">
-                                <span>Score</span>
-                                <strong id="g2048-score">0</strong>
-                            </div>
-                            <div class="g2048-scorebox">
-                                <span>Best</span>
-                                <strong id="g2048-best">0</strong>
-                            </div>
-                        </div>
-                    </div>
+    <main id="main" class="lost">
+        <header class="lost-head">
+            <h1>Page not found.</h1>
+            <p>
+                Either the link is old or I broke something. You can <a href="/">go back home</a>,
+                or stay and play some mridangam with me.
+            </p>
+        </header>
 
-                    <div class="g2048-toolbar">
-                        <button type="button" class="g2048-btn g2048-btn--primary" id="g2048-new">New game</button>
-                        <div class="g2048-arrows" role="group" aria-label="Move tiles">
-                            <button type="button" class="g2048-btn" data-dir="left" aria-label="Move left">←</button>
-                            <button type="button" class="g2048-btn" data-dir="up" aria-label="Move up">↑</button>
-                            <button type="button" class="g2048-btn" data-dir="down" aria-label="Move down">↓</button>
-                            <button type="button" class="g2048-btn" data-dir="right" aria-label="Move right">→</button>
-                        </div>
-                    </div>
+        <h2 class="tala-heading" id="tala-title">Keep the tala</h2>
+        <div class="tala" id="tala" hidden></div>
+        <noscript><p>The game needs JavaScript.</p></noscript>
+    </main>
 
-                    <div id="g2048-board" role="application" aria-roledescription="2048 tile board" aria-label="Tiles"></div>
-                    <p class="g2048-hint">Arrow keys or swipe on the board. Merge tiles to reach 2048.</p>
-                </div>
-                <p id="g2048-live" class="visually-hidden">Score 0. Playing.</p>
-
-                <div id="g2048-overlay" hidden>
-                    <div class="g2048-overlay-inner">
-                        <h3 id="g2048-overlay-title">Game over</h3>
-                        <p class="g2048-overlay-score" id="g2048-overlay-score"></p>
-                        <div class="g2048-overlay-actions">
-                            <input type="text" id="g2048-name" maxlength="24" placeholder="Your name" autocomplete="nickname" aria-label="Name for leaderboard">
-                            <div class="g2048-row">
-                                <button type="button" class="g2048-btn g2048-btn--primary" id="g2048-save">Save score</button>
-                                <button type="button" class="g2048-btn" id="g2048-skip-save">Skip</button>
-                            </div>
-                            <button type="button" class="g2048-btn g2048-btn--primary" id="g2048-overlay-again" hidden>Play again</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <aside class="g2048-leaderboard-panel" aria-labelledby="g2048-lb-heading">
-                <h3 id="g2048-lb-heading">Leaderboard</h3>
-                <p class="g2048-lb-note">Stored in your browser on this device only. Great for bragging rights at home, useless for global fame.</p>
-                <ol id="g2048-leaderboard"></ol>
-                <button type="button" class="g2048-btn g2048-btn--ghost" id="g2048-reset-lb">Clear leaderboard</button>
-            </aside>
-        </div>
-    </div>
-
-    <script src="/404-game.js"></script>
+    <script src="/strokes.js" defer></script>
+    <script src="/tala.js" defer></script>
 </body>
 </html>

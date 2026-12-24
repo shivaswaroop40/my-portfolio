@@ -12,6 +12,12 @@
     "not_found_handling": "404-page",
     "run_worker_first": true
   },
+  // The 404 game's leaderboard. `wrangler deploy` creates it from the migration;
+  // there is no id to paste.
+  "durable_objects": {
+    "bindings": [{ "name": "LEADERBOARD", "class_name": "Leaderboard" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Leaderboard"] }],
   "routes": [
     { "pattern": "shivu.io", "custom_domain": true },
     { "pattern": "www.shivu.io", "custom_domain": true }
