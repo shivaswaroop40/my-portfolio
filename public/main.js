@@ -31,7 +31,7 @@
         audio.addEventListener('playing', function () { setPlaying(true); });
         musicBtn.addEventListener('click', function () {
             if (audio.paused) {
-                audio.volume = 0.55;
+                audio.volume = 0.3;
                 audio.play().catch(function () { /* autoplay policies; ignore */ });
             } else {
                 audio.pause();

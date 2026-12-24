@@ -141,10 +141,10 @@
         }, 3200);
     }
 
-    var desk = document.querySelector('.desk');
+    var desk = document.querySelector('.metro');
     if (desk) onDesk(); else onTrail();
 
-    // Home page: he hops between the things on the desk and dives into the one you pick.
+    // Home page: he hops between stations on the map and heads down into the one you pick.
     function onDesk() {
         var DWELL_MS = 100;
         var DIVE_MS = 280;
@@ -152,7 +152,7 @@
 
         var actor = {
             mode: 'idle',    // idle | jump | land | dive
-            at: desk.querySelector('.home-spot'),
+            at: desk.querySelector('[data-start]'),
             heading: null,   // the element the current jump ends on
             x: 0,
             y: 0,
@@ -167,24 +167,28 @@
         var dwell = 0;
         var overdue = 0;
 
-        // Layout boxes, not the image's client rect: the image is tilted and bumped.
-        function art(el) {
-            var img = el.querySelector('img');
-            var box = el.getBoundingClientRect();
+        // Layout offsets inside the station, so a bump or squash in progress does not move him.
+        function box(el, node) {
+            var link = el.getBoundingClientRect();
             var stage = desk.getBoundingClientRect();
-            var size = img ? img.offsetWidth : box.width;
             return {
-                left: box.left - stage.left + (box.width - size) / 2,
-                top: box.top - stage.top,
-                width: size,
-                height: img ? img.offsetHeight : box.height
+                left: link.left - stage.left + node.offsetLeft,
+                top: link.top - stage.top + node.offsetTop,
+                width: node.offsetWidth,
+                height: node.offsetHeight
             };
         }
 
+        // On the landmark if the station has one, otherwise on its dot.
+        function footing(el) {
+            return el.querySelector('img.stop-art') || el.querySelector('.stop-dot');
+        }
+
         function perch(el) {
-            var at = el.getAttribute('data-perch').split(' ');
-            var box = art(el);
-            return { x: box.left + box.width * at[0] / 100, y: box.top + box.height * at[1] / 100 };
+            var node = footing(el);
+            var at = node.matches('img') ? el.getAttribute('data-perch').split(' ') : [50, 10];
+            var b = box(el, node);
+            return { x: b.left + b.width * at[0] / 100, y: b.top + b.height * at[1] / 100 };
         }
 
         function stand() {
@@ -218,25 +222,22 @@
         function land(now) {
             actor.mode = 'land';
             actor.since = now;
-            var img = actor.at.querySelector('img');
-            [img, canvas].forEach(function (el) {
-                if (el) el.animate({ transform: ['translateY(4px)', 'none'] }, { duration: LAND_MS * 2, easing: 'ease-out' });
+            [footing(actor.at), canvas].forEach(function (el) {
+                el.animate({ transform: ['translateY(4px)', 'none'] }, { duration: LAND_MS * 2, easing: 'ease-out' });
             });
         }
 
         function dive(now) {
             actor.mode = 'dive';
             actor.since = now;
-            var box = art(actor.at);
+            var dot = actor.at.querySelector('.stop-dot');
+            var b = box(actor.at, dot);
             actor.from = { x: actor.x, y: actor.y };
-            actor.to = { x: box.left + box.width / 2, y: box.top + box.height * 0.62 };
-            var img = actor.at.querySelector('img');
-            if (img) {
-                img.animate(
-                    { transform: ['none', 'scale(1.06, 0.92)', 'scale(0.97, 1.05)', 'none'], offset: [0, 0.55, 0.8, 1] },
-                    { duration: DIVE_MS + 120, easing: 'ease-out' }
-                );
-            }
+            actor.to = { x: b.left + b.width / 2, y: b.top + b.height / 2 };
+            dot.animate(
+                { transform: ['none', 'scale(1.5)', 'scale(0.9)', 'none'], offset: [0, 0.6, 0.85, 1] },
+                { duration: DIVE_MS + 120, easing: 'ease-out' }
+            );
         }
 
         function finish() {
@@ -246,7 +247,7 @@
             target.onArrive = null;
             clearTimeout(overdue);
             onArrive();
-            // A same-page link leaves him inside the thing; let him climb back out.
+            // A same-page link leaves him inside the station; let him climb back out.
             setTimeout(stand, 600);
         }
 
@@ -312,7 +313,7 @@
             go(el, null);
         }
 
-        Array.prototype.forEach.call(desk.querySelectorAll('.thing'), function (el) {
+        Array.prototype.forEach.call(desk.querySelectorAll('.stop-link'), function (el) {
             el.addEventListener('pointerenter', function (event) {
                 if (event.pointerType !== 'mouse') return;
                 clearTimeout(dwell);
@@ -325,7 +326,7 @@
         });
 
         desk.addEventListener('click', function (event) {
-            var el = event.target.closest('.thing');
+            var el = event.target.closest('.stop-link');
             if (!el || reduced.matches) return;
             if (!el.href) return wander(el);
             if (event.defaultPrevented || event.button !== 0 ||
@@ -345,13 +346,14 @@
         new ResizeObserver(function () {
             if (actor.mode === 'idle') stand();
         }).observe(desk);
-        // The handwriting font arrives late and moves everything under him.
+        // The web font arrives late and moves everything under him.
         if (document.fonts) document.fonts.ready.then(function () {
             if (actor.mode === 'idle') stand();
         });
     }
 
-    // Every other page: he drops in, then runs along the bottom as far as you have read.
+    // Every other page: the line runs along the bottom, with a stop per heading, and he
+    // rides it as far as you have read.
     function onTrail() {
         var DROP_MS = 420;
         var DROP_FROM = 240;
@@ -359,9 +361,20 @@
         var trail = document.createElement('div');
         trail.className = 'trail';
         trail.setAttribute('aria-hidden', 'true');
-        var flag = document.createElement('span');
-        flag.className = 'trail-flag';
-        trail.appendChild(flag);
+        var LINES = { '/projects': 'building', '/labs': 'building', '/talks': 'community', '/photos': 'life' };
+        trail.setAttribute('data-line', LINES[location.pathname.replace(/\.html$/, '')] || 'work');
+        var marks = Array.prototype.map.call(
+            document.querySelectorAll('main .section-title, main .entry h3'),
+            function (heading) {
+                var dot = document.createElement('span');
+                dot.className = 'trail-stop';
+                trail.appendChild(dot);
+                return { heading: heading, dot: dot, at: 0 };
+            }
+        );
+        var end = document.createElement('span');
+        end.className = 'trail-stop trail-end';
+        trail.appendChild(end);
         trail.appendChild(canvas);
         document.documentElement.classList.add('has-trail');
         document.body.appendChild(trail);
@@ -373,19 +386,37 @@
         var cheered = false;
         var raf = 0;
 
-        function floor() { return trail.offsetHeight - 10; }
+        function floor() { return trail.offsetHeight - 19; }
 
         function read() {
             var room = document.documentElement.scrollHeight - window.innerHeight;
             return room > 0 ? Math.min(1, Math.max(0, window.scrollY / room)) : 0;
         }
 
+        function span() {
+            var start = trail.offsetWidth - end.offsetLeft - end.offsetWidth + 8 + canvas.offsetWidth / 2;
+            return { start: start, length: end.offsetLeft + end.offsetWidth / 2 - start };
+        }
+
+        // A heading's stop sits where he will be when that heading is a third of the way down the screen.
+        function survey() {
+            var room = document.documentElement.scrollHeight - window.innerHeight;
+            var line = span();
+            marks.forEach(function (mark) {
+                var top = mark.heading.getBoundingClientRect().top + window.scrollY - window.innerHeight / 3;
+                mark.at = room > 0 ? Math.min(1, Math.max(0, top / room)) : 0;
+                mark.dot.style.left = line.start + line.length * mark.at + 'px';
+            });
+        }
+
         function aim() {
-            var half = canvas.offsetWidth / 2;
-            var start = trail.offsetWidth - flag.offsetLeft - flag.offsetWidth + half;
-            var end = flag.offsetLeft - 6 - half;
-            goal = start + (end - start) * read();
-            if (read() < 0.9) cheered = false;
+            var line = span();
+            var progress = read();
+            goal = line.start + line.length * progress;
+            marks.forEach(function (mark) {
+                mark.dot.classList.toggle('is-passed', progress >= mark.at);
+            });
+            if (progress < 0.9) cheered = false;
         }
 
         function tick(now) {
@@ -436,11 +467,12 @@
             }
         }
 
+        survey();
         aim();
         x = goal;
         follow();
         window.addEventListener('scroll', follow, { passive: true });
-        new ResizeObserver(follow).observe(document.documentElement);
+        new ResizeObserver(function () { survey(); follow(); }).observe(document.body);
         blinkWhile(function () { return mode === 'idle'; });
     }
 })();
