@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="flask-glass" x1="0" x2="1"><stop stop-color="#9DB6BE"/><stop offset=".18" stop-color="#DCE8E8"/><stop offset=".6" stop-color="#C6D7D9"/><stop offset="1" stop-color="#7F9BA5"/></linearGradient>
+    <linearGradient id="flask-liq" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#4FC0AE"/><stop offset=".45" stop-color="#25A08F"/><stop offset="1" stop-color="#11695F"/></linearGradient>
+    <linearGradient id="flask-cork" x1="0" x2="1"><stop stop-color="#D6A874"/><stop offset=".5" stop-color="#B98350"/><stop offset="1" stop-color="#875A34"/></linearGradient>
+    <radialGradient id="flask-sh"><stop stop-color="#5A4632" stop-opacity=".34"/><stop offset="1" stop-color="#5A4632" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="124" cy="212" rx="96" ry="17" fill="url(#flask-sh)"/>
+  <!-- cork ring -->
+  <path d="M46 194v10c0 11 33 20 74 20s74-9 74-20v-10z" fill="url(#flask-cork)"/>
+  <ellipse cx="120" cy="194" rx="74" ry="19" fill="#DDB483"/>
+  <!-- glass -->
+  <path d="M98 30v52L39 178c-8 14 0 23 14 26 20 5 43 6 67 6s47-1 67-6c14-3 22-12 14-26L142 82V30z" fill="url(#flask-glass)"/>
+  <!-- liquid -->
+  <path d="M69 138l-25 42c-6 11 1 17 12 20 19 4 41 5 64 5s45-1 64-5c11-3 18-9 12-20l-25-42z" fill="url(#flask-liq)"/>
+  <ellipse cx="120" cy="138" rx="51" ry="11" fill="#7FDBCB"/>
+  <path d="M69 138a51 11 0 0 0 102 0 51 8 0 0 1-102 0z" fill="#B5EEE3"/>
+  <g fill="#A5EADC"><circle cx="106" cy="182" r="7" opacity=".7"/><circle cx="139" cy="168" r="5" opacity=".8"/><circle cx="127" cy="190" r="3.500" opacity=".7"/><circle cx="150" cy="187" r="4" opacity=".5"/><circle cx="117" cy="160" r="3.500"/><circle cx="131" cy="138" r="4.500" fill="#D3F6EF"/><circle cx="121" cy="136" r="3" fill="#D3F6EF"/></g>
+  <g fill="#fff"><circle cx="104" cy="180" r="2"/><circle cx="137.500" cy="166.500" r="1.500"/></g>
+  <!-- highlights and graduations -->
+  <path d="M106 42v42L58 164" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+  <path d="M54 172l-4 8" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+  <path d="M145 104h9M151 116h12M160 154h14M168 170h15" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <!-- rim -->
+  <path d="M90 26v6c0 5 13 9 30 9s30-4 30-9v-6z" fill="url(#flask-glass)"/>
+  <ellipse cx="120" cy="26" rx="30" ry="8.500" fill="#EFF5F3"/>
+  <ellipse cx="120" cy="26.500" rx="22" ry="5.500" fill="#94AFB7"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="microphone-body" x1="0" x2="1"><stop stop-color="#66707F"/><stop offset=".25" stop-color="#8B95A3"/><stop offset=".6" stop-color="#4C5666"/><stop offset="1" stop-color="#2A3240"/></linearGradient>
+    <radialGradient id="microphone-grille" cx=".32" cy=".25" r=".85"><stop stop-color="#F0EEE8"/><stop offset=".45" stop-color="#B9BDC1"/><stop offset="1" stop-color="#69717D"/></radialGradient>
+    <linearGradient id="microphone-band" x1="0" x2="1"><stop stop-color="#D9835F"/><stop offset=".25" stop-color="#EBA07B"/><stop offset="1" stop-color="#96452B"/></linearGradient>
+    <linearGradient id="microphone-steel" x1="0" x2="1"><stop stop-color="#C9CCCF"/><stop offset=".3" stop-color="#EDECE8"/><stop offset="1" stop-color="#7D848E"/></linearGradient>
+    <pattern id="microphone-mesh" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h8M0 0v8" stroke="#3B4453" stroke-width="2.600" opacity=".5"/></pattern>
+    <radialGradient id="microphone-sh"><stop stop-color="#5A4632" stop-opacity=".36"/><stop offset="1" stop-color="#5A4632" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="126" cy="212" rx="88" ry="17" fill="url(#microphone-sh)"/>
+  <!-- base and post -->
+  <path d="M58 197v7c0 10 28 18 62 18s62-8 62-18v-7z" fill="url(#microphone-body)"/>
+  <ellipse cx="120" cy="197" rx="62" ry="18" fill="#8D97A5"/>
+  <ellipse cx="112" cy="194" rx="42" ry="10" fill="#A5AEB9"/>
+  <ellipse cx="120" cy="195" rx="15" ry="5" fill="#4C5666"/>
+  <path d="M112 164h16v31a8 3 0 0 1-16 0z" fill="url(#microphone-steel)"/>
+  <!-- yoke -->
+  <path d="M65 104v18a55 48 0 0 0 110 0v-18" fill="none" stroke="#7D848E" stroke-width="11" stroke-linecap="round"/>
+  <path d="M63 104v18a56 49 0 0 0 57 47" fill="none" stroke="#DCDDDC" stroke-width="5" stroke-linecap="round"/>
+  <!-- capsule -->
+  <path d="M80 100h80v26c0 20-16 32-40 32s-40-12-40-32z" fill="url(#microphone-body)"/>
+  <path d="M80 104V58c0-26 16-40 40-40s40 14 40 40v46z" fill="url(#microphone-grille)"/>
+  <path d="M80 104V58c0-26 16-40 40-40s40 14 40 40v46z" fill="url(#microphone-mesh)"/>
+  <path d="M91 78V60c0-15 6-24 17-29" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  <path d="M78 96c12 6 72 6 84 0v12c-12 6-72 6-84 0z" fill="url(#microphone-band)"/>
+  <path d="M94 120v10c0 8 3 13 8 16" fill="none" stroke="#C3CAD2" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <circle cx="122" cy="131" r="6" fill="#262E3B"/><circle cx="121" cy="130" r="3" fill="#E8A27E"/>
+  <!-- yoke knobs -->
+  <rect x="56" y="93" width="22" height="22" rx="7" fill="url(#microphone-steel)"/>
+  <rect x="162" y="93" width="22" height="22" rx="7" fill="url(#microphone-steel)"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="camera-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E9E7E1"/><stop offset="1" stop-color="#C6C8C9"/></linearGradient>
+    <linearGradient id="camera-plate" x1="0" x2="1"><stop stop-color="#D5D6D5"/><stop offset="1" stop-color="#ABAFB3"/></linearGradient>
+    <linearGradient id="camera-skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A9694A"/><stop offset="1" stop-color="#74412B"/></linearGradient>
+    <linearGradient id="camera-barrel" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#8B94A1"/><stop offset=".5" stop-color="#4A5362"/><stop offset="1" stop-color="#232A36"/></linearGradient>
+    <radialGradient id="camera-glass" cx=".35" cy=".3" r=".8"><stop stop-color="#7FA6C9"/><stop offset=".45" stop-color="#2F4F7A"/><stop offset="1" stop-color="#111B2B"/></radialGradient>
+    <radialGradient id="camera-sh"><stop stop-color="#5A4632" stop-opacity=".36"/><stop offset="1" stop-color="#5A4632" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g transform="translate(1 4)">
+  <ellipse cx="124" cy="184" rx="108" ry="20" fill="url(#camera-sh)"/>
+  <!-- side -->
+  <path d="M184 101l30-17q6-3 6 4v74q0 5-4 8l-32 19z" fill="#6F757E"/>
+  <path d="M184 122l36-20v44l-36 21z" fill="#54301F"/>
+  <!-- top -->
+  <path d="M24 82l28-16q3-2 7-1.500l156 16q6 1 2 4l-30 17q-3 2-7 1.500L24 86q-5-1 0-4z" fill="url(#camera-top)"/>
+  <!-- front -->
+  <g transform="matrix(1 .1 0 1 18 84)">
+    <rect width="168" height="88" rx="9" fill="url(#camera-plate)"/>
+    <path d="M0 22h168v47H0z" fill="url(#camera-skin)"/>
+    <path d="M0 22h168" stroke="#D29A78" stroke-width="2" opacity=".7"/>
+    <path d="M6 2h156" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".8"/>
+    <rect x="124" y="5" width="28" height="13" rx="3" fill="#39424F"/><rect x="127" y="7" width="12" height="5" rx="2" fill="#8FB0C9"/>
+    <circle cx="20" cy="12" r="4.500" fill="#D9603F"/>
+  </g>
+  <!-- viewfinder hump -->
+  <path d="M136 70l24-13v20l-24 14z" fill="#8A9098"/>
+  <path d="M84 66l26-14 50 5-24 13z" fill="#E6E4DE"/>
+  <path d="M84 66l52 4.500V92l-52-5z" fill="url(#camera-plate)"/>
+  <path d="M92 72l34 3v11l-34-3z" fill="#2B3442"/><path d="M95 75l13 1v4l-13-1z" fill="#8FB0C9"/>
+  <!-- shutter and dial -->
+  <path d="M42 69v8a13 5.500 0 0 0 26 0v-8z" fill="#9DA2A8"/><ellipse cx="55" cy="69" rx="13" ry="5.500" fill="#F1EFEA"/>
+  <path d="M49 64v4a6 2.500 0 0 0 12 0v-4z" fill="#A34A2F"/><ellipse cx="55" cy="64" rx="6" ry="2.800" fill="#E07F5C"/>
+  <path d="M168 78v9a15 6 0 0 0 30 0v-9z" fill="#7D848D"/><path d="M172 83v7M178 84v8M184 84v8M190 84v8" stroke="#5C636D" stroke-width="2"/><ellipse cx="183" cy="78" rx="15" ry="6.500" fill="#E6E5E1"/>
+  <!-- lens -->
+  <circle cx="100" cy="137" r="46" fill="#8D939A"/><circle cx="98" cy="136" r="44" fill="#DADAD6"/>
+  <path d="M80 102l-18 9 36 68 20-9z" fill="#2E3643"/>
+  <circle cx="98" cy="137" r="39" fill="#2E3643"/>
+  <circle cx="90" cy="141" r="39" fill="#596271"/><circle cx="87" cy="142.500" r="39" fill="#2E3643"/>
+  <circle cx="80" cy="146" r="38" fill="url(#camera-barrel)"/>
+  <circle cx="80" cy="146" r="30" fill="#161D29"/>
+  <circle cx="80" cy="146" r="24" fill="url(#camera-glass)"/>
+  <circle cx="80" cy="146" r="33.500" fill="none" stroke="#A7AEB7" stroke-width="1.500" opacity=".7"/>
+  <ellipse cx="72" cy="136" rx="8" ry="5" fill="#fff" opacity=".8" transform="rotate(-35 72 136)"/><circle cx="90" cy="156" r="3.500" fill="#C9DDEB" opacity=".6"/>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="laptop-lid" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E4E3DF"/><stop offset="1" stop-color="#A9ACB0"/></linearGradient>
+    <linearGradient id="laptop-scr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#33415A"/><stop offset="1" stop-color="#182131"/></linearGradient>
+    <linearGradient id="laptop-deck" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C3C5C7"/><stop offset="1" stop-color="#E3E2DE"/></linearGradient>
+    <linearGradient id="laptop-front" x1="0" x2="1"><stop stop-color="#A3A7AC"/><stop offset="1" stop-color="#7F848C"/></linearGradient>
+    <radialGradient id="laptop-sh"><stop stop-color="#5A4632" stop-opacity=".32"/><stop offset="1" stop-color="#5A4632" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="128" cy="196" rx="102" ry="22" fill="url(#laptop-sh)"/>
+  <!-- lid: edge, bezel, screen -->
+  <g transform="matrix(1 -.134 .11 .99 26 48)">
+    <rect x="3" y="-2" width="142" height="112" rx="8" fill="#7F848C"/>
+    <rect width="142" height="112" rx="8" fill="url(#laptop-lid)"/>
+    <rect x="5" y="5" width="132" height="98" rx="4" fill="url(#laptop-scr)"/>
+    <path d="M9 5h50L22 103H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z" fill="#fff" opacity=".06"/>
+    <g fill="none" stroke-width="5" stroke-linecap="round">
+      <path d="M16 35h5M16 61h5M16 87h5" stroke="#E08A5B"/>
+      <path d="M30 35h34M30 61h22" stroke="#8FC3A5"/>
+      <path d="M72 35h24M60 61h46" stroke="#E9DFC8"/>
+      <path d="M16 48h62M16 74h38" stroke="#7088AE"/>
+      <path d="M62 74h20" stroke="#E3B95F"/>
+    </g>
+    <rect x="29" y="81" width="8" height="12" rx="1" fill="#E9DFC8"/>
+    <g><circle cx="14" cy="16" r="3" fill="#D9705A"/><circle cx="24" cy="16" r="3" fill="#E3B95F"/><circle cx="34" cy="16" r="3" fill="#8FC3A5"/></g>
+  </g>
+  <!-- base -->
+  <path d="M38 158l31 45q2 3 6 2.500l135-19q4-.6 4-4v5q0 4-4 4.600l-135 19q-4 .5-6-2.500l-31-45z" fill="url(#laptop-front)"/>
+  <g transform="matrix(1 -.141 .64 .9 38 157)">
+    <rect width="142" height="52" rx="5" fill="url(#laptop-deck)"/>
+    <rect x="9" y="5" width="124" height="25" rx="2" fill="#4A5263"/>
+    <path d="M12 9.500h118M12 16h118M12 22.500h118" stroke="#7B8496" stroke-width="4" stroke-dasharray="8 2"/>
+    <path d="M42 27.500h56" stroke="#7B8496" stroke-width="3"/>
+    <rect x="50" y="34" width="42" height="14" rx="2" fill="#B4B7BB"/>
+  </g>
+</svg>

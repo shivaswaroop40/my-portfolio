@@ -15,8 +15,8 @@
         return;
     }
 
-    // The sidecar: opt-in music (Reethigowla excerpt). While it plays, a small
-    // chip stays pinned to the corner so it can be paused from anywhere.
+    // Opt-in music (Reethigowla excerpt). While it plays, a small chip stays
+    // pinned to the corner so it can be paused from anywhere.
     var musicBtn = document.getElementById('music-toggle');
     var audio = document.getElementById('ambient-music');
     var chip = document.getElementById('sidecar-chip');
@@ -42,16 +42,6 @@
                 audio.pause();
             });
         }
-    }
-
-    // Count what the cluster is running, from the page itself
-    var count = document.getElementById('cluster-count');
-    if (count) {
-        var pods = document.querySelectorAll('.pod').length;
-        var running = document.querySelectorAll('.pod[data-status="running"]').length;
-        var groups = document.querySelectorAll('.ns').length;
-        count.textContent = groups + ' namespaces, ' + pods + ' pods, ' + running + ' running, 1 sidecar';
-        count.hidden = false;
     }
 
     // If an automated browser is visiting, point it at the machine-readable routes
