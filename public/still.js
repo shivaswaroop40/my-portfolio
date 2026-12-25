@@ -103,6 +103,10 @@ async function start({ renderer, scene, sun }) {
     table.renderOrder = -2;
     scene.add(table);
 
+    // Compiling every shader inside the first frame freezes the page. This lets the
+    // driver build them side by side while the plain list is still showing.
+    await renderer.compileAsync(scene, camera);
+
     stage.classList.add('is-live');
 
     let width = 0;
