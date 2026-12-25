@@ -38,7 +38,9 @@ try {
 } catch (error) {
     // No WebGL: the plain list of links stays as it is.
 }
-if (studio) start(studio);
+const reveal = () => document.documentElement.classList.remove('is-loading');
+if (studio) start(studio).then(reveal, reveal);
+else reveal();
 
 function standIn(THREE) {
     const ball = new THREE.Mesh(
@@ -294,4 +296,8 @@ async function start({ renderer, scene, sun }) {
         if (canvas.clientWidth !== width) layout();
     }).observe(stage);
     layout();
+    // The first frame uploads every texture and builds the last shaders. Drawing it here
+    // keeps that pause behind the cover, with the fonts in place when it lifts.
+    renderer.render(scene, camera);
+    await document.fonts.ready;
 }
