@@ -75,7 +75,6 @@
 
     <nav class="top-links" aria-label="Site">
         <a class="top-cta" href="/recruiters">The one-page version</a>
-        <button type="button" id="sound-toggle" aria-pressed="false" hidden>Sound off</button>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
     </nav>
@@ -94,7 +93,7 @@
                 <li><a class="thing" data-thing="microphone" href="/talks"><span class="thing-name">Talks</span><span class="thing-what">The same, but out loud</span></a></li>
                 <li><a class="thing" data-thing="books" href="/talks#writing"><span class="thing-name">Writing</span><span class="thing-what">Things I couldn’t keep to myself</span></a></li>
                 <li><a class="thing" data-thing="camera" href="/photos"><span class="thing-name">Photos</span><span class="thing-what">From the road</span></a></li>
-                <li><button type="button" class="thing" data-thing="mridangam" id="music-toggle" aria-pressed="false"><span class="thing-name">Carnatic music</span><span class="thing-what music-btn-label">Play Reethigowla</span></button></li>
+                <li><a class="thing" data-thing="mridangam" href="/music"><span class="thing-name">Carnatic music</span><span class="thing-what">Songs I keep going back to</span></a></li>
                 <li><a class="thing" data-thing="tumbler" href="#contact"><span class="thing-name">Say hi</span><span class="thing-what">Kapi is on me</span></a></li>
             </ul>
             <audio id="ambient-music" preload="none" loop>
@@ -168,12 +167,10 @@
         </div>
     </main>
 
-    <button type="button" id="sidecar-chip" class="sidecar-chip" hidden>
-        <span aria-hidden="true">♪</span> Pause Reethigowla
-    </button>
+    <button type="button" id="music-toggle" class="music-note" aria-pressed="false" aria-label="Play Reethigowla softly" title="Reethigowla, softly"><span aria-hidden="true">♪</span></button>
 
     <script>
-        // The way into the tala game is hidden: four quick taps on the drum, or typing "tala".
+        // The way into the tala game is hidden: four quick taps on the music note, or typing "tala".
         (function () {
             var taps = [];
             document.getElementById('music-toggle').addEventListener('click', function (event) {

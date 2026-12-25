@@ -8,10 +8,10 @@ engineer in Stockholm. Plain HTML and CSS, no build step.
 - **`public/`** — the whole site: static HTML/CSS/JS, optimized photos, and the
   machine-readable routes (`agent.md`, `llms.txt`, `resume.json`).
   The home page is a still life of things that link to each section. Work,
-  Projects, Labs, Talks, Photos, For recruiters and Keep the tala are separate
+  Projects, Labs, Talks, Photos, Music, For recruiters and Keep the tala are separate
   pages (`work.html` and so on, served at `/work`). There is no build step, so
   the nav strip and footer are repeated in each file: change them in index,
-  work, projects, labs, talks, photos, recruiters, tala and agent.html.
+  work, projects, labs, talks, photos, music, recruiters, tala and agent.html.
 - **`worker/index.js`** — a Cloudflare Worker in front of the assets. It handles
   **agent mode** (AI agents, crawlers, and CLI clients get markdown, detected via
   User-Agent, `Accept: text/markdown`, `?format=md`, or Cloudflare's verified-bot
@@ -52,7 +52,7 @@ CI: pushes to `main` deploy via `.github/workflows/deploy.yml`
 
 "Keep the tala" is a call-and-response mridangam rhythm game at `/tala` and on
 the 404 page (`public/tala.js`, `public/tala.css`). Nothing links to it. On
-the home page, four quick taps on the drum or typing "tala" opens it. Today's
+the home page, four quick taps on the music note in the corner or typing "tala" opens it. Today's
 phrase is the same for every visitor on a given UTC day. The Today and All time boards are shared
 across visitors through `/api/tala/scores`, stored in the `Leaderboard` Durable
 Object in `worker/scores.js`. Scores come from the browser, so they can be

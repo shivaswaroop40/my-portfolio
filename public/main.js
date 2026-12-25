@@ -15,33 +15,24 @@
         return;
     }
 
-    // Opt-in music (Reethigowla excerpt). While it plays, a small chip stays
-    // pinned to the corner so it can be paused from anywhere.
+    // Reethigowla in the background, very quietly, from a small note in the corner.
     var musicBtn = document.getElementById('music-toggle');
     var audio = document.getElementById('ambient-music');
-    var chip = document.getElementById('sidecar-chip');
     if (musicBtn && audio) {
-        var label = musicBtn.querySelector('.music-btn-label');
         var setPlaying = function (playing) {
             musicBtn.setAttribute('aria-pressed', String(playing));
-            if (label) label.textContent = playing ? 'Pause Reethigowla' : 'Play Reethigowla';
-            if (chip) chip.hidden = !playing;
+            musicBtn.setAttribute('aria-label', playing ? 'Pause Reethigowla' : 'Play Reethigowla softly');
         };
         audio.addEventListener('pause', function () { setPlaying(false); });
         audio.addEventListener('playing', function () { setPlaying(true); });
         musicBtn.addEventListener('click', function () {
             if (audio.paused) {
-                audio.volume = 0.3;
+                audio.volume = 0.1;
                 audio.play().catch(function () { /* autoplay policies; ignore */ });
             } else {
                 audio.pause();
             }
         });
-        if (chip) {
-            chip.addEventListener('click', function () {
-                audio.pause();
-            });
-        }
     }
 
     // If an automated browser is visiting, point it at the machine-readable routes
