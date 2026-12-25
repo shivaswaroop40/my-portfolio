@@ -77,7 +77,8 @@ async function parseEntry(request) {
   if (!Number.isInteger(data.score) || data.score < 0 || data.score > MAX_SCORE) {
     return { error: `score must be a whole number from 0 to ${MAX_SCORE}` };
   }
-  return { entry: { name, score: data.score, daily: data.daily !== false } };
+  const day = typeof data.day === 'string' ? data.day : null;
+  return { entry: { name, score: data.score, daily: data.daily !== false, day } };
 }
 
 function utcDate(ms) {
@@ -128,9 +129,15 @@ export class Leaderboard extends DurableObject {
     return { scores: this.#read(BOARD_KEY), today: { date, scores: this.#read(DAY_PREFIX + date) } };
   }
 
+  remove(name) {
+    for (const [key, rows] of [...this.ctx.storage.kv.list()]) {
+      if (Array.isArray(rows)) this.ctx.storage.kv.put(key, rows.filter((row) => row.name !== name));
+    }
+  }
+
   // Has no awaits, which is what makes reading, changing and writing the boards
   // one step. Returns null when this visitor has to wait.
-  submit(visitor, { name, score, daily }) {
+  submit(visitor, { name, score, daily, day }) {
     const now = Date.now();
     for (const [key, at] of this.#lastPosts) {
       if (now - at >= POST_INTERVAL_MS) this.#lastPosts.delete(key);
@@ -144,7 +151,8 @@ export class Leaderboard extends DurableObject {
     const entry = { name, score, at: date };
     this.#pruneDays(now);
     const dayKey = DAY_PREFIX + date;
-    const today = daily ? this.#place(dayKey, entry) : { scores: this.#read(dayKey), rank: null };
+    // A run on yesterday's phrase stays off today's board.
+    const today = daily && (day === null || day === date) ? this.#place(dayKey, entry) : { scores: this.#read(dayKey), rank: null };
     return { ...this.#place(BOARD_KEY, entry), today: { date, ...today } };
   }
 }
@@ -164,7 +172,21 @@ async function submitScore(request, url, leaderboard) {
   return json(result);
 }
 
+// The owner's way to take a name off every board. Off until the secret is set
+// with `wrangler secret put TALA_ADMIN_KEY`.
+async function removeName(request, url, env) {
+  const key = env.TALA_ADMIN_KEY;
+  if (!key || request.headers.get('authorization') !== `Bearer ${key}`) {
+    return json({ error: 'not allowed' }, 403);
+  }
+  const name = (url.searchParams.get('name') || '').toUpperCase();
+  if (!name) return json({ error: 'name is required' }, 400);
+  await env.LEADERBOARD.getByName('tala').remove(name);
+  return json({ ok: true });
+}
+
 export async function handleScores(request, url, env) {
+  if (request.method === 'DELETE' && env.LEADERBOARD) return removeName(request, url, env);
   if (request.method !== 'GET' && request.method !== 'POST') {
     return json({ error: 'method not allowed' }, 405, { Allow: 'GET, POST' });
   }

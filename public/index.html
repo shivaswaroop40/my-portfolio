@@ -32,8 +32,7 @@
         .tala-entry span { padding: 7px 13px 8px; background: var(--ink); border: 1px solid #B4472B; border-radius: 999px; }
         .tala-entry:hover, .tala-entry:focus-visible { color: var(--ink); }
         .tala-entry:hover span, .tala-entry:focus-visible span { background: #B4472B; }
-        @media (min-width: 1000px) and (max-width: 1180px) { .tala-entry { font-size: 12.5px; } .tala-entry span { padding-inline: 9px; } }
-        .is-live .tala-entry { position: absolute; translate: -50% 0; pointer-events: auto; }
+        .is-live .tala-entry { position: absolute; z-index: 4000; translate: -50% 0; pointer-events: auto; }
     </style>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
     <link rel="alternate" type="text/markdown" href="/agent.md" title="Markdown version for agents">
@@ -45,10 +44,7 @@
       "alternateName": "Shiva Swaroop N K",
       "url": "https://shivu.io",
       "jobTitle": "Platform Engineer",
-      "worksFor": [
-        { "@type": "Organization", "name": "Ankra" },
-        { "@type": "Organization", "name": "Youmoni" }
-      ],
+      "worksFor": { "@type": "Organization", "name": "Youmoni" },
       "alumniOf": [
         { "@type": "CollegeOrUniversity", "name": "KTH Royal Institute of Technology" },
         { "@type": "CollegeOrUniversity", "name": "M.S. Ramaiah Institute of Technology" }
@@ -111,7 +107,7 @@
                 <li><a class="thing" data-thing="tumbler" href="#contact"><span class="thing-name">Say hi</span><span class="thing-what">Kapi is on me</span></a></li>
             </ul>
             <audio id="ambient-music" preload="none" loop>
-                <source src="/assets/audio/reethigowla.mp3" type="audio/mpeg">
+                <source src="/assets/audio/reethigowla.mp3?v=2" type="audio/mpeg">
             </audio>
         </section>
 

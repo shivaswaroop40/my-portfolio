@@ -6,6 +6,8 @@
     toggle.hidden = false;
 
     var on = false;
+    // A remembered "on" shows as on before the browser lets the page make sound.
+    var pending = false;
 
     var LANDING = {
         laptop: 'dhi', books: 'tha', blocks: 'dhi', mridangam: 'nam',
@@ -25,7 +27,9 @@
     }
 
     toggle.addEventListener('click', function () {
-        set(!on);
+        var next = !(on || pending);
+        pending = false;
+        set(next);
         play('nam');
     });
 
@@ -36,10 +40,11 @@
     if (remembered) {
         toggle.textContent = 'Sound on';
         toggle.setAttribute('aria-pressed', 'true');
+        pending = true;
         var wake = function (event) {
             removeEventListener('pointerdown', wake, true);
             removeEventListener('keydown', wake, true);
-            if (!toggle.contains(event.target)) set(true);
+            if (!toggle.contains(event.target) && pending) { pending = false; set(true); }
         };
         addEventListener('pointerdown', wake, true);
         addEventListener('keydown', wake, true);

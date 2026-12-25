@@ -21,7 +21,7 @@ machine-readable CV at [resume.json](/resume.json) (JSON Resume schema).
 
 ### Master Thesis Student, Platform Engineer (part-time) — Ankra, Stockholm (Jan 2026 – Dec 2026)
 
-- Owns the Scaleway integration in Go and React
+- Owned the Scaleway integration in Go and React
 - Turned the thesis research into a shipped feature that scores workload
   ingress/egress exposure and ranks over-permissive NetworkPolicies
 - Stack: Go, React, Kubernetes, Scaleway

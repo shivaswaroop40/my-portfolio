@@ -25,7 +25,13 @@
         at = (index + prints.length) % prints.length;
         var print = prints[at];
         var thumb = print.querySelector('img');
-        image.src = print.getAttribute('href');
+        var href = print.getAttribute('href');
+        if (image.getAttribute('src') !== href) {
+            // Hidden until it loads, so the last photo never sits under this caption.
+            image.style.visibility = 'hidden';
+            image.onload = image.onerror = function () { image.style.visibility = ''; };
+            image.src = href;
+        }
         image.alt = thumb.alt;
         image.width = thumb.width;
         image.height = thumb.height;

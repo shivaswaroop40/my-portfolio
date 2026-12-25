@@ -23,7 +23,7 @@ const WIDE = {
 
 // Where he stands on each thing, in the thing's own space. Missing ones use the top centre.
 const PERCH = {
-    mridangam: [-0.12, 0.575, 0],
+    mridangam: [0.3, 0.54, 0],
     laptop: [0, 0.774, -0.475],
     camera: [0.23, 0.61, -0.08],
     books: [0, 0.53, 0],
@@ -121,7 +121,7 @@ async function start({ renderer, scene, sun }) {
 
     function layout() {
         width = canvas.clientWidth;
-        const wide = stage.clientWidth >= 1000;
+        const wide = matchMedia('(min-width: 1200px)').matches;
         const columns = width >= 640 ? 3 : 2;
         const rows = Math.ceil(things.length / columns);
         const xGap = 1.75;
@@ -130,7 +130,10 @@ async function start({ renderer, scene, sun }) {
         camera.fov = fov;
         const half = wide ? 4.3 : (columns - 1) / 2 * xGap + 0.95;
         // In the grid, rows are spaced so each cell is CELL_PX tall on screen.
-        const zGap = CELL_PX / (width / (2 * half) * Math.sin(ELEVATION));
+        const perUnit = width / (2 * half);
+        // Things grow with the screen, so the row pitch has to grow with them or a
+        // row covers the labels of the row above.
+        const zGap = Math.max(CELL_PX, 1.8 * perUnit + LABEL_PX) / (perUnit * Math.sin(ELEVATION));
         let depth = 0;
         const size = new THREE.Vector3();
         things.forEach((thing, index) => {
@@ -159,7 +162,6 @@ async function start({ renderer, scene, sun }) {
         });
         table.scale.set(half * 2, (depth + 1.9) * 2, 1);
 
-        const perUnit = width / (2 * half);
         const tall = 2 * depth * Math.sin(ELEVATION) + 1.3 * Math.cos(ELEVATION) + 1.2;
         height = Math.round(tall * perUnit + LABEL_PX);
         canvas.style.height = height + 'px';
@@ -170,6 +172,10 @@ async function start({ renderer, scene, sun }) {
         const target = new THREE.Vector3(0, 0.1, 0.45);
         camera.position.set(0, target.y + distance * Math.sin(ELEVATION), target.z + distance * Math.cos(ELEVATION));
         camera.lookAt(target);
+        // The long lens puts the camera far away. A tight depth range keeps close
+        // surfaces, like the laptop screen on its lid, from fighting.
+        camera.near = Math.max(0.1, distance - 15);
+        camera.far = distance + 15;
         camera.updateProjectionMatrix();
         camera.updateMatrixWorld();
 
@@ -211,6 +217,8 @@ async function start({ renderer, scene, sun }) {
             style.top = top + high + 'px';
             style.width = boxWidth + 'px';
             style.height = boxHeight + 'px';
+            // Where boxes overlap, the one whose label sits higher wins the click.
+            style.zIndex = String(3000 - Math.round(high + boxHeight));
             const perch = toScreen(thing.pivot, thing.perch);
             const heart = toScreen(thing.pivot, thing.heart);
             const share = at => ((at.x - boxLeft) / boxWidth * 100).toFixed(1) + ' ' + ((at.y - high) / boxHeight * 100).toFixed(1);
@@ -255,6 +263,8 @@ async function start({ renderer, scene, sun }) {
         }
     }
 
+    // The environment maps do not survive a lost context, so start over.
+    canvas.addEventListener('webglcontextrestored', () => location.reload());
     stage.addEventListener('pointermove', event => {
         pointerX = event.clientX - stage.getBoundingClientRect().left;
         stir();

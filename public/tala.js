@@ -37,6 +37,7 @@
     var STROKE_NAMES = ['tha', 'dhi', 'thom', 'nam'];
     // Left to right as the heads sit on screen, so each hand plays the side it is on.
     var KEYS = { d: 'thom', f: 'tha', j: 'dhi', k: 'nam' };
+    var CODES = { KeyD: 'thom', KeyF: 'tha', KeyJ: 'dhi', KeyK: 'nam' };
 
     // Where the strokes of a phrase fall, in half counts from the start of the cycle.
     // Nothing falls after count 7: the next round is planned in the gap that leaves.
@@ -170,11 +171,19 @@
         pads[pad.getAttribute('data-stroke')] = pad;
     });
 
+    // Private mode can refuse storage, so the page also remembers for itself.
+    var memory = {};
+    var stored = true;
     function recall(key) {
-        try { return localStorage.getItem(key); } catch (error) { return null; }
+        try {
+            var value = localStorage.getItem(key);
+            if (value !== null) return value;
+        } catch (error) { /* private mode */ }
+        return key in memory ? memory[key] : null;
     }
     function remember(key, value) {
-        try { localStorage.setItem(key, value); } catch (error) { /* private mode */ }
+        memory[key] = value;
+        try { localStorage.setItem(key, value); } catch (error) { stored = false; }
     }
 
     // --- The player -----------------------------------------------------------
@@ -1345,7 +1354,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             // The board needs `daily` to keep free play off today's list.
-            body: JSON.stringify({ name: name, score: game.score, daily: daily })
+            body: JSON.stringify({ name: name, score: game.score, daily: daily, day: game.day })
         }).then(function (answer) {
             var result = answer.data && { today: placed(answer.data.today, name), all: placed(answer.data, name) };
             if (mine === boardRequest) {
@@ -1365,7 +1374,7 @@
             $('submit').disabled = false;
             if (answer.status === 400) note('The board did not like that. Try another name.', true);
             else if (answer.status === 429) note('Too many tries. Give it a minute.');
-            else note('Leaderboard is offline. Your best is saved on this device.');
+            else note(stored ? 'Leaderboard is offline. Your best is saved on this device.' : 'Leaderboard is offline.');
         });
     });
 
@@ -1397,11 +1406,14 @@
     document.addEventListener('keydown', function (event) {
         if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
         if (event.target === $('name')) return;
-        var name = KEYS[event.key.toLowerCase()];
+        // By position first, so the keys work on layouts with no Latin letters.
+        var name = CODES[event.code] || KEYS[event.key.toLowerCase()];
         if (name) press(name, event.timeStamp);
     });
 
     $('start').addEventListener('click', function () {
+        // Lets the drum sound on an iPhone whose ringer switch is off.
+        if (soundOn && navigator.audioSession) navigator.audioSession.type = 'playback';
         if (soundOn && window.Strokes) window.Strokes.wake();
         if (mode !== 'paused') {
             var daily = root.querySelector('[name="tala-kind"]:checked').value === 'daily';
