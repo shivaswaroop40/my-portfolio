@@ -15,6 +15,7 @@ of HTML.
 
 - [Full profile (markdown)](https://shivu.io/agent.md): everything on the site (work, projects, talks, contact)
 - [CV as JSON Resume](https://shivu.io/resume.json): machine-readable career data
+- [Kalaji](https://www.kalaji.dev): Telegram bot for people who live away from family; voice notes in 22 Indian languages, built on Sarvam AI models for the Sarvam AI Year-End Hackathon
 - [Sift](https://shivu.io/sift/): daily LLM-triaged digest with tech, cybersecurity, chemical engineering and travel editions, each with an RSS feed
 - [4sight](https://shivu.io/4sight/): interactive 3D time explorer (iPhone assembly, solar system formation); React + Three.js
 - [Blog](https://shivu.io/blog): "Shiv Writes About Stuff", hosted on Notion
