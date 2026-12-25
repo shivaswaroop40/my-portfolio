@@ -64,6 +64,10 @@ machine-readable CV at [resume.json](/resume.json) (JSON Resume schema).
   config recovered 90%. Released as
   [netpol-readiness](https://github.com/shivaswaroop40/netpol-readiness), a Python
   tool with a [Go port](https://github.com/shivaswaroop40/npready-go) that lists what a policy would block before you enforce it.
+- **[Kalaji](https://www.kalaji.dev)** ([source](https://github.com/shivaswaroop40/kalaji)) —
+  Telegram bot for people who live away from family, built for the Sarvam AI Year-End
+  Hackathon. Takes voice notes in 22 Indian languages with English mixed in, says what to
+  ask on the day, asks how it went and remembers the answer. Runs on Sarvam AI models.
 - **[Sift](https://shivu.io/sift/)** ([source](https://github.com/shivaswaroop40/sift)) —
   daily digest per field. A script reads every feed for a domain, an LLM scores
   each new item on depth, novelty and utility, and the top dozen become that
