@@ -176,7 +176,7 @@
             document.getElementById('music-toggle').addEventListener('click', function (event) {
                 taps.push(event.timeStamp);
                 taps = taps.slice(-4);
-                if (taps.length === 4 && taps[3] - taps[0] < 1600) location.href = '/tala';
+                if (taps.length === 4 && taps[3] - taps[0] < 1000) location.href = '/tala';
             });
             var typed = '';
             document.addEventListener('keydown', function (event) {

@@ -28,7 +28,9 @@
         musicBtn.addEventListener('click', function () {
             if (audio.paused) {
                 audio.volume = 0.1;
-                audio.play().catch(function () { /* autoplay policies; ignore */ });
+                // Shown at once, because the clip can take a while to load.
+                setPlaying(true);
+                audio.play().catch(function () { setPlaying(false); });
             } else {
                 audio.pause();
             }

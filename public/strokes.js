@@ -137,10 +137,10 @@
         // Browsers only allow this from a click or a key press.
         wake: function () {
             if (!context) build();
-            context.resume();
+            return context.resume();
         },
         play: function (name) {
-            if (context) sound(name, context.currentTime + 0.005, 1);
+            if (context && context.state === 'running') sound(name, context.currentTime + 0.005, 1);
         },
         // Heard at time `ms` on the performance.now() clock. Sounds queued on a suspended
         // context would all burst out when it wakes, so those are dropped.

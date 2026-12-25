@@ -14,16 +14,16 @@
         if (on) window.Strokes.play(name);
     }
 
-    // Browsers only let a page make sound after a click or key press, so the
-    // strokes start with the first one.
+    // Browsers only let a page make sound after a click or key press, and they
+    // disagree on which events count. Keep trying until the sound really starts.
+    var GESTURES = ['pointerdown', 'pointerup', 'click', 'keydown'];
     var wake = function () {
-        removeEventListener('pointerdown', wake, true);
-        removeEventListener('keydown', wake, true);
         on = true;
-        window.Strokes.wake();
+        window.Strokes.wake().then(function () {
+            GESTURES.forEach(function (type) { removeEventListener(type, wake, true); });
+        }, function () { /* not allowed yet, the next gesture tries again */ });
     };
-    addEventListener('pointerdown', wake, true);
-    addEventListener('keydown', wake, true);
+    GESTURES.forEach(function (type) { addEventListener(type, wake, true); });
 
     document.querySelectorAll('.thing').forEach(function (thing) {
         var name = thing.getAttribute('data-thing');

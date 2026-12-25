@@ -100,6 +100,7 @@ code {
     color: var(--text);
     text-decoration: none;
 }
+@media (max-width: 359px) { .section-nav a { padding: 0 8px; } }
 .section-nav a:hover { background: var(--border); }
 .section-nav a[aria-current="page"] { background: var(--accent); color: var(--ink); }
 
@@ -411,10 +412,12 @@ code {
     background: none;
     border: 0;
     border-radius: 50%;
-    opacity: 0.45;
+    opacity: 0.75;
     cursor: pointer;
     transition: opacity 0.2s, color 0.2s;
 }
+/* Fainter where a pointer can find it by hovering. */
+@media (hover: hover) { .music-note { opacity: 0.45; } }
 .music-note:hover, .music-note:focus-visible { opacity: 1; }
 .music-note[aria-pressed="true"] { color: #B4472B; opacity: 0.9; }
 @media (prefers-reduced-motion: no-preference) {
