@@ -83,6 +83,16 @@
     </script>
 </head>
 <body>
+    <script>
+        // The cover stays up until the scene has drawn its first frame. If that never
+        // happens, it lifts on its own so the plain page is still reachable.
+        document.documentElement.classList.add('is-loading');
+        setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 5000);
+    </script>
+    <div class="splash" aria-hidden="true">
+        <div class="splash-beats"><span></span><span></span><span></span><span></span></div>
+        <p class="splash-note">Setting the table</p>
+    </div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <nav class="top-links" aria-label="Site">
@@ -202,6 +212,6 @@
     <script src="/shiv.js" defer></script>
     <script src="/strokes.js" defer></script>
     <script src="/sound.js" defer></script>
-    <script type="module" src="/still.js"></script>
+    <script type="module" src="/still.js" onerror="document.documentElement.classList.remove('is-loading')"></script>
 </body>
 </html>
