@@ -7,10 +7,11 @@ engineer in Stockholm. Plain HTML and CSS, no build step.
 
 - **`public/`** — the whole site: static HTML/CSS/JS, optimized photos, and the
   machine-readable routes (`agent.md`, `llms.txt`, `resume.json`).
-  The home page is the cluster; Work, Projects, Labs, Talks, Photos and For
-  recruiters are separate pages (`work.html` and so on, served at `/work`).
-  There is no build step, so the nav strip and footer are repeated in each
-  file: change them in all seven.
+  The home page is a still life of things that link to each section. Work,
+  Projects, Labs, Talks, Photos, For recruiters and Keep the tala are separate
+  pages (`work.html` and so on, served at `/work`). There is no build step, so
+  the nav strip and footer are repeated in each file: change them in index,
+  work, projects, labs, talks, photos, recruiters, tala and agent.html.
 - **`worker/index.js`** — a Cloudflare Worker in front of the assets. It handles
   **agent mode** (AI agents, crawlers, and CLI clients get markdown, detected via
   User-Agent, `Accept: text/markdown`, `?format=md`, or Cloudflare's verified-bot
@@ -20,7 +21,10 @@ engineer in Stockholm. Plain HTML and CSS, no build step.
   with `run_worker_first` so every request passes through the worker.
 - **`pictures/`** — original full-resolution photos (source of truth). The web
   versions in `public/photos/` are resized to 1400px:
-  `sips -Z 1400 -s format jpeg -s formatOptions 75 pictures/IMG_X.JPG --out public/photos/img_x.jpg`
+  `sips -Z 1400 -s format jpeg -s formatOptions 75 pictures/IMG_X.JPG --out public/photos/img_x.jpg`.
+  sips keeps the location and camera data, so strip it before committing:
+  `jpegtran -copy none -outfile public/photos/img_x.jpg public/photos/img_x.jpg`.
+  Web photos must carry no EXIF.
 
 ## Agent mode
 
@@ -44,7 +48,11 @@ npx wrangler deploy   # deploy to Cloudflare (shivu.io)
 CI: pushes to `main` deploy via `.github/workflows/deploy.yml`
 (needs `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` repo secrets).
 
-## 404
+## Keep the tala
 
-The 404 page still has the 2048 game with a local leaderboard. Some things are
-load-bearing.
+"Keep the tala" is a call-and-response mridangam rhythm game at `/tala` and on
+the 404 page (`public/tala.js`, `public/tala.css`). Today's phrase is the same
+for every visitor on a given UTC day. The Today and All time boards are shared
+across visitors through `/api/tala/scores`, stored in the `Leaderboard` Durable
+Object in `worker/scores.js`. Scores come from the browser, so they can be
+faked.

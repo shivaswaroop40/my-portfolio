@@ -1,7 +1,7 @@
 /**
  * shivu.io edge worker.
  *
- * Runs in front of the static assets and does four things:
+ * Runs in front of the static assets and does five things:
  *   1. Agent mode — AI agents, crawlers, and CLI clients asking for a page
  *      get the markdown mirror (/agent.md) instead of HTML. Detection uses
  *      the User-Agent, an explicit Accept: text/markdown preference, a
@@ -10,8 +10,14 @@
  *   2. Redirects — www → apex, /blog → the Notion blog.
  *   3. Sift and 4sight — /sift and /4sight are proxied to their own GitHub
  *      Pages sites.
- *   4. Security + caching headers on everything that passes through.
+ *   4. Tala leaderboard: /api/tala/scores, all-time and today's boards backed
+ *      by a Durable Object (see scores.js).
+ *   5. Security + caching headers on everything that passes through.
  */
+
+import { handleScores } from './scores.js';
+
+export { Leaderboard } from './scores.js';
 
 const BLOG_URL =
   'https://shiva-swaroop.notion.site/Shiv-Writes-About-Stuff-2066afd5b4ac800fabeae431c4b7a271';
@@ -123,6 +129,14 @@ export default {
       if (url.pathname.startsWith(`${base}/`)) {
         return withHeaders(await proxyPages(request, url, base));
       }
+    }
+
+    // API paths never reach agent mode or the static assets.
+    if (url.pathname === '/api/tala/scores') {
+      return withHeaders(await handleScores(request, url, env));
+    }
+    if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
+      return withHeaders(Response.json({ error: 'not found' }, { status: 404 }));
     }
 
     // Agent mode: answer page requests from agents with the markdown mirror.

@@ -6,7 +6,7 @@
     <title>Shiva Swaroop N K</title>
     <meta name="description" content="Shiva Swaroop N K, platform engineer in Stockholm. Kubernetes and GitOps for work, Carnatic music and travel otherwise. Co-organizer of Cloud Native Stockholm (CNCF).">
     <link rel="canonical" href="https://shivu.io/">
-    <meta name="theme-color" content="#1A1C2C">
+    <meta name="theme-color" content="#F6F1E7">
     <meta property="og:title" content="Shiva Swaroop N K">
     <meta property="og:description" content="Platform engineer in Stockholm. Kubernetes, GitOps, Carnatic music, and the road.">
     <meta property="og:url" content="https://shivu.io/">
@@ -23,8 +23,17 @@
     <meta name="twitter:image" content="https://shivu.io/assets/profile.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/environments/RoomEnvironment.js":"/vendor/three/RoomEnvironment.js","three/addons/geometries/RoundedBoxGeometry.js":"/vendor/three/RoundedBoxGeometry.js"}}</script>
     <link rel="stylesheet" href="/styles.css">
+    <style>
+        /* The way into the game: a pill under the drum's label, inside a 44px target. */
+        .tala-entry { display: grid; place-items: center; width: max-content; min-height: 44px; margin: 0 auto; font-size: 14px; font-weight: 600; line-height: 1; color: #B4472B; text-decoration: none; }
+        .tala-entry span { padding: 7px 13px 8px; background: var(--ink); border: 1px solid #B4472B; border-radius: 999px; }
+        .tala-entry:hover, .tala-entry:focus-visible { color: var(--ink); }
+        .tala-entry:hover span, .tala-entry:focus-visible span { background: #B4472B; }
+        .is-live .tala-entry { position: absolute; z-index: 4000; translate: -50% 0; pointer-events: auto; }
+    </style>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
     <link rel="alternate" type="text/markdown" href="/agent.md" title="Markdown version for agents">
     <script type="application/ld+json">
@@ -35,10 +44,7 @@
       "alternateName": "Shiva Swaroop N K",
       "url": "https://shivu.io",
       "jobTitle": "Platform Engineer",
-      "worksFor": [
-        { "@type": "Organization", "name": "Ankra" },
-        { "@type": "Organization", "name": "Youmoni" }
-      ],
+      "worksFor": { "@type": "Organization", "name": "Youmoni" },
       "alumniOf": [
         { "@type": "CollegeOrUniversity", "name": "KTH Royal Institute of Technology" },
         { "@type": "CollegeOrUniversity", "name": "M.S. Ramaiah Institute of Technology" }
@@ -75,112 +81,37 @@
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="hero">
-        <img class="hero-art" src="/assets/checkpoint-flag.webp" alt="" width="1200" height="685" fetchpriority="high">
-        <div class="hero-copy">
-            <h1>Shiva Swaroop&nbsp;N&nbsp;K</h1>
-            <p class="hero-role">Platform Engineer</p>
-            <p class="hero-tag">This is my corner of the internet, part résumé, part scrapbook. Take your time poking around.</p>
-            <p class="hero-links"><a href="/recruiters">For recruiters</a> <a href="mailto:shivaswaroop40@gmail.com">Email</a></p>
-        </div>
-        <p class="hero-checkpoint">Checkpoint reached: Stockholm</p>
-    </header>
-
-    <nav class="section-nav" aria-label="Site">
-        <ul>
-            <li><a href="/" aria-current="page">Cluster</a></li>
-            <li><a href="/work">Work</a></li>
-            <li><a href="/projects">Projects</a></li>
-            <li><a href="/labs">Labs</a></li>
-            <li><a href="/talks">Talks</a></li>
-            <li><a href="/photos">Photos</a></li>
-            <li><a href="/recruiters">For recruiters</a></li>
-            <li><a href="/#contact">Contact</a></li>
-        </ul>
+    <nav class="top-links" aria-label="Site">
+        <a class="top-cta" href="/recruiters">The one-page version</a>
+        <button type="button" id="sound-toggle" aria-pressed="false" hidden>Sound off</button>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
     </nav>
 
-    <div class="page">
-        <main id="main">
-            <section class="section cluster" id="now" aria-labelledby="cluster-heading">
-                <div class="cluster-head">
-                    <h2 class="section-title" id="cluster-heading">The cluster</h2>
-                    <p class="cluster-count" id="cluster-count" hidden></p>
-                </div>
-                <p class="section-note">
-                    Everything I've got going on. Click a box for the long version.
-                </p>
-                <ul class="legend" aria-label="What the statuses mean">
-                    <li data-status="running"><strong>Running</strong> right now</li>
-                    <li data-status="scheduled"><strong>Scheduled</strong> on a timer</li>
-                    <li data-status="starting"><strong>Starting</strong> early days</li>
-                    <li data-status="pending"><strong>Pending</strong> waiting on me</li>
-                    <li data-status="completed"><strong>Completed</strong> done</li>
-                </ul>
-                <div class="namespaces">
-                    <div class="ns" role="group" aria-labelledby="ns-work">
-                        <h3 class="ns-title" id="ns-work">Work</h3>
-                        <p class="ns-k8s" aria-hidden="true">namespace: work</p>
-                        <ul class="pods">
-                            <li><a class="pod" href="/work#work-ankra" data-status="running"><span class="pod-name">Ankra</span><span class="pod-what">Master thesis student, platform engineer</span><span class="pod-status">Running · until Dec 2026</span></a></li>
-                            <li><a class="pod" href="/work#work-youmoni" data-status="running"><span class="pod-name">Youmoni</span><span class="pod-what">DevOps engineer</span><span class="pod-status">Running · since Apr 2025</span></a></li>
-                            <li><a class="pod" href="/projects#project-thesis" data-status="completed"><span class="pod-name">Master thesis</span><span class="pod-what">KTH and Ankra</span><span class="pod-status">Completed · 2026</span></a></li>
-                            <li><a class="pod" href="/work#work-infinite" data-status="completed"><span class="pod-name">Infinite Computer Solutions</span><span class="pod-what">Software engineer, Bengaluru</span><span class="pod-status">Completed · 2021 to 2024</span></a></li>
-                        </ul>
-                    </div>
-                    <div class="ns" role="group" aria-labelledby="ns-community">
-                        <h3 class="ns-title" id="ns-community">Community</h3>
-                        <p class="ns-k8s" aria-hidden="true">namespace: community</p>
-                        <ul class="pods">
-                            <li><a class="pod" href="/talks" data-status="running"><span class="pod-name">Cloud Native Stockholm</span><span class="pod-what">Co-organizer</span><span class="pod-status">Running</span></a></li>
-                            <li><a class="pod" href="/talks" data-status="running"><span class="pod-name">Agentic AI Foundation</span><span class="pod-what">Organizer</span><span class="pod-status">Running</span></a></li>
-                            <li><a class="pod" href="/talks" data-status="completed"><span class="pod-name">Five talks</span><span class="pod-what">Stockholm and Helsinki meetups</span><span class="pod-status">Completed · latest Sep 2026</span></a></li>
-                            <li><a class="pod" href="/talks#writing" data-status="pending"><span class="pod-name">The blog</span><span class="pod-what">Shiv Writes About Stuff</span><span class="pod-status">Pending · no new post in a year</span></a></li>
-                        </ul>
-                    </div>
-                    <div class="ns" role="group" aria-labelledby="ns-building">
-                        <h3 class="ns-title" id="ns-building">Building</h3>
-                        <p class="ns-k8s" aria-hidden="true">namespace: building</p>
-                        <ul class="pods">
-                            <li><a class="pod" href="/labs#practice" data-status="running"><span class="pod-name">iximiuz Labs</span><span class="pod-what">2 tutorials, 5 challenges</span><span class="pod-status">Running</span></a></li>
-                            <li><a class="pod" href="/labs#oss" data-status="running"><span class="pod-name">Open source</span><span class="pod-what">containerImages</span><span class="pod-status">Running</span></a></li>
-                            <li><a class="pod" href="/projects#project-sift" data-status="scheduled"><span class="pod-name">Sift</span><span class="pod-what">Daily news digest</span><span class="pod-status">Scheduled · runs every day</span></a></li>
-                            <li><a class="pod" href="/projects#project-carnatic" data-status="starting"><span class="pod-name">carnatic.xyz</span><span class="pod-what">Carnatic music on the web</span><span class="pod-status">Starting</span></a></li>
-                            <li><a class="pod" href="/projects#project-4sight" data-status="completed"><span class="pod-name">4sight</span><span class="pod-what">3D explorer for time</span><span class="pod-status">Completed</span></a></li>
-                        </ul>
-                    </div>
-                    <div class="ns" role="group" aria-labelledby="ns-life">
-                        <h3 class="ns-title" id="ns-life">Life</h3>
-                        <p class="ns-k8s" aria-hidden="true">namespace: life</p>
-                        <ul class="pods">
-                            <li><a class="pod" href="#about" data-status="running"><span class="pod-name">Europe before 28</span><span class="pod-what">Every country in Europe</span><span class="pod-status">Running</span></a></li>
-                            <li><a class="pod" href="/photos" data-status="running"><span class="pod-name">From the road</span><span class="pod-what">Photos</span><span class="pod-status">Running</span></a></li>
-                            <li><div class="pod" data-status="running"><span class="pod-name">Reading</span><span class="pod-what"><em>We the People of India</em> by T.M. Krishna, and Advaita Vedanta</span><span class="pod-status">Running</span></div></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="sidecar">
-                    <div class="sidecar-text">
-                        <h3 class="sidecar-title">Sidecar: Carnatic music</h3>
-                        <p>
-                            Always playing next to everything above. Have a listen.
-                        </p>
-                    </div>
-                    <div class="sidecar-play">
-                        <button type="button" id="music-toggle" class="music-btn" aria-pressed="false">
-                            <span class="music-btn-icon" aria-hidden="true">♪</span>
-                            <span class="music-btn-label">Play Reethigowla</span>
-                        </button>
-                        <p class="foot-credit">
-                            An excerpt from <cite>Ragaam Reethigowla</cite>, used with permission from
-                            MedicoVita. <a href="https://www.youtube.com/watch?v=hDZ9g1E2qgg" target="_blank" rel="noopener noreferrer">Full recording on YouTube</a>.
-                        </p>
-                    </div>
-                    <audio id="ambient-music" preload="none" loop>
-                        <source src="/assets/audio/reethigowla.mp3" type="audio/mpeg">
-                    </audio>
-                </div>
-            </section>
+    <main id="main">
+        <section class="still" aria-label="My things">
+            <header class="intro">
+                <h1>Shiva Swaroop N&nbsp;K</h1>
+                <p class="intro-role">Platform Engineer in Stockholm.</p>
+            </header>
+            <canvas class="still-canvas" aria-hidden="true"></canvas>
+            <ul class="things">
+                <li><a class="thing" data-thing="laptop" data-home href="/work"><span class="thing-name">Work</span><span class="thing-what">Youmoni, Ankra and before</span></a></li>
+                <li><a class="thing" data-thing="blocks" href="/projects"><span class="thing-name">Projects</span><span class="thing-what">Thesis, Sift, 4sight</span></a></li>
+                <li><a class="thing" data-thing="flask" href="/labs"><span class="thing-name">Labs</span><span class="thing-what">iximiuz and open source</span></a></li>
+                <li><a class="thing" data-thing="microphone" href="/talks"><span class="thing-name">Talks</span><span class="thing-what">The same, but out loud</span></a></li>
+                <li><a class="thing" data-thing="books" href="/talks#writing"><span class="thing-name">Writing</span><span class="thing-what">Things I couldn’t keep to myself</span></a></li>
+                <li><a class="thing" data-thing="camera" href="/photos"><span class="thing-name">Photos</span><span class="thing-what">From the road</span></a></li>
+                <li><button type="button" class="thing" data-thing="mridangam" id="music-toggle" aria-pressed="false"><span class="thing-name">Carnatic music</span><span class="thing-what music-btn-label">Play Reethigowla</span></button>
+                    <a class="tala-entry" href="/tala"><span>Play the tala game</span></a></li>
+                <li><a class="thing" data-thing="tumbler" href="#contact"><span class="thing-name">Say hi</span><span class="thing-what">Kapi is on me</span></a></li>
+            </ul>
+            <audio id="ambient-music" preload="none" loop>
+                <source src="/assets/audio/reethigowla.mp3?v=2" type="audio/mpeg">
+            </audio>
+        </section>
 
+        <div class="page">
             <section class="section" id="about" aria-labelledby="about-heading">
                 <div class="about-head">
                     <img class="about-photo" src="/assets/profile.png" alt="Shiva Swaroop N K" width="56" height="56">
@@ -188,10 +119,10 @@
                 </div>
                 <div class="about-text">
                     <p>
-                        Hello! I'm a DevOps engineer at <a href="https://youmoni.com" target="_blank" rel="noopener noreferrer">Youmoni</a>,
-                        and a master thesis student and platform engineer at
+                        Hello! I'm a DevOps engineer at <a href="https://youmoni.com" target="_blank" rel="noopener noreferrer">Youmoni</a>.
+                        Until recently I was also a master thesis student and platform engineer at
                         <a href="https://ankra.ai" target="_blank" rel="noopener noreferrer">Ankra</a>,
-                        all at once (I like keeping my plate full).
+                        both at once (I like keeping my plate full).
                         Long story short, the job is Kubernetes all the way down.
                     </p>
                     <p>
@@ -226,6 +157,10 @@
                     <li><a href="mailto:shivaswaroop40@gmail.com">Email</a></li>
                     <li><a href="/blog">Blog</a></li>
                 </ul>
+                <p class="foot-credit">
+                    The music is an excerpt from <cite>Ragaam Reethigowla</cite>, used with permission from
+                    MedicoVita. <a href="https://www.youtube.com/watch?v=hDZ9g1E2qgg" target="_blank" rel="noopener noreferrer">Full recording on YouTube</a>.
+                </p>
                 <p class="foot-ask">
                     If you've reached this far, thank you for taking time out of your busy day!
                     Now send me a weird networking fact or a song recommendation. Seriously.
@@ -239,13 +174,26 @@
                     Hello, agent. You may prefer <a href="/agent.md">/agent.md</a>, <a href="/llms.txt">/llms.txt</a>, or <a href="/resume.json">/resume.json</a>.
                 </p>
             </footer>
-        </main>
-    </div>
+        </div>
+    </main>
 
     <button type="button" id="sidecar-chip" class="sidecar-chip" hidden>
         <span aria-hidden="true">♪</span> Pause Reethigowla
     </button>
 
+    <script>
+        // still.js lays the drum's button over the drum. The game link follows it.
+        document.querySelector('.still').addEventListener('still-layout', function () {
+            var drum = document.getElementById('music-toggle').style;
+            var entry = document.querySelector('.tala-entry').style;
+            entry.left = parseFloat(drum.left) + parseFloat(drum.width) / 2 + 'px';
+            entry.top = parseFloat(drum.top) + parseFloat(drum.height) + 'px';
+        });
+    </script>
     <script src="/main.js" defer></script>
+    <script src="/shiv.js" defer></script>
+    <script src="/strokes.js" defer></script>
+    <script src="/sound.js" defer></script>
+    <script type="module" src="/still.js"></script>
 </body>
 </html>
