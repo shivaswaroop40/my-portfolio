@@ -1,4 +1,4 @@
-// South Indian filter coffee: a steel tumbler standing in its davara.
+// South Indian filter coffee: a brass tumbler standing in its davara.
 // Every thing module has this shape: default export (THREE, kit) => Group, standing on y = 0,
 // centred on x and z, at most 1 unit tall and about 1 unit wide.
 export default function tumbler(THREE, kit) {
@@ -18,10 +18,10 @@ export default function tumbler(THREE, kit) {
         return texture;
     }
 
-    const steel = new THREE.MeshPhysicalMaterial({
-        color: 0xe2e2e0,
+    const brass = new THREE.MeshPhysicalMaterial({
+        color: 0xd8b25e,
         metalness: 1,
-        roughness: 0.16,
+        roughness: 0.2,
         envMap: kit.chrome || null,
         envMapIntensity: 1.5,
         side: THREE.DoubleSide
@@ -31,16 +31,16 @@ export default function tumbler(THREE, kit) {
         v(0, 0), v(0.25, 0), v(0.272, 0.008), v(0.285, 0.03), v(0.352, 0.195), v(0.372, 0.216),
         v(0.425, 0.228), v(0.438, 0.236), v(0.425, 0.245), v(0.368, 0.238), v(0.34, 0.213),
         v(0.272, 0.05), v(0.258, 0.03), v(0, 0.03)
-    ], 96), steel);
+    ], 96), brass);
 
     const cup = new THREE.Mesh(new THREE.LatheGeometry([
         v(0, 0.03), v(0.158, 0.03), v(0.172, 0.036), v(0.18, 0.052), v(0.226, 0.672), v(0.238, 0.69),
         v(0.266, 0.704), v(0.274, 0.711), v(0.265, 0.719), v(0.232, 0.709), v(0.214, 0.69),
         v(0.17, 0.07), v(0.16, 0.058), v(0, 0.058)
-    ], 96), steel);
+    ], 96), brass);
 
     // Two faint spun grooves below the rim, as on the real thing.
-    const groove = new THREE.MeshStandardMaterial({ color: 0x8d8f92, metalness: 1, roughness: 0.5 });
+    const groove = new THREE.MeshStandardMaterial({ color: 0x8a5f1f, metalness: 1, roughness: 0.5 });
     [0.6, 0.625].forEach(y => {
         const ring = new THREE.Mesh(new THREE.TorusGeometry(0.18 + (y - 0.052) * 0.0742 + 0.0006, 0.0022, 6, 96), groove);
         ring.rotation.x = Math.PI / 2;

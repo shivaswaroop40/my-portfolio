@@ -24,6 +24,9 @@ engineer in Stockholm. Plain HTML and CSS, no build step.
   `sips -Z 1400 -s format jpeg -s formatOptions 75 pictures/IMG_X.JPG --out public/photos/img_x.jpg`.
   sips keeps the location and camera data, so strip it before committing:
   `jpegtran -copy none -outfile public/photos/img_x.jpg public/photos/img_x.jpg`.
+  The grid shows a smaller copy and the full file opens on click. Make the small one the
+  same way with `-Z 900` into `public/photos/thumb/img_x.jpg`, and strip it too. The `srcset` on each image lets
+  sharp phone screens take the full file when the small one would look soft.
   Web photos must carry no EXIF.
 
 ## Agent mode

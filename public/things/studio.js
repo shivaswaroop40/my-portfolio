@@ -71,7 +71,7 @@ function darkroom() {
     panel(2.2, 6, glow(0xffffff, 3.2), -5.9, 0.5, 1, 0, Math.PI / 2);
     panel(1, 5, glow(0xdfe8ff, 2.2), 5.9, 0.5, -2, 0, -Math.PI / 2);
     panel(5, 2.5, glow(0xfff1dc, 1.6), 0, 1.5, 5.9, 0, Math.PI);
-    // Seen from above, a steel cup mirrors the floor. Strips of light there become the
+    // Seen from above, a metal cup mirrors the floor. Strips of light there become the
     // long streaks down its side.
     [[-3.6, 1.6, 2.4], [-0.9, 0.35, 1.5], [1.2, 0.9, 0.9], [4, 1.8, 2]].forEach(([x, width, strength]) => {
         panel(width, 12, glow(0xfff6e8, strength), x, -3.9, 0, -Math.PI / 2, 0);
