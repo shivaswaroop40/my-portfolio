@@ -26,14 +26,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/environments/RoomEnvironment.js":"/vendor/three/RoomEnvironment.js","three/addons/geometries/RoundedBoxGeometry.js":"/vendor/three/RoundedBoxGeometry.js"}}</script>
     <link rel="stylesheet" href="/styles.css">
-    <style>
-        /* The way into the game: a pill under the drum's label, inside a 44px target. */
-        .tala-entry { display: grid; place-items: center; width: max-content; min-height: 44px; margin: 0 auto; font-size: 14px; font-weight: 600; line-height: 1; color: #B4472B; text-decoration: none; }
-        .tala-entry span { padding: 7px 13px 8px; background: var(--ink); border: 1px solid #B4472B; border-radius: 999px; }
-        .tala-entry:hover, .tala-entry:focus-visible { color: var(--ink); }
-        .tala-entry:hover span, .tala-entry:focus-visible span { background: #B4472B; }
-        .is-live .tala-entry { position: absolute; z-index: 4000; translate: -50% 0; pointer-events: auto; }
-    </style>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
     <link rel="alternate" type="text/markdown" href="/agent.md" title="Markdown version for agents">
     <script type="application/ld+json">
@@ -102,8 +94,7 @@
                 <li><a class="thing" data-thing="microphone" href="/talks"><span class="thing-name">Talks</span><span class="thing-what">The same, but out loud</span></a></li>
                 <li><a class="thing" data-thing="books" href="/talks#writing"><span class="thing-name">Writing</span><span class="thing-what">Things I couldn’t keep to myself</span></a></li>
                 <li><a class="thing" data-thing="camera" href="/photos"><span class="thing-name">Photos</span><span class="thing-what">From the road</span></a></li>
-                <li><button type="button" class="thing" data-thing="mridangam" id="music-toggle" aria-pressed="false"><span class="thing-name">Carnatic music</span><span class="thing-what music-btn-label">Play Reethigowla</span></button>
-                    <a class="tala-entry" href="/tala"><span>Play the tala game</span></a></li>
+                <li><button type="button" class="thing" data-thing="mridangam" id="music-toggle" aria-pressed="false"><span class="thing-name">Carnatic music</span><span class="thing-what music-btn-label">Play Reethigowla</span></button></li>
                 <li><a class="thing" data-thing="tumbler" href="#contact"><span class="thing-name">Say hi</span><span class="thing-what">Kapi is on me</span></a></li>
             </ul>
             <audio id="ambient-music" preload="none" loop>
@@ -182,13 +173,21 @@
     </button>
 
     <script>
-        // still.js lays the drum's button over the drum. The game link follows it.
-        document.querySelector('.still').addEventListener('still-layout', function () {
-            var drum = document.getElementById('music-toggle').style;
-            var entry = document.querySelector('.tala-entry').style;
-            entry.left = parseFloat(drum.left) + parseFloat(drum.width) / 2 + 'px';
-            entry.top = parseFloat(drum.top) + parseFloat(drum.height) + 'px';
-        });
+        // The way into the tala game is hidden: four quick taps on the drum, or typing "tala".
+        (function () {
+            var taps = [];
+            document.getElementById('music-toggle').addEventListener('click', function (event) {
+                taps.push(event.timeStamp);
+                taps = taps.slice(-4);
+                if (taps.length === 4 && taps[3] - taps[0] < 1600) location.href = '/tala';
+            });
+            var typed = '';
+            document.addEventListener('keydown', function (event) {
+                if (event.metaKey || event.ctrlKey || event.altKey || event.key.length !== 1) return;
+                typed = (typed + event.key.toLowerCase()).slice(-4);
+                if (typed === 'tala') location.href = '/tala';
+            });
+        })();
     </script>
     <script src="/main.js" defer></script>
     <script src="/shiv.js" defer></script>
