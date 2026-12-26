@@ -284,17 +284,18 @@
             actor.target = { el: el, onArrive: onArrive };
             // Frames stop in a hidden tab; the link still has to open.
             if (onArrive) overdue = setTimeout(finish, CLICK_MAX_MS);
+            // Asked onto the thing he already stands on, he hops on the spot, so every
+            // visit to a thing gets a landing and its stroke.
             if (actor.mode === 'idle') {
-                if (actor.at !== el) jump(now);
-                else if (onArrive) dive(now);
-                else return;
+                if (actor.at === el && onArrive) dive(now);
+                else jump(now);
             }
             if (!raf) raf = requestAnimationFrame(tick);
         }
 
         function wander(el) {
             if (reduced.matches) return;
-            if (actor.target ? actor.target.onArrive || actor.target.el === el : actor.at === el) return;
+            if (actor.target && (actor.target.onArrive || actor.target.el === el)) return;
             go(el, null);
         }
 
@@ -309,6 +310,21 @@
                 if (el.matches(':focus-visible')) wander(el);
             });
         });
+
+        // A finger has no hover, so he follows the thing under it, also during a scroll.
+        var touched = null;
+        function follow(event) {
+            var finger = event.touches[0];
+            var under = finger && document.elementFromPoint(finger.clientX, finger.clientY);
+            var el = under && under.closest ? under.closest('.thing') : null;
+            if (el === touched) return;
+            touched = el;
+            if (el && desk.contains(el)) wander(el);
+        }
+        desk.addEventListener('touchstart', follow, { passive: true });
+        desk.addEventListener('touchmove', follow, { passive: true });
+        desk.addEventListener('touchend', function () { touched = null; }, { passive: true });
+        desk.addEventListener('touchcancel', function () { touched = null; }, { passive: true });
 
         desk.addEventListener('click', function (event) {
             var el = event.target.closest('.thing');
