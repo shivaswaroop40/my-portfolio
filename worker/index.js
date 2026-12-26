@@ -68,7 +68,7 @@ const AGENT_UA =
 // Search engines and link-preview fetchers index or unfurl the real page, so
 // they get HTML even though they are bots.
 const HTML_BOT_UA =
-  /\b(googlebot|google-inspectiontool|bingbot|duckduckbot|yandexbot|baiduspider|slurp|linkedinbot|slackbot|twitterbot|facebookexternalhit|facebot|whatsapp|discordbot|telegrambot|pinterestbot|redditbot|mastodon|bluesky|ia_archiver|archive\.org_bot)\b/i;
+  /\b(googlebot|google-inspectiontool|bingbot|duckduckbot|yandexbot|baiduspider|slurp|linkedinbot|slackbot|twitterbot|facebookexternalhit|facebot|whatsapp|discordbot|telegrambot|pinterestbot|redditbot|mastodon|bluesky|ia_archiver|archive\.org_bot|snap url preview|snapchat|synapse|mattermost|kagibot|qwantbot|seznambot|iframely|embedly|skypeuripreview)\b/i;
 const HTML_BOT_CATEGORIES = new Set([
   'Search Engine Crawler', 'Search Engine Optimization', 'Page Preview', 'Archiver',
 ]);
@@ -99,6 +99,7 @@ function wantsMarkdown(request, url) {
 
 function withHeaders(response, extra = {}) {
   const res = new Response(response.body, response);
+  res.headers.set('Strict-Transport-Security', 'max-age=31536000');
   res.headers.set('X-Frame-Options', 'DENY');
   res.headers.set('X-Content-Type-Options', 'nosniff');
   res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -161,7 +162,10 @@ export default {
     const extra = {};
     if (PAGE_PATHS.has(url.pathname)) extra['Vary'] = 'Accept, User-Agent';
     if (/\.(jpg|jpeg|png|webp|avif|mp3|woff2?)$/i.test(url.pathname)) {
-      extra['Cache-Control'] = 'public, max-age=31536000, immutable';
+      // Forever only for a URL that carries a version. A replaced photo keeps its name.
+      extra['Cache-Control'] = url.searchParams.has('v')
+        ? 'public, max-age=31536000, immutable'
+        : 'public, max-age=86400, stale-while-revalidate=604800';
     }
     return withHeaders(response, extra);
   },

@@ -56,14 +56,14 @@
 .held::backdrop { background: rgba(31, 27, 22, 0.78); }
 .held-frame {
     display: grid;
-    grid-template-columns: auto minmax(0, auto) auto;
+    /* Fixed columns, so the arrows stay put under the pointer from photo to photo. */
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
     align-items: center;
-    justify-content: center;
     gap: 12px;
     height: 100%;
     padding: 16px;
 }
-.held figure { margin: 0; padding: 12px 12px 14px; background: #FFFDF8; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.6); }
+.held figure { justify-self: center; margin: 0; padding: 12px 12px 14px; background: #FFFDF8; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.6); }
 .held img { display: block; max-width: min(100%, 86vw); max-height: calc(100dvh - 150px); width: auto; height: auto; }
 .held figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font-size: 15px; }
 .held-count { color: #5C5348; white-space: nowrap; }

@@ -7,7 +7,7 @@ const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const ELEVATION = THREE.MathUtils.degToRad(31);
 const FOV = 16;
-const LABEL_PX = 50;
+const LABEL_PX = 58;
 const REST_YAW = -0.45;
 const AWAKE_MS = 2500;
 const SIZE = 1.15;
@@ -38,7 +38,12 @@ try {
 } catch (error) {
     // No WebGL: the plain list of links stays as it is.
 }
-const reveal = () => document.documentElement.classList.remove('is-loading');
+const reveal = () => {
+    document.documentElement.classList.remove('is-loading');
+    // The browser went to #contact while the page was still short. Go again now.
+    const section = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (section) section.scrollIntoView();
+};
 if (studio) start(studio).then(reveal, reveal);
 else reveal();
 
@@ -143,9 +148,11 @@ async function start({ renderer, scene, sun }) {
         let depth = 0;
         const size = new THREE.Vector3();
         things.forEach((thing, index) => {
-            const last = index === things.length - 1 && things.length % columns === 1;
+            // A short last row sits in the middle.
+            const spare = things.length % columns;
+            const nudge = spare && index >= things.length - spare ? (columns - spare) / 2 : 0;
             const [x, z, scale] = wide ? WIDE[thing.name] : [
-                last ? 0 : (index % columns - (columns - 1) / 2) * xGap,
+                (index % columns - (columns - 1) / 2 + nudge) * xGap,
                 (Math.floor(index / columns) - (rows - 1) / 2) * zGap,
                 SIZE
             ];

@@ -969,7 +969,7 @@
     function showStatus(counts) {
         var lastStroke = round.slots[round.slots.length - 1].half / 2;
         if (round.closing) return;
-        if (counts < 0) text($('status'), 'Listen in ' + Math.ceil(-counts));
+        if (counts < 0) text($('status'), 'Listen in ' + Math.min(4, Math.ceil(-counts)));
         else if (counts < lastStroke + 0.75) text($('status'), 'Listen');
         else if (counts < COUNTS) text($('status'), 'Your turn in ' + Math.ceil(COUNTS - counts));
         else text($('status'), 'Your turn');
@@ -1406,6 +1406,8 @@
     document.addEventListener('keydown', function (event) {
         if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
         if (event.target === $('name')) return;
+        // Space would scroll the drum out of view in the middle of a round.
+        if (event.key === ' ' && !event.target.closest('button, input, a') && root.getAttribute('data-mode') === 'playing') event.preventDefault();
         // By position first, so the keys work on layouts with no Latin letters.
         var name = CODES[event.code] || KEYS[event.key.toLowerCase()];
         if (name) press(name, event.timeStamp);
