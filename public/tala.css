@@ -226,7 +226,9 @@
 :is(.is-live, .is-tuning) .tala-player canvas { width: 144px; height: 96px; }
 .is-live .tala-bubble { top: auto; bottom: 0; }
 .is-live .tala-pads { position: absolute; inset: 0; display: block; max-width: none; margin: 0; pointer-events: none; }
-.is-live .tala-pad { position: absolute; translate: -50% -50%; border-radius: 50%; pointer-events: auto; touch-action: none; }
+.is-live .tala-pad { position: absolute; translate: -50% -50%; border-radius: 50%; pointer-events: auto; touch-action: pan-y; }
+/* Scrolling is only held back during a round. */
+[data-mode="playing"] .is-live .tala-pad { touch-action: none; }
 .is-live .tala-pad[data-stroke="tha"], .is-live .tala-pad[data-stroke="dhi"] { z-index: 1; }
 .is-live .tala-label {
     position: absolute;
@@ -377,4 +379,6 @@
     .tala-final { font-size: 34px; }
     .tala-form { margin-top: 2px; }
 }
-@media (max-width: 359px) { .tala-switch span { padding: 0 9px; font-size: 14px; } }
+@media (max-width: 359px) { .tala-switch span { padding: 0 9px; font-size: 14px; } .tala-status { font-size: 19px; } }
+/* No keyboard on a phone, so no key names on the drum. */
+@media (hover: none) and (pointer: coarse) { .tala-pad kbd { display: none; } .is-live .tala-label { padding-right: 9px; } }

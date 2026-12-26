@@ -11,6 +11,7 @@
     var GRAIN_SECONDS = 0.5;
     var context = null;
     var out = null;
+    var shell = null;
     var grain = null;
 
     // Each stroke is a few modes of the drum head, [frequency, level, seconds to fall 60 dB],
@@ -70,12 +71,20 @@
         out = context.createGain();
         out.gain.value = 0.35;
         // The air inside the jackwood shell.
-        var shell = context.createBiquadFilter();
+        shell = context.createBiquadFilter();
         shell.type = 'peaking';
         shell.frequency.value = 190;
         shell.Q.value = 1;
         shell.gain.value = 3;
         out.connect(shell).connect(limiter()).connect(context.destination);
+        // A page kept for the Back button freezes mid-stroke and would finish the
+        // stroke on return. Cut loose whatever is still ringing when the page goes.
+        addEventListener('pagehide', function () {
+            out.disconnect();
+            out = context.createGain();
+            out.gain.value = 0.35;
+            out.connect(shell);
+        });
 
         grain = context.createBuffer(1, context.sampleRate * GRAIN_SECONDS, context.sampleRate);
         var data = grain.getChannelData(0);

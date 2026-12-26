@@ -299,9 +299,17 @@
             go(el, null);
         }
 
+        var seenX, seenY;
+        addEventListener('pointermove', function (event) {
+            seenX = event.screenX;
+            seenY = event.screenY;
+        }, { passive: true });
+
         Array.prototype.forEach.call(desk.querySelectorAll('.thing'), function (el) {
             el.addEventListener('pointerenter', function (event) {
                 if (event.pointerType !== 'mouse') return;
+                // A thing that scrolls under a resting mouse was not pointed at.
+                if (event.screenX === seenX && event.screenY === seenY) return;
                 clearTimeout(dwell);
                 dwell = setTimeout(wander, DWELL_MS, el);
             });
