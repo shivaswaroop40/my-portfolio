@@ -135,7 +135,7 @@
                 '<div class="tala-pads" id="tala-pads" role="group" aria-label="The drum" tabindex="-1">' +
                     padMarkup('thom', 'D') + padMarkup('tha', 'F') + padMarkup('dhi', 'J') + padMarkup('nam', 'K') +
                 '</div>' +
-                '<div class="tala-over" id="tala-over" tabindex="-1" role="group" aria-labelledby="tala-final" hidden>' +
+                '<div class="tala-over" id="tala-over" tabindex="-1" role="group" hidden>' +
                     '<p class="tala-result"><span class="tala-final" id="tala-final"></span> <span class="tala-best" id="tala-best"></span></p>' +
                     '<p class="tala-note tala-recap" id="tala-recap"></p>' +
                     '<form class="tala-form" id="tala-form" novalidate>' +
@@ -892,7 +892,7 @@
         return {
             day: day, level: 0, attempt: 0, score: 0, streak: 0, strikes: 0, idle: 0, tries: 0,
             tally: { perfect: 0, good: 0, early: 0, late: 0, wrong: 0, missed: 0 },
-            offSum: 0, offCount: 0, last: ''
+            offSum: 0, offCount: 0, bestBefore: 0
         };
     }
 
@@ -1091,11 +1091,15 @@
         var quiet = practising() && verdict === 'missed';
         slot.judged = true;
         slot.verdict = verdict;
-        pads[slot.name].classList.remove('is-next');
+        // The same head may already be outlined for a later stroke.
+        pads[slot.name].classList.toggle('is-next', round.slots.some(function (each) {
+            return !each.judged && each.cued && each.name === slot.name;
+        }));
         slot.el.textContent = slot.name;
         slot.el.classList.add('is-shown', 'is-' + verdict);
         // In practice a stroke nobody played is not held against anyone.
         if (quiet) slot.el.classList.add('is-quiet');
+        hushed++;
         $('verdict').textContent = words || verdict;
         $('verdict').className = 'tala-verdict is-' + (quiet ? 'hush' : verdict);
         pop($('verdict'));
@@ -1113,7 +1117,6 @@
         } else {
             round.clean = false;
             game.streak = 0;
-            game.last = words;
             if (!practising()) {
                 game.strikes++;
                 player.act('wince', 450);
@@ -1130,7 +1133,7 @@
         if (!round.touched) return round.jumped ? 'Wait for me, then play it back.' : 'Your turn comes after mine.';
         var wrong = round.slots.some(function (slot) { return slot.verdict === 'wrong'; });
         if (wrong) return game.tries > 1 ? 'Follow the names below.' : 'Watch which name lights up.';
-        return game.tries > 1 ? 'Play as the dot reaches each one.' : 'Try again, copy me.';
+        return game.tries > 1 ? 'Play when the dot gets there.' : 'Try again, copy me.';
     }
 
     // A clean round gets a note. A round with every stroke perfect gets two and a word.
@@ -1186,12 +1189,14 @@
     }
 
     // A word for a press that could not count, gone again soon after.
+    var hushed = 0;
     function hush(words) {
+        var mine = ++hushed;
         $('verdict').textContent = words;
         $('verdict').className = 'tala-verdict is-hush';
         pop($('verdict'));
         setTimeout(function () {
-            if ($('verdict').textContent === words) $('verdict').textContent = '';
+            if (mine === hushed) $('verdict').textContent = '';
         }, FEEL.strayWordMs);
     }
 
@@ -1234,9 +1239,9 @@
         }
         var off = at - slot.due;
         if (name !== slot.name) {
-            // Very late for a stroke that was missed and has already cost one: do not charge twice.
+            // Very late for a stroke that has already cost a miss: do not charge twice.
             var previous = round.slots[round.slots.indexOf(slot) - 1];
-            if (previous && previous.verdict === 'missed' && previous.name === name) return 'stray';
+            if (previous && previous.verdict && !POINTS[previous.verdict] && previous.name === name) return 'stray';
             judge(slot, 'wrong', 'that was ' + slot.name);
             return 'wrong';
         }
@@ -1347,7 +1352,7 @@
 
     // The round starts over with a new phrase. Its points go back, but not its misses,
     // so leaving the tab is never the clever move.
-    // `waited` is true when nobody played for three rounds, which is not a mistake.
+    // `waited` is true when nobody played in their own turn for three rounds, which is not a mistake.
     function pause(waited) {
         if (mode !== 'playing') return;
         if (!round.closing) {
@@ -1355,7 +1360,8 @@
             game.attempt++;
             game.score = round.scoreBefore;
             game.streak = round.streakBefore;
-            game.tally = before[0];
+            // Like the misses themselves, the strokes that cost one stay counted.
+            Object.keys(POINTS).forEach(function (verdict) { game.tally[verdict] = before[0][verdict]; });
             game.offSum = before[1];
             game.offCount = before[2];
         }
@@ -1364,7 +1370,7 @@
         $('slots').replaceChildren();
         text($('verdict'), '');
         text($('start'), 'Carry on');
-        text($('status'), waited === true ? 'I’ll wait. Carry on when you are ready.' : 'Paused. That round starts over.');
+        text($('status'), waited === true ? 'I’ll wait. Carry on when ready.' : 'Paused. That round starts over.');
         announce('Paused.');
     }
 
@@ -1393,6 +1399,9 @@
         $('start').hidden = true;
         run++;
         var mine = run;
+        // Kept now, not when the card comes: the tab may be closed during the ending.
+        game.bestBefore = best();
+        if (game.score > game.bestBefore) remember('tala-best', String(game.score));
         text($('status'), 'That’s three.');
         player.act('wince', 300);
         setTimeout(function () {
@@ -1407,14 +1416,18 @@
         var first = now + 350;
         [['tha', 0], ['dhi', 0.5], ['thom', 1]].forEach(function (step) {
             var at = first + step[1] * beat;
-            if (soundOn && window.Strokes) window.Strokes.playAt(step[0], at, FEEL.endingLevel);
+            // Handed to the sound shortly before it is due, so Sound off still stops it.
+            setTimeout(function () {
+                if (mode !== 'ending' || !soundOn || !window.Strokes) return;
+                window.Strokes.playAt(step[0], at, FEEL.endingLevel);
+                if (step[1] === 1) window.Strokes.playAt('talam', at, 1);
+            }, Math.max(0, at - now - QUEUE_MS));
             setTimeout(function () {
                 if (mode !== 'ending') return;
                 light(step[0], 'call');
                 player.act(HAND_OF[step[0]] + 'Hit', 150);
             }, at - now);
         });
-        if (soundOn && window.Strokes) window.Strokes.playAt('talam', first + beat, 1);
         return 350 + beat + 450;
     }
 
@@ -1422,13 +1435,12 @@
         var tally = game.tally;
         var total = Object.keys(tally).reduce(function (sum, verdict) { return sum + tally[verdict]; }, 0);
         if (!total) return '';
-        var lines = tally.perfect ? [tally.perfect + ' of ' + total + ' strokes perfect.'] : [];
+        var lines = tally.perfect ? [tally.perfect + ' of ' + total + ' perfect.'] : [];
         if (game.offCount >= 4) {
             var mean = Math.round(game.offSum / game.offCount / 10) * 10;
             lines.push(Math.abs(mean) < 20 ? 'On the beat on average.'
-                : 'On average ' + Math.abs(mean) + ' ms ' + (mean < 0 ? 'early.' : 'late.'));
+                : 'About ' + Math.abs(mean) + ' ms ' + (mean < 0 ? 'early.' : 'late.'));
         }
-        if (game.last) lines.push('Last one: ' + game.last + '.');
         return lines.join(' ');
     }
 
@@ -1439,7 +1451,7 @@
         if (reduced.matches || !value) return text(el, String(value));
         (function step(now) {
             if (run !== mine || mode !== 'over') return;
-            var t = Math.min(1, (now - from) / FEEL.countUpMs);
+            var t = Math.max(0, Math.min(1, (now - from) / FEEL.countUpMs));
             text(el, String(Math.round(value * (1 - Math.pow(1 - t, 3)))));
             if (t < 1) requestAnimationFrame(step);
         })(from);
@@ -1448,9 +1460,8 @@
     function showCard() {
         setMode('over');
         $('start').hidden = false;
-        var before = best();
+        var before = game.bestBefore;
         var record = game.score > before;
-        if (record) remember('tala-best', String(game.score));
         // A first score is not a record yet. He thanks the visitor with joined palms.
         if (record && before) player.act('joy', 2500);
         else player.act('clap', 1500);
@@ -1458,6 +1469,8 @@
         text($('verdict'), '');
         text($('status'), kept() + '.');
         text($('start'), 'Play again');
+        // The card is named by the real score, not by the number still counting up.
+        $('over').setAttribute('aria-label', game.score + ' points');
         countUp($('final'), game.score);
         text($('best'), record && before ? 'points, your best so far.'
             : before && !record ? 'points. Your best is ' + before + '.' : 'points.');

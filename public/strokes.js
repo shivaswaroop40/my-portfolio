@@ -13,6 +13,7 @@
     var out = null;
     var shell = null;
     var grain = null;
+    var waking = 0;
 
     // Each stroke is a few modes of the drum head, [frequency, level, seconds to fall 60 dB],
     // and the tap of the hand, noise around a frequency: [frequency, Q, level, seconds].
@@ -156,9 +157,10 @@
             if (context.state === 'running') return sound(name, context.currentTime + 0.005, 1);
             // The first press of a visit finds the sound still waking. It is played when
             // that takes a moment, and dropped when it takes long enough to seem unrelated.
-            var asked = performance.now();
+            // Only the newest press is kept, or several would sound as one.
+            var asked = waking = performance.now();
             context.resume().then(function () {
-                if (performance.now() - asked < 250) sound(name, context.currentTime + 0.005, 1);
+                if (asked === waking && performance.now() - asked < 250) sound(name, context.currentTime + 0.005, 1);
             }, function () { /* not allowed yet */ });
         },
         // Heard at time `ms` on the performance.now() clock. Sounds queued on a suspended
