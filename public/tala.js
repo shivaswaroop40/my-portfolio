@@ -34,6 +34,29 @@
     var WINDUP_MS = 110;
     var DRUM_WAIT_MS = 4000;
 
+    // How the game feels, in one place. The numbers are starting points: change one at a
+    // time, and double or halve it first. A switch set to false turns that part off.
+    // None of these touch the windows or the points above, so the leaderboard is unaffected.
+    var FEEL = {
+        gradedHits: true,       // a press looks different on the drum by how well it landed
+        lateHints: true,        // practice gets clearer each time it is failed
+        turnCue: true,          // the drum dims while he plays, and a stray press gets a word
+        endings: true,          // he closes the run with three strokes before the score card
+        chime: true,            // a soft note for a clean round
+        hintNamesAfterTries: 1, // failed practice rounds before the names stay on the track
+        hintPadsAfterTries: 2,  // and before the next head to play is outlined
+        hintLeadMs: 400,
+        strayWordMs: 900,
+        tooEarlyAheadMs: 600,
+        frameGraceMs: 60,       // a press stamped in time still counts if its frame ran late
+        bubbleMs: 900,
+        overHoldMs: 700,
+        endingLevel: 0.7,
+        chimeLevel: 0.5,
+        countUpMs: 800,
+        coarseCentrePx: 84      // the centre zone of a head under a thumb, 68 under a mouse
+    };
+
     var STROKE_NAMES = ['tha', 'dhi', 'thom', 'nam'];
     // Left to right as the heads sit on screen, so each hand plays the side it is on.
     var KEYS = { d: 'thom', f: 'tha', j: 'dhi', k: 'nam' };
@@ -114,6 +137,7 @@
                 '</div>' +
                 '<div class="tala-over" id="tala-over" tabindex="-1" role="group" aria-labelledby="tala-final" hidden>' +
                     '<p class="tala-result"><span class="tala-final" id="tala-final"></span> <span class="tala-best" id="tala-best"></span></p>' +
+                    '<p class="tala-note tala-recap" id="tala-recap"></p>' +
                     '<form class="tala-form" id="tala-form" novalidate>' +
                         '<label for="tala-name">Name for the leaderboard</label>' +
                         '<div class="tala-row">' +
@@ -133,7 +157,7 @@
                         '<label><input type="radio" name="tala-kind" value="daily" checked><span>Today’s phrase</span></label>' +
                         '<label><input type="radio" name="tala-kind" value="free"><span>Free play</span></label>' +
                     '</fieldset>' +
-                    '<p class="tala-what">Copy each phrase after I play it. <span class="tala-mirror-note">The mirror shows the drum’s other head. </span>' +
+                    '<p class="tala-what">Tap the drum to hear it. Then copy each phrase after I play it. <span class="tala-mirror-note">The mirror shows the drum’s other head. </span>' +
                         'Round one is practice, after that three misses end it.</p>' +
                 '</div>' +
                 '<div class="tala-track" id="tala-track" aria-hidden="true">' +
@@ -558,6 +582,16 @@
             return texture;
         })();
         var DUST = 16;
+        // How a stroke shows on the head: how bright the ring is, how far it spreads, how
+        // much dust it throws, how hard the drum is pushed and how long it all lasts.
+        var HITS = {
+            call: { ring: 1, reach: 1, dust: 1, kick: 1, roll: 1, ms: 420 },
+            perfect: { ring: 1, reach: 1.3, dust: 1, kick: 1.2, roll: 1, ms: 520 },
+            good: { ring: 0.8, reach: 1, dust: 0.5, kick: 1, roll: 1, ms: 420 },
+            off: { ring: 0.45, reach: 0.6, dust: 0, kick: 0.6, roll: 0.6, ms: 420 },
+            wrong: { ring: 0, reach: 0, dust: 0, kick: 0.5, roll: 1.6, ms: 420 }
+        };
+        HITS.early = HITS.late = HITS.stray = HITS.off;
         var strikes = {};
         STROKE_NAMES.forEach(function (name) {
             var plan = STRIKES[name];
@@ -587,7 +621,7 @@
             }
             pivot.add(ring, dust);
             strikes[name] = {
-                head: head, isEdge: plan.isEdge, ring: ring, dust: dust, flights: flights, at: -Infinity
+                head: head, isEdge: plan.isEdge, ring: ring, dust: dust, flights: flights, at: -Infinity, hit: HITS.call
             };
         });
         Object.keys(HEADS).forEach(function (key) {
@@ -706,7 +740,7 @@
                 STROKE_NAMES.filter(function (name) { return strikes[name].head === head; }).forEach(function (name) {
                     var across = strikes[name].isEdge
                         ? Math.max(196, size * 1.3)
-                        : Math.max(68, size * 0.52);
+                        : Math.max(coarse.matches ? FEEL.coarseCentrePx : 68, size * 0.52);
                     var style = pads[name].style;
                     style.width = Math.min(across, strikes[name].isEdge ? spare : across) + 'px';
                     style.height = across + 'px';
@@ -738,7 +772,7 @@
             head.bend.skin.geometry.computeVertexNormals();
         }
 
-        var RING_MS = 420;
+        var STILL_MS = 200;
         var awakeUntil = 0;
         var raf = 0;
         var last = 0;
@@ -782,13 +816,19 @@
             });
             STROKE_NAMES.forEach(function (name) {
                 var strike = strikes[name];
-                var t = (now - strike.at) / RING_MS;
-                strike.ring.visible = strike.dust.visible = t >= 0 && t < 1;
-                if (!strike.ring.visible) return;
-                var grown = 1 - (1 - t) * (1 - t);
-                strike.ring.scale.setScalar(strike.head.radius * (0.7 + (strike.head === HEADS.bass ? 1 : 1.7) * grown));
-                strike.ring.material.opacity = 1 - t * t;
+                var hit = strike.hit;
+                // With reduced motion the ring does not spread: it shows in place and fades.
+                var still = reduced.matches;
+                var t = (now - strike.at) / (still ? STILL_MS : hit.ms);
+                var showing = t >= 0 && t < 1;
+                strike.ring.visible = showing && hit.ring > 0;
+                strike.dust.visible = showing && hit.dust > 0 && !still;
+                if (!showing) return;
+                var grown = still ? 0.55 : 1 - (1 - t) * (1 - t);
+                strike.ring.scale.setScalar(strike.head.radius * (0.7 + (strike.head === HEADS.bass ? 1 : 1.7) * hit.reach * grown));
+                strike.ring.material.opacity = hit.ring * (1 - t * t);
                 strike.dust.material.opacity = 1 - t;
+                strike.dust.geometry.setDrawRange(0, Math.round(DUST * hit.dust));
                 var specks = strike.dust.geometry.attributes.position;
                 strike.flights.forEach(function (flight, i) {
                     var far = grown * 0.36;
@@ -820,13 +860,15 @@
         canvas.addEventListener('webglcontextlost', flatten);
 
         return {
-            strike: function (name) {
-                if (reduced.matches) return;
+            strike: function (name, kind) {
                 var strike = strikes[name];
+                var hit = strike.hit = HITS[kind] || HITS.call;
                 strike.at = performance.now();
-                strike.head.dentSpeed = 1.5;
-                kickSpeed = -strike.head.out * 0.42;
-                rollSpeed = (strike.isEdge ? 1 : 0.6) * -strike.head.out * 0.75;
+                if (!reduced.matches) {
+                    strike.head.dentSpeed = 1.5 * hit.kick;
+                    kickSpeed = -strike.head.out * 0.42 * hit.kick;
+                    rollSpeed = (strike.isEdge ? 1 : 0.6) * -strike.head.out * 0.75 * hit.roll;
+                }
                 stir();
             }
         };
@@ -834,14 +876,25 @@
 
     // --- State ----------------------------------------------------------------
 
-    var mode = 'ready';      // ready | playing | paused | over
-    var game = null;         // { day, level, attempt, score, streak, strikes, idle }
+    var mode = 'ready';      // ready | playing | paused | ending | over
+    var game = null;         // see newGame
     var round = null;        // see planRound
     var next = null;         // the round after this one, planned once this one is judged
     var cues = [];           // sounds not yet handed to the audio clock: { at, name, level }
     var raf = 0;
     var lastFrame = 0;
     var soundOn = recall('sound') !== 'off';
+
+    var coarse = window.matchMedia('(pointer: coarse)');
+
+    // `tries` counts failed practice rounds. `tally` and `off` cover scored rounds only.
+    function newGame(day) {
+        return {
+            day: day, level: 0, attempt: 0, score: 0, streak: 0, strikes: 0, idle: 0, tries: 0,
+            tally: { perfect: 0, good: 0, early: 0, late: 0, wrong: 0, missed: 0 },
+            offSum: 0, offCount: 0, last: ''
+        };
+    }
 
     // Rounds take turns: a little faster, then one more stroke. Past eight strokes only the
     // tempo is left to raise.
@@ -894,14 +947,19 @@
                 windup: false,
                 shown: false,
                 judged: false,
-                lost: false,
+                verdict: '',
+                cued: false,
                 el: null
             });
         });
         var plan = {
             level: level, beat: beat, slots: slots,
             callAt: callAt, answerAt: answerAt, endAt: answerAt + COUNTS * beat,
-            clean: true, closing: false, hidden: false, scoreBefore: 0, streakBefore: 0
+            clean: true, closing: false, hidden: false, scoreBefore: 0, streakBefore: 0, tallyBefore: '',
+            // Whether the visitor played in their own turn, and whether they played in his.
+            touched: false, jumped: false,
+            keepNames: FEEL.lateHints && level === 0 && game.tries >= FEEL.hintNamesAfterTries,
+            cuePads: FEEL.lateHints && level === 0 && game.tries >= FEEL.hintPadsAfterTries
         };
         for (var count = 0; count < COUNTS * 2; count++) {
             cues.push({ at: callAt + count * beat, name: 'talam', level: count % COUNTS ? 0.6 : 1.3 });
@@ -937,28 +995,52 @@
         }));
     }
 
+    // Plays an element's entrance again, for a word that is the same as the one before it.
+    function pop(el) {
+        el.classList.remove('is-pop');
+        void el.offsetWidth;
+        el.classList.add('is-pop');
+    }
+
+    // `kind` is 'call' for his strokes and free play, or how a visitor's press was judged.
+    var LOOKS = { perfect: 'is-perfect', good: 'is-good', early: 'is-off', late: 'is-off', stray: 'is-off', wrong: 'is-wrong' };
     var litUntil = {};
-    function light(name) {
-        pads[name].classList.add('is-lit');
-        if (drum) drum.strike(name);
+    function light(name, kind) {
+        var pad = pads[name];
+        var look = FEEL.gradedHits ? LOOKS[kind] : '';
+        pad.classList.remove('is-perfect', 'is-good', 'is-off', 'is-wrong');
+        pad.classList.add('is-lit');
+        if (look) pad.classList.add(look);
+        if (drum) drum.strike(name, FEEL.gradedHits ? kind : 'call');
         litUntil[name] = performance.now() + LIT_MS;
         setTimeout(function () {
-            if (performance.now() >= litUntil[name] - 5) pads[name].classList.remove('is-lit');
+            if (performance.now() >= litUntil[name] - 5) pad.classList.remove('is-lit', 'is-perfect', 'is-good', 'is-off', 'is-wrong');
         }, LIT_MS);
+    }
+
+    var said = 0;
+    function say(words, ms) {
+        var mine = ++said;
+        $('bubble').textContent = words;
+        pop($('bubble'));
+        setTimeout(function () {
+            if (mine === said) $('bubble').textContent = '';
+        }, ms || FEEL.bubbleMs);
     }
 
     function strike(slot) {
         slot.shown = true;
         slot.el.textContent = slot.name;
         slot.el.classList.add('is-shown');
-        light(slot.name);
-        text($('bubble'), slot.name);
+        light(slot.name, 'call');
+        say(slot.name);
         player.act(HAND_OF[slot.name] + 'Hit', 150);
     }
 
     function hidePhrase() {
         round.hidden = true;
         text($('bubble'), '');
+        if (round.keepNames) return;
         round.slots.forEach(function (slot) {
             if (slot.judged) return;
             slot.el.textContent = '';
@@ -968,10 +1050,12 @@
 
     function showStatus(counts) {
         var lastStroke = round.slots[round.slots.length - 1].half / 2;
+        var turn = counts < COUNTS - 0.5 ? 'listen' : 'yours';
+        if (FEEL.turnCue && stage.getAttribute('data-turn') !== turn) stage.setAttribute('data-turn', turn);
         if (round.closing) return;
-        if (counts < 0) text($('status'), 'Listen in ' + Math.min(4, Math.ceil(-counts)));
+        if (counts < 0) text($('status'), game.level === 0 && !game.tries ? 'Listen first, then your turn.' : 'Listen in ' + Math.min(4, Math.ceil(-counts)));
         else if (counts < lastStroke + 0.75) text($('status'), 'Listen');
-        else if (counts < COUNTS) text($('status'), 'Your turn in ' + Math.ceil(COUNTS - counts));
+        else if (counts < COUNTS) text($('status'), 'Your turn in ' + Math.min(4, Math.ceil(COUNTS - counts)));
         else text($('status'), 'Your turn');
     }
 
@@ -994,33 +1078,79 @@
     // Misses are free in round one, which repeats until it is clean.
     function practising() { return game.level === 0; }
 
-    function judge(slot, verdict, words) {
+    // A small mark on the track where the press really fell, early to the left.
+    function mark(slot, off) {
+        var tick = document.createElement('i');
+        tick.className = 'tala-tick';
+        tick.style.left = acrossTrack(slot.half / 2 + Math.max(-0.4, Math.min(0.4, off / round.beat)));
+        $('slots').appendChild(tick);
+    }
+
+    // `off` is how far from the beat a press of the right stroke fell, in ms.
+    function judge(slot, verdict, words, off) {
+        var quiet = practising() && verdict === 'missed';
         slot.judged = true;
+        slot.verdict = verdict;
+        pads[slot.name].classList.remove('is-next');
         slot.el.textContent = slot.name;
         slot.el.classList.add('is-shown', 'is-' + verdict);
-        text($('verdict'), words || verdict);
-        $('verdict').className = 'tala-verdict is-' + verdict;
+        // In practice a stroke nobody played is not held against anyone.
+        if (quiet) slot.el.classList.add('is-quiet');
+        $('verdict').textContent = words || verdict;
+        $('verdict').className = 'tala-verdict is-' + (quiet ? 'hush' : verdict);
+        pop($('verdict'));
+        if (off !== undefined) mark(slot, off);
+        if (!practising()) {
+            game.tally[verdict]++;
+            if (off !== undefined) {
+                game.offSum += off;
+                game.offCount++;
+            }
+        }
         if (POINTS[verdict]) {
             game.score = Math.min(MAX_SCORE, game.score + POINTS[verdict] * times());
             game.streak++;
         } else {
-            slot.lost = true;
             round.clean = false;
             game.streak = 0;
-            if (!practising()) game.strikes++;
-            player.act('wince', 450);
+            game.last = words;
+            if (!practising()) {
+                game.strikes++;
+                player.act('wince', 450);
+            }
         }
         showNumbers();
         if (game.strikes >= LIVES) return gameOver();
         if (round.slots.every(function (each) { return each.judged; })) closeRound();
     }
 
+    // What to say after a failed practice round, from what went wrong in it.
+    function retryWords() {
+        if (!FEEL.lateHints) return 'Try again, copy me.';
+        if (!round.touched) return round.jumped ? 'Wait for me, then play it back.' : 'Your turn comes after mine.';
+        var wrong = round.slots.some(function (slot) { return slot.verdict === 'wrong'; });
+        if (wrong) return game.tries > 1 ? 'Follow the names below.' : 'Watch which name lights up.';
+        return game.tries > 1 ? 'Play as the dot reaches each one.' : 'Try again, copy me.';
+    }
+
+    // A clean round gets a note. A round with every stroke perfect gets two and a word.
+    function celebrate(flawless) {
+        player.act('joy', flawless ? 1200 : 800);
+        if (flawless) say('Sabash!', 1200);
+        if (!FEEL.chime || !soundOn || !window.Strokes) return;
+        var at = performance.now() + 140;
+        window.Strokes.playAt('sa', at, FEEL.chimeLevel);
+        if (flawless) window.Strokes.playAt('pa', at + round.beat / 2, FEEL.chimeLevel);
+    }
+
     function closeRound() {
-        var retry = practising() && !round.clean;
+        var practice = practising();
+        var retry = practice && !round.clean;
         round.closing = true;
         if (round.clean) {
             game.level++;
             game.attempt = 0;
+            game.tries = 0;
         } else if (!retry) {
             game.attempt++;
         }
@@ -1028,18 +1158,24 @@
             // Or a visitor could collect points here for ever.
             game.score = round.scoreBefore;
             game.streak = round.streakBefore;
+            game.tries++;
             showNumbers();
-            if (++game.idle >= IDLE_ROUNDS) return pause();
+            if (++game.idle >= IDLE_ROUNDS) return pause(true);
         }
+        var words = retry ? retryWords() : '';
         next = planRound(round.endAt, game.level, retry && round.slots);
         var more = next.slots.length > round.slots.length;
-        var words = retry ? 'Try again, copy me.'
-            : !round.clean ? 'Not quite. Same length again.'
-            : more ? 'Got it. One more stroke now.'
-            : next.beat < round.beat ? 'Got it. A little faster now.' : 'Got it. Again.';
+        if (!retry) {
+            words = !round.clean ? 'Not quite. Same length again.'
+                : practice ? 'Got it. Misses count from here.'
+                : more ? 'Got it. One more stroke now.'
+                : next.beat < round.beat ? 'Got it. A little faster now.' : 'Got it. Again.';
+        }
         text($('status'), words);
         announce(words + ' Score ' + game.score + ', ' + game.strikes + ' of ' + LIVES + ' misses.');
-        if (round.clean) player.act('joy', 800);
+        if (round.clean) {
+            celebrate(round.slots.every(function (slot) { return slot.verdict === 'perfect'; }));
+        }
     }
 
     function closeLate(now) {
@@ -1049,40 +1185,75 @@
         }
     }
 
+    // A word for a press that could not count, gone again soon after.
+    function hush(words) {
+        $('verdict').textContent = words;
+        $('verdict').className = 'tala-verdict is-hush';
+        pop($('verdict'));
+        setTimeout(function () {
+            if ($('verdict').textContent === words) $('verdict').textContent = '';
+        }, FEEL.strayWordMs);
+    }
+
     function press(name, at) {
         if (soundOn && window.Strokes) {
             window.Strokes.wake();
             window.Strokes.play(name);
         }
-        light(name);
+        light(name, mode === 'playing' ? answer(name, at) : 'call');
         if (mode === 'ready') player.act('joy', 400);
-        if (mode !== 'playing') return;
-        game.idle = 0;
+        // Outside a round the drum is there to be tried, and he names what was played.
+        if (mode === 'ready' || mode === 'paused') say(name);
+    }
+
+    // Judges a press during a round and returns how it went: a verdict, or 'stray' for
+    // a press that belonged to no stroke.
+    function answer(name, at) {
+        var ownTurn = at >= round.answerAt - EARLY_MS;
+        if (ownTurn) {
+            game.idle = 0;
+            round.touched = true;
+        } else {
+            round.jumped = true;
+        }
         // A press can arrive before the frame that would have closed the stroke before it.
         closeLate(at);
-        if (mode !== 'playing') return;
+        if (mode !== 'playing') return 'stray';
         // The late window of one stroke can run into the next stroke, so a press goes to the
         // open slot it names before it counts as a wrong stroke on any.
         var open = round.slots.filter(function (each) {
             return !each.judged && at >= each.due - each.early && at <= each.due + LATE_MS;
         });
         var slot = open.find(function (each) { return each.name === name; }) || open[0];
-        if (!slot) return;
+        if (!slot) {
+            if (!FEEL.turnCue) return 'stray';
+            var ahead = round.slots.find(function (each) { return !each.judged && each.due > at; });
+            if (!ownTurn) hush('wait for your turn');
+            else if (ahead && ahead.due - at <= FEEL.tooEarlyAheadMs) hush('too early');
+            return 'stray';
+        }
         var off = at - slot.due;
         if (name !== slot.name) {
-            // Very late for a stroke that has already cost a miss: do not charge twice.
+            // Very late for a stroke that was missed and has already cost one: do not charge twice.
             var previous = round.slots[round.slots.indexOf(slot) - 1];
-            if (previous && previous.lost && previous.name === name) return;
+            if (previous && previous.verdict === 'missed' && previous.name === name) return 'stray';
             judge(slot, 'wrong', 'that was ' + slot.name);
+            return 'wrong';
         }
-        else if (Math.abs(off) <= PERFECT_MS) judge(slot, 'perfect');
-        else if (Math.abs(off) <= GOOD_MS) judge(slot, 'good');
-        else judge(slot, off < 0 ? 'early' : 'late');
+        var verdict = Math.abs(off) <= PERFECT_MS ? 'perfect' : Math.abs(off) <= GOOD_MS ? 'good' : off < 0 ? 'early' : 'late';
+        judge(slot, verdict, verdict === 'good' ? (off < 0 ? 'good, early' : 'good, late') : '', off);
+        return verdict;
+    }
+
+    function clearCues() {
+        STROKE_NAMES.forEach(function (name) { pads[name].classList.remove('is-next'); });
     }
 
     function beginRound() {
         round.scoreBefore = game.score;
         round.streakBefore = game.streak;
+        round.tallyBefore = JSON.stringify([game.tally, game.offSum, game.offCount]);
+        clearCues();
         text($('bubble'), '');
         text($('verdict'), '');
         showSlots();
@@ -1115,18 +1286,24 @@
                 player.act(HAND_OF[slot.name] + 'Up', WINDUP_MS + 40);
             }
             if (!slot.shown && now >= slot.callAt) strike(slot);
+            if (round.cuePads && !slot.cued && !slot.judged && now >= slot.due - FEEL.hintLeadMs) {
+                slot.cued = true;
+                pads[slot.name].classList.add('is-next');
+            }
         });
         if (!round.hidden && counts >= COUNTS - 1) hidePhrase();
         showStatus(counts);
         showMarker(counts);
-        closeLate(now);
+        // Presses carry their own time. One still waiting behind this frame must not find
+        // its stroke already closed.
+        closeLate(now - FEEL.frameGraceMs);
         if (mode === 'playing') raf = requestAnimationFrame(frame);
     }
 
     function setMode(as) {
         mode = as;
         root.setAttribute('data-mode', as);
-        $('switch').disabled = as === 'playing';
+        $('switch').disabled = as === 'playing' || as === 'ending';
     }
 
     // Counts him in with the last four counts of a cycle.
@@ -1135,7 +1312,9 @@
         game.idle = 0;
         var now = performance.now();
         var beat = beatAt(game.level);
-        round = planRound(now + 100 + 4 * beat, game.level);
+        // Far enough ahead that the first count is not cut short by the sound's own delay.
+        var lead = 100 + (soundOn && window.Strokes ? window.Strokes.latency() * 1000 : 0);
+        round = planRound(now + lead + 4 * beat, game.level);
         for (var count = 1; count <= 4; count++) {
             cues.unshift({ at: round.callAt - count * beat, name: 'talam', level: 0.6 });
         }
@@ -1158,6 +1337,8 @@
         next = null;
         cancelAnimationFrame(raf);
         player.rest();
+        clearCues();
+        stage.removeAttribute('data-turn');
         text($('bubble'), '');
         $('marker').hidden = true;
         showMarker(0);
@@ -1166,24 +1347,29 @@
 
     // The round starts over with a new phrase. Its points go back, but not its misses,
     // so leaving the tab is never the clever move.
-    function pause() {
+    // `waited` is true when nobody played for three rounds, which is not a mistake.
+    function pause(waited) {
         if (mode !== 'playing') return;
         if (!round.closing) {
+            var before = JSON.parse(round.tallyBefore);
             game.attempt++;
             game.score = round.scoreBefore;
             game.streak = round.streakBefore;
+            game.tally = before[0];
+            game.offSum = before[1];
+            game.offCount = before[2];
         }
         halt('paused');
         showNumbers();
         $('slots').replaceChildren();
         text($('verdict'), '');
         text($('start'), 'Carry on');
-        text($('status'), 'Paused. That round starts over.');
+        text($('status'), waited === true ? 'I’ll wait. Carry on when you are ready.' : 'Paused. That round starts over.');
         announce('Paused.');
     }
 
     document.addEventListener('visibilitychange', function () {
-        if (document.hidden) pause();
+        if (document.hidden) pause(false);
     });
 
     // --- Game over and the leaderboard ----------------------------------------
@@ -1200,21 +1386,82 @@
         text($('local'), 'Your best on this device: ' + best());
     }
 
+    // The third miss. The track stays up so the stroke that ended it can be seen, he
+    // closes with three strokes, and then the score card comes.
     function gameOver() {
-        halt('over');
+        halt('ending');
+        $('start').hidden = true;
         run++;
-        player.act('wince', 1200);
-        var record = game.score > best();
-        if (record) {
-            remember('tala-best', String(game.score));
-            setTimeout(function () { if (mode === 'over') player.act('joy', 2500); }, 1200);
+        var mine = run;
+        text($('status'), 'That’s three.');
+        player.act('wince', 300);
+        setTimeout(function () {
+            if (run === mine && mode === 'ending') showCard();
+        }, FEEL.endings ? playEnding() : FEEL.overHoldMs);
+    }
+
+    // Returns how long the ending takes, in ms.
+    function playEnding() {
+        var now = performance.now();
+        var beat = Math.max(600, round.beat);
+        var first = now + 350;
+        [['tha', 0], ['dhi', 0.5], ['thom', 1]].forEach(function (step) {
+            var at = first + step[1] * beat;
+            if (soundOn && window.Strokes) window.Strokes.playAt(step[0], at, FEEL.endingLevel);
+            setTimeout(function () {
+                if (mode !== 'ending') return;
+                light(step[0], 'call');
+                player.act(HAND_OF[step[0]] + 'Hit', 150);
+            }, at - now);
+        });
+        if (soundOn && window.Strokes) window.Strokes.playAt('talam', first + beat, 1);
+        return 350 + beat + 450;
+    }
+
+    function recap() {
+        var tally = game.tally;
+        var total = Object.keys(tally).reduce(function (sum, verdict) { return sum + tally[verdict]; }, 0);
+        if (!total) return '';
+        var lines = tally.perfect ? [tally.perfect + ' of ' + total + ' strokes perfect.'] : [];
+        if (game.offCount >= 4) {
+            var mean = Math.round(game.offSum / game.offCount / 10) * 10;
+            lines.push(Math.abs(mean) < 20 ? 'On the beat on average.'
+                : 'On average ' + Math.abs(mean) + ' ms ' + (mean < 0 ? 'early.' : 'late.'));
         }
+        if (game.last) lines.push('Last one: ' + game.last + '.');
+        return lines.join(' ');
+    }
+
+    // The real score is already final. Only the number on the card takes its time.
+    function countUp(el, value) {
+        var mine = run;
+        var from = performance.now();
+        if (reduced.matches || !value) return text(el, String(value));
+        (function step(now) {
+            if (run !== mine || mode !== 'over') return;
+            var t = Math.min(1, (now - from) / FEEL.countUpMs);
+            text(el, String(Math.round(value * (1 - Math.pow(1 - t, 3)))));
+            if (t < 1) requestAnimationFrame(step);
+        })(from);
+    }
+
+    function showCard() {
+        setMode('over');
+        $('start').hidden = false;
+        var before = best();
+        var record = game.score > before;
+        if (record) remember('tala-best', String(game.score));
+        // A first score is not a record yet. He thanks the visitor with joined palms.
+        if (record && before) player.act('joy', 2500);
+        else player.act('clap', 1500);
         showLocalBest();
         text($('verdict'), '');
         text($('status'), kept() + '.');
         text($('start'), 'Play again');
-        text($('final'), String(game.score));
-        text($('best'), record ? 'points, your best so far.' : 'points. Your best is ' + best() + '.');
+        countUp($('final'), game.score);
+        text($('best'), record && before ? 'points, your best so far.'
+            : before && !record ? 'points. Your best is ' + before + '.' : 'points.');
+        text($('recap'), recap());
         $('submit').disabled = false;
         text($('submit'), 'Submit');
         text($('copied'), '');
@@ -1410,7 +1657,12 @@
         if (event.key === ' ' && !event.target.closest('button, input, a') && root.getAttribute('data-mode') === 'playing') event.preventDefault();
         // By position first, so the keys work on layouts with no Latin letters.
         var name = CODES[event.code] || KEYS[event.key.toLowerCase()];
-        if (name) press(name, event.timeStamp);
+        if (name) return press(name, event.timeStamp);
+        // Enter starts, and starts again, without a trip to the button.
+        if (event.key === 'Enter' && !event.target.closest('button, input, a') && !$('start').hidden && !$('start').disabled) {
+            event.preventDefault();
+            $('start').click();
+        }
     });
 
     $('start').addEventListener('click', function () {
@@ -1419,28 +1671,37 @@
         if (soundOn && window.Strokes) window.Strokes.wake();
         if (mode !== 'paused') {
             var daily = root.querySelector('[name="tala-kind"]:checked').value === 'daily';
-            game = {
-                day: daily ? new Date().toISOString().slice(0, 10) : null,
-                level: 0, attempt: 0, score: 0, streak: 0, strikes: 0
-            };
+            game = newGame(daily ? new Date().toISOString().slice(0, 10) : null);
         }
-        if (!stage.classList.contains('is-tuning')) return play();
+        if (!stage.classList.contains('is-tuning')) return begin();
         text($('status'), 'Bringing out the drum.');
         $('start').disabled = true;
         // A slow connection gets the flat pads, and keeps them: swapping mid-phrase would
         // move the thing being played.
         setTimeout(settle, DRUM_WAIT_MS);
-        bringDrum().then(function () {
+        bringDrum().then(begin);
+    });
+
+    // The sound has to be awake before the count-in is planned, or its first count is lost.
+    function begin() {
+        var begun = false;
+        function go() {
+            if (begun) return;
+            begun = true;
             $('start').disabled = false;
             play();
-        });
-    });
+        }
+        if (!soundOn || !window.Strokes) return go();
+        $('start').disabled = true;
+        window.Strokes.wake().then(go, go);
+        setTimeout(go, 300);
+    }
 
     // Changing over while paused drops the paused run.
     $('switch').addEventListener('change', function () {
         if (mode !== 'paused') return;
         setMode('ready');
-        game = { level: 0, score: 0, streak: 0, strikes: 0 };
+        game = newGame(null);
         showNumbers();
         text($('start'), 'Start');
         text($('status'), INVITATION);

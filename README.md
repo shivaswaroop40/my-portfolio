@@ -61,3 +61,9 @@ phrase is the same for every visitor on a given UTC day. The Today and All time 
 across visitors through `/api/tala/scores`, stored in the `Leaderboard` Durable
 Object in `worker/scores.js`. Scores come from the browser, so they can be
 faked.
+
+How the game feels is tuned in the `FEEL` block at the top of `public/tala.js`: each
+switch turns one part off (graded hits, practice hints, the turn cue, the ending, the
+chime) and each number is a starting point. Nothing in `FEEL` changes the timing
+windows or the points, so the leaderboard stays comparable. The patterns come from
+[Second Nature](https://github.com/threepointone/second-nature).

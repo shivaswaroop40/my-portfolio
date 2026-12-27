@@ -48,6 +48,9 @@
             modes: [[171, 0.09, 0.07], [272, 0.08, 0.06], [366, 0.07, 0.055], [453, 0.05, 0.05]],
             rise: 0.0005, slack: 1.2, settle: 0.012, tap: [900, 0.4, 0.9, 0.09]
         },
+        // Not the drum: two soft notes of the drone, Sa and the Pa above it, for a round kept clean.
+        sa: { modes: [[SA / 2, 0.1, 1.6], [SA, 0.08, 1.3], [SA * 1.5, 0.04, 0.9], [SA * 2, 0.03, 0.7]], rise: 0.02, slack: 1, settle: 0.01, tap: [2000, 0.7, 0.02, 0.03] },
+        pa: { modes: [[SA * 3 / 4, 0.1, 1.6], [SA * 3 / 2, 0.08, 1.3], [SA * 9 / 4, 0.04, 0.9], [SA * 3, 0.03, 0.7]], rise: 0.02, slack: 1, settle: 0.01, tap: [2000, 0.7, 0.02, 0.03] },
         // Not a drum: the small pair of cymbals that keeps the count.
         talam: { modes: [[SA * 8, 0.12, 0.09]], rise: 0.0005, slack: 1, settle: 0.01, tap: [5200, 1.2, 0.08, 0.02] }
     };
@@ -149,7 +152,14 @@
             return context.resume();
         },
         play: function (name) {
-            if (context && context.state === 'running') sound(name, context.currentTime + 0.005, 1);
+            if (!context) return;
+            if (context.state === 'running') return sound(name, context.currentTime + 0.005, 1);
+            // The first press of a visit finds the sound still waking. It is played when
+            // that takes a moment, and dropped when it takes long enough to seem unrelated.
+            var asked = performance.now();
+            context.resume().then(function () {
+                if (performance.now() - asked < 250) sound(name, context.currentTime + 0.005, 1);
+            }, function () { /* not allowed yet */ });
         },
         // Heard at time `ms` on the performance.now() clock. Sounds queued on a suspended
         // context would all burst out when it wakes, so those are dropped.
