@@ -54,9 +54,16 @@ CI: pushes to `main` deploy via `.github/workflows/deploy.yml`
 ## Keep the tala
 
 "Keep the tala" is a call-and-response mridangam rhythm game at `/tala` and on
-the 404 page (`public/tala.js`, `public/tala.css`). Nothing links to it. On
-the home page, four quick taps on the music note in the corner or typing "tala" opens it. Today's
+the 404 page (`public/tala.js`, `public/tala.css`). It is not in the menu. The
+way in is a "Psst. Do you wanna play a game?" bubble pinned to the bottom right of the Music page. Four quick
+taps on the music note or typing "tala" on the home page still open it. Today's
 phrase is the same for every visitor on a given UTC day. The Today and All time boards are shared
 across visitors through `/api/tala/scores`, stored in the `Leaderboard` Durable
 Object in `worker/scores.js`. Scores come from the browser, so they can be
 faked.
+
+How the game feels is tuned in the `FEEL` block at the top of `public/tala.js`: each
+switch turns one part off (graded hits, practice hints, the turn cue, the ending, the
+chime) and each number is a starting point. Nothing in `FEEL` changes the timing
+windows or the points, so the leaderboard stays comparable. The patterns come from
+[Second Nature](https://github.com/threepointone/second-nature).

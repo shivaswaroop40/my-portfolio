@@ -147,6 +147,47 @@ code {
     margin: 0 0 1.2rem;
 }
 
+/* A whisper pinned to the bottom right of the Music page: the way into the tala game. */
+.psst {
+    position: fixed;
+    right: var(--gutter);
+    /* Clear of the trail, so he can walk under it and stand below it at the end. */
+    bottom: 82px;
+    z-index: 20;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0 0.45em;
+    padding: 9px 16px 10px;
+    border: 1.5px solid var(--text);
+    border-radius: 16px 16px 3px 16px;
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(31, 27, 22, 0.12);
+    rotate: -1.2deg;
+}
+@media (max-width: 639px) { .psst { padding: 7px 13px 8px; font-size: 15px; } }
+/* It turns up a couple of seconds after the page, like someone leaning over. */
+.psst { animation: psst-in 0.45s ease-out 2s backwards; }
+@keyframes psst-in { from { opacity: 0; visibility: hidden; translate: 0 10px; } }
+@media (prefers-reduced-motion: reduce) {
+    .psst { animation-name: psst-shown; animation-duration: 0.01s; }
+}
+@keyframes psst-shown { from { opacity: 0; visibility: hidden; } }
+.psst-word {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 1.15em;
+    color: var(--coin);
+}
+.psst-ask { text-decoration: underline; text-underline-offset: 3px; }
+.psst:hover .psst-ask { color: var(--coin); }
+.psst:focus-visible { outline: 2px solid var(--coin); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+    .psst { transition: rotate 0.18s ease-out, translate 0.18s ease-out; }
+    .psst:hover { rotate: 0deg; translate: 0 -2px; }
+}
+
 /* --- About --------- ---------------------------------------------------- */
 
 .about-head {
@@ -416,6 +457,7 @@ code {
     cursor: pointer;
     transition: opacity 0.2s, color 0.2s;
 }
+@media (max-width: 639px) { .music-note { right: 2px; bottom: 2px; } }
 /* Fainter where a pointer can find it by hovering. */
 @media (hover: hover) { .music-note { opacity: 0.45; } }
 .music-note:hover, .music-note:focus-visible { opacity: 1; }
@@ -486,8 +528,11 @@ code {
 }
 .thing-name { font-weight: 700; font-size: 17px; line-height: 1.2; }
 .thing-what { font-size: 14px; line-height: 1.3; color: #5C5348; }
-.thing:hover .thing-name,
 .thing:focus-visible .thing-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* Only where hovering exists. A tap leaves a phone thinking it still hovers. */
+@media (hover: hover) {
+    .thing:hover .thing-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+}
 
 /* With WebGL, still.js draws the things and lays each link over its own object. */
 .is-live .still-canvas { display: block; }
@@ -497,7 +542,10 @@ code {
     .is-live .still-canvas { margin-top: 44px; }
     .still:not(.is-live) .things { margin-top: 92px; }
 }
-@media (min-width: 1200px) { .is-live .thing-what { white-space: nowrap; } }
+@media (min-width: 1200px) {
+    .is-live .thing { justify-content: center; }
+    .is-live .thing-what { white-space: nowrap; }
+}
 
 @media (min-width: 1200px) {
     .still {
@@ -591,3 +639,18 @@ code {
     0%, 55%, 100% { translate: 0 0; }
     28% { translate: 0 -20px; }
 }
+
+/* A short line beside the music note, the first time a hop could not make its sound. */
+.sound-hint {
+    position: fixed;
+    right: 62px;
+    bottom: 26px;
+    z-index: 40;
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    pointer-events: none;
+}
+.sound-hint[hidden] { display: none; }
+@media (max-width: 639px) { .sound-hint { right: 48px; bottom: 14px; } }
+
