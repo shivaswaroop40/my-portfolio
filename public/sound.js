@@ -39,35 +39,10 @@
         setTimeout(function () { hint.hidden = true; }, 7000);
     }
 
-    // The game is not in the menu. Someone who keeps making him land, or turns the
-    // music on, is the visitor it was made for, so they get asked once.
-    var LANDINGS_BEFORE_INVITE = 6;
-    var landings = 0;
-    var invite = document.getElementById('tala-invite');
-    var asked = false;
-    try { asked = localStorage.getItem('tala-invite') === 'done'; } catch (error) { /* storage is blocked */ }
-    function settle() {
-        asked = true;
-        if (invite) invite.hidden = true;
-        try { localStorage.setItem('tala-invite', 'done'); } catch (error) { /* shown again next visit */ }
-    }
-    function ask() {
-        if (asked || !invite) return;
-        asked = true;
-        invite.hidden = false;
-    }
-    if (invite) {
-        invite.querySelector('a').addEventListener('click', settle);
-        invite.querySelector('button').addEventListener('click', settle);
-    }
-    var note = document.getElementById('music-toggle');
-    if (note) note.addEventListener('click', function () { setTimeout(ask, 1500); });
-
     document.querySelectorAll('.thing').forEach(function (thing) {
         var name = thing.getAttribute('data-thing');
         thing.addEventListener('shiv-land', function () {
             play(LANDING[name] || 'dhi');
-            if (++landings === LANDINGS_BEFORE_INVITE) ask();
         });
         thing.addEventListener('shiv-dive', function () { play('thom'); });
     });

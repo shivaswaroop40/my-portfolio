@@ -55,9 +55,8 @@ CI: pushes to `main` deploy via `.github/workflows/deploy.yml`
 
 "Keep the tala" is a call-and-response mridangam rhythm game at `/tala` and on
 the 404 page (`public/tala.js`, `public/tala.css`). It is not in the menu. The
-home page invites a visitor to it after six landings of the character or after they turn the
-music on, and the Music page links to it. Four quick taps on the music note or typing "tala"
-still open it. Today's
+way in is a "Psst. Do you wanna play a game?" bubble at the top of the Music page. Four quick
+taps on the music note or typing "tala" on the home page still open it. Today's
 phrase is the same for every visitor on a given UTC day. The Today and All time boards are shared
 across visitors through `/api/tala/scores`, stored in the `Leaderboard` Durable
 Object in `worker/scores.js`. Scores come from the browser, so they can be
