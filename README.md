@@ -55,7 +55,7 @@ CI: pushes to `main` deploy via `.github/workflows/deploy.yml`
 
 "Keep the tala" is a call-and-response mridangam rhythm game at `/tala` and on
 the 404 page (`public/tala.js`, `public/tala.css`). It is not in the menu. The
-way in is a "Psst. Do you wanna play a game?" bubble at the top of the Music page. Four quick
+way in is a "Psst. Do you wanna play a game?" bubble pinned to the bottom right of the Music page. Four quick
 taps on the music note or typing "tala" on the home page still open it. Today's
 phrase is the same for every visitor on a given UTC day. The Today and All time boards are shared
 across visitors through `/api/tala/scores`, stored in the `Leaderboard` Durable

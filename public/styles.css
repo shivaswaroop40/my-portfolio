@@ -147,21 +147,33 @@ code {
     margin: 0 0 1.2rem;
 }
 
-/* A whisper on the Music page: the way into the tala game. */
+/* A whisper pinned to the bottom right of the Music page: the way into the tala game. */
 .psst {
-    position: relative;
+    position: fixed;
+    right: var(--gutter);
+    /* Clear of the trail, so he can walk under it and stand below it at the end. */
+    bottom: 82px;
+    z-index: 20;
     display: inline-flex;
-    flex-wrap: wrap;
     align-items: baseline;
     gap: 0 0.45em;
-    margin: 0 0 1.6rem 6px;
     padding: 9px 16px 10px;
     border: 1.5px solid var(--text);
-    border-radius: 16px 16px 16px 3px;
+    border-radius: 16px 16px 3px 16px;
+    background: var(--bg);
     color: var(--text);
     text-decoration: none;
+    box-shadow: 0 6px 18px rgba(31, 27, 22, 0.12);
     rotate: -1.2deg;
 }
+@media (max-width: 639px) { .psst { padding: 7px 13px 8px; font-size: 15px; } }
+/* It turns up a couple of seconds after the page, like someone leaning over. */
+.psst { animation: psst-in 0.45s ease-out 2s backwards; }
+@keyframes psst-in { from { opacity: 0; visibility: hidden; translate: 0 10px; } }
+@media (prefers-reduced-motion: reduce) {
+    .psst { animation-name: psst-shown; animation-duration: 0.01s; }
+}
+@keyframes psst-shown { from { opacity: 0; visibility: hidden; } }
 .psst-word {
     font-family: 'Fraunces', Georgia, serif;
     font-style: italic;
