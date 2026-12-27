@@ -54,6 +54,7 @@
         endingLevel: 0.7,
         chimeLevel: 0.5,
         countUpMs: 800,
+        cardHoldMs: 900,        // how long the score card ignores Enter after it appears
         coarseCentrePx: 84      // the centre zone of a head under a thumb, 68 under a mouse
     };
 
@@ -1381,6 +1382,7 @@
     // --- Game over and the leaderboard ----------------------------------------
 
     var run = 0;
+    var overAt = 0;
     var boardRequest = 0;
     var boards = null;       // { today, all }, each { scores, place }; null until one arrives
     var tab = 'today';
@@ -1417,11 +1419,12 @@
         [['tha', 0], ['dhi', 0.5], ['thom', 1]].forEach(function (step) {
             var at = first + step[1] * beat;
             // Handed to the sound shortly before it is due, so Sound off still stops it.
+            // A page frozen for the Back button wakes with these overdue. They are dropped.
             setTimeout(function () {
-                if (mode !== 'ending' || !soundOn || !window.Strokes) return;
+                if (mode !== 'ending' || !soundOn || !window.Strokes || performance.now() > at + 100) return;
                 window.Strokes.playAt(step[0], at, FEEL.endingLevel);
                 if (step[1] === 1) window.Strokes.playAt('talam', at, 1);
-            }, Math.max(0, at - now - QUEUE_MS));
+            }, Math.max(0, at - now - QUEUE_MS - (window.Strokes ? window.Strokes.latency() * 1000 : 0)));
             setTimeout(function () {
                 if (mode !== 'ending') return;
                 light(step[0], 'call');
@@ -1438,7 +1441,7 @@
         var lines = tally.perfect ? [tally.perfect + ' of ' + total + ' perfect.'] : [];
         if (game.offCount >= 4) {
             var mean = Math.round(game.offSum / game.offCount / 10) * 10;
-            lines.push(Math.abs(mean) < 20 ? 'On the beat on average.'
+            lines.push(Math.abs(mean) < 20 ? 'On the beat.'
                 : 'About ' + Math.abs(mean) + ' ms ' + (mean < 0 ? 'early.' : 'late.'));
         }
         return lines.join(' ');
@@ -1459,6 +1462,7 @@
 
     function showCard() {
         setMode('over');
+        overAt = performance.now();
         $('start').hidden = false;
         var before = game.bestBefore;
         var record = game.score > before;
@@ -1483,6 +1487,8 @@
         $('over').hidden = false;
         // Not the name field: a visitor still drumming would type their strokes into it.
         $('over').focus({ preventScroll: true });
+        // On a short screen with flat pads the stage shrinks and the button can end up above the view.
+        $('start').scrollIntoView({ block: 'nearest' });
         announce('Game over. ' + kept() + '. Score ' + game.score + '.');
     }
 
@@ -1672,7 +1678,9 @@
         var name = CODES[event.code] || KEYS[event.key.toLowerCase()];
         if (name) return press(name, event.timeStamp);
         // Enter starts, and starts again, without a trip to the button.
-        if (event.key === 'Enter' && !event.target.closest('button, input, a') && !$('start').hidden && !$('start').disabled) {
+        // Not in the first moment of the score card, when a key meant for the game would throw the score away.
+        var settled = mode !== 'over' || performance.now() - overAt > FEEL.cardHoldMs;
+        if (event.key === 'Enter' && settled && !event.target.closest('button, input, a') && !$('start').hidden && !$('start').disabled) {
             event.preventDefault();
             $('start').click();
         }
