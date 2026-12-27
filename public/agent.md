@@ -88,7 +88,8 @@ machine-readable CV at [resume.json](/resume.json) (JSON Resume schema).
 - **[containerImages](https://github.com/shivaswaroop40/containerImages)** —
   supply-chain reference pipeline he actually uses: multi-arch builds to GHCR,
   Cosign signing, Trivy scanning, SBOMs, and a Kyverno ClusterPolicy that
-  rejects unsigned images at admission.
+  rejects unsigned images at admission. Write-up and talk slides at
+  https://shivu.io/container-images
 - **[kiac](https://github.com/saiyam1814/kiac)** (contributor, 2026) — local
   Kubernetes on Apple's container framework. Merged:
   [one-flag flannel on the full kernel](https://github.com/saiyam1814/kiac/pull/49),
@@ -141,8 +142,7 @@ Challenges:
 - Finland Kubernetes & CNCF Meetup — speaker (Nov 2025)
 - Platform Engineering Stockholm — "From Swarm to Cattle: An Orchestration Story" (Oct 2025)
 - Stockholm Cloud Native Community Group — "Is Your Software Supply-Chain Secure?"
-  + panelist on cloud-native AI (Feb 2025), slides (PDF) at
-  https://github.com/shivaswaroop40/containerImages/releases/download/talk-slides/CNCF.pdf
+  + panelist on cloud-native AI (Feb 2025), slides at https://shivu.io/container-images#talk
 - Finland Kubernetes & CNCF Meetup — speaker (Feb 2025)
 
 ## Talk slides
@@ -152,7 +152,8 @@ Challenges:
   generators scored on the attacks they block and the connections they cut;
   from the master thesis.
 - Is Your Software Supply-Chain Secure? (Stockholm Cloud Native Community
-  Group, Feb 2025) — PDF at
+  Group, Feb 2025) — https://shivu.io/container-images#talk — with the demo
+  pipeline, containerImages; PDF at
   https://github.com/shivaswaroop40/containerImages/releases/download/talk-slides/CNCF.pdf
 
 ## Writing

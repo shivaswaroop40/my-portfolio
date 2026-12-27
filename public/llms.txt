@@ -19,6 +19,7 @@ of HTML.
 - [4sight](https://shivu.io/4sight/): interactive 3D time explorer (iPhone assembly, solar system formation); React + Three.js
 - [Blog](https://shivu.io/blog): "Shiv Writes About Stuff", hosted on Notion
 - [Talk slides: Is this policy safe to turn on?](https://shivu.io/talks/safe-to-turn-on/): Cloud Native Stockholm, Sep 2026; the master-thesis benchmark of Kubernetes NetworkPolicy generators
+- [containerImages](https://shivu.io/container-images): the supply-chain pipeline (build, scan, sign, attest, Kyverno enforcement) and the slides of "Is Your Software Supply-Chain Secure?", Feb 2025
 
 ## Elsewhere
 
