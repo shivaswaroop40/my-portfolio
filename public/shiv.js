@@ -300,6 +300,7 @@
         }
 
         var seenX, seenY;
+        var passedOver = null;
         addEventListener('pointermove', function (event) {
             seenX = event.screenX;
             seenY = event.screenY;
@@ -309,11 +310,25 @@
             el.addEventListener('pointerenter', function (event) {
                 if (event.pointerType !== 'mouse') return;
                 // A thing that scrolls under a resting mouse was not pointed at.
-                if (event.screenX === seenX && event.screenY === seenY) return;
+                if (event.screenX === seenX && event.screenY === seenY) {
+                    passedOver = el;
+                    return;
+                }
                 clearTimeout(dwell);
                 dwell = setTimeout(wander, DWELL_MS, el);
             });
-            el.addEventListener('pointerleave', function () { clearTimeout(dwell); });
+            // Until the mouse really moves on it.
+            el.addEventListener('pointermove', function (event) {
+                if (passedOver !== el || event.pointerType !== 'mouse') return;
+                if (event.screenX === seenX && event.screenY === seenY) return;
+                passedOver = null;
+                clearTimeout(dwell);
+                dwell = setTimeout(wander, DWELL_MS, el);
+            });
+            el.addEventListener('pointerleave', function () {
+                passedOver = null;
+                clearTimeout(dwell);
+            });
             el.addEventListener('focus', function () {
                 if (el.matches(':focus-visible')) wander(el);
             });

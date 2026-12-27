@@ -457,7 +457,7 @@ code {
     cursor: pointer;
     transition: opacity 0.2s, color 0.2s;
 }
-@media (max-width: 639px) { .music-note { right: 2px; bottom: 2px; } .sound-hint { right: 48px; bottom: 14px; } }
+@media (max-width: 639px) { .music-note { right: 2px; bottom: 2px; } }
 /* Fainter where a pointer can find it by hovering. */
 @media (hover: hover) { .music-note { opacity: 0.45; } }
 .music-note:hover, .music-note:focus-visible { opacity: 1; }
@@ -652,4 +652,5 @@ code {
     pointer-events: none;
 }
 .sound-hint[hidden] { display: none; }
+@media (max-width: 639px) { .sound-hint { right: 48px; bottom: 14px; } }
 

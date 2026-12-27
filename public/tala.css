@@ -73,7 +73,9 @@
 .tala-action { display: grid; align-items: center; justify-items: start; min-height: 48px; }
 .tala-action > * { grid-area: 1 / 1; }
 .tala-verdict { margin: 0; font-size: 18px; font-weight: 600; color: var(--muted); }
-.tala-verdict.is-perfect, .tala-verdict.is-good { color: var(--coin); }
+.tala-verdict.is-perfect, .tala-verdict.is-good, .tala-verdict.is-early, .tala-verdict.is-late { color: var(--coin); }
+/* A word for a press that did not count. It is not a mistake, so it is not red. */
+.tala-verdict.is-hush { font-weight: 500; font-style: italic; }
 .tala-verdict.is-wrong, .tala-verdict.is-missed { color: var(--terracotta); }
 .tala-button {
     min-height: 48px;
@@ -93,7 +95,8 @@
 .tala-under { display: grid; margin-top: 8px; }
 .tala-setup, .tala-track { grid-area: 1 / 1; min-width: 0; }
 .tala-setup { padding-top: 8px; }
-.tala[data-mode="playing"] .tala-setup, .tala:not([data-mode="playing"]) .tala-track { visibility: hidden; }
+/* The track stays through the ending, so the stroke that closed the run can be seen. */
+.tala:is([data-mode="playing"], [data-mode="ending"]) .tala-setup, .tala:not([data-mode="playing"], [data-mode="ending"]) .tala-track { visibility: hidden; }
 
 /* The cycle: the phrase above, the eight hand signs of Adi tala below. */
 .tala-track { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; }
@@ -144,6 +147,9 @@
 .tala-slot.is-perfect, .tala-slot.is-good { color: var(--ink); background: var(--coin); }
 .tala-slot.is-early, .tala-slot.is-late { color: var(--coin); box-shadow: inset 0 0 0 2px var(--coin); }
 .tala-slot.is-wrong, .tala-slot.is-missed { color: var(--terracotta); text-decoration: line-through; }
+.tala-slot.is-missed.is-quiet { color: var(--muted); text-decoration: none; }
+/* Where a press really fell, beside the circle it was for. */
+.tala-tick { position: absolute; bottom: -7px; width: 2px; height: 12px; margin-left: -1px; background: var(--coin); border-radius: 1px; }
 
 
 /* The stage: him, the drum and its mirror, and after a run the score. */
@@ -200,6 +206,14 @@
 }
 .tala-pad:hover .tala-skin { background: radial-gradient(circle closest-side, #2A211B 64%, #F9EFDA 65% 86%, #9A6B42 87% 99%, transparent 100%); }
 .tala-pad.is-lit .tala-skin { background: radial-gradient(circle closest-side, var(--terracotta) 64%, #F9EFDA 65% 86%, var(--terracotta) 87% 99%, transparent 100%); }
+/* A visitor's press shows how it landed: blue for in time, a blue rim for early or late. */
+.tala-pad.is-lit:is(.is-perfect, .is-good) .tala-skin { background: radial-gradient(circle closest-side, var(--coin) 64%, #F9EFDA 65% 86%, var(--coin) 87% 99%, transparent 100%); }
+.tala-pad.is-lit.is-off .tala-skin { background: radial-gradient(circle closest-side, #2A211B 64%, #F9EFDA 65% 86%, var(--coin) 87% 99%, transparent 100%); }
+/* Perfect and good share a colour, so perfect also gets a halo. Wrong keeps its dark centre. */
+.tala-pad.is-lit.is-perfect .tala-skin { border-radius: 50%; box-shadow: 0 0 0 5px rgba(31, 79, 163, 0.28); }
+.tala-pad.is-lit.is-wrong .tala-skin { background: radial-gradient(circle closest-side, #2A211B 64%, #F9EFDA 65% 86%, var(--terracotta) 87% 99%, transparent 100%); }
+/* The head to play next, for someone who has failed the practice round twice. */
+.tala-pad.is-next .tala-skin { box-shadow: 0 0 0 3px var(--terracotta); border-radius: 50%; }
 .tala-pad kbd {
     min-width: 28px;
     padding: 3px 8px;
@@ -211,7 +225,18 @@
 @media (prefers-reduced-motion: no-preference) {
     .tala-skin { transition: scale 0.12s ease-out; }
     .tala-pad.is-lit .tala-skin { scale: 0.94; transition-duration: 0s; }
+    .tala-label { transition: opacity 0.15s ease-out; }
+    .is-live .tala-pad.is-lit.is-wrong .tala-label, .tala-stage:not(.is-live) .tala-pad.is-lit.is-wrong .tala-skin { animation: tala-no 0.15s ease-out; }
+    /* Each count lands at once and fades, which reads as a beat. */
+    .tala-count svg { transition: background-color 0.25s ease-out, box-shadow 0.25s ease-out; }
+    .tala-count.is-now svg { transition-duration: 0s; }
+    .tala-verdict.is-pop, .tala-bubble.is-pop, .tala-slot.is-perfect, .tala-strikes .is-spent { animation: tala-pop 0.16s ease-out; }
+    .tala-strikes .is-spent { animation-duration: 0.3s; }
+    .tala-over:not([hidden]) { animation: tala-rise 0.25s ease-out; }
 }
+@keyframes tala-pop { from { scale: 1.3; } }
+@keyframes tala-no { 30% { rotate: -5deg; } 70% { rotate: 5deg; } }
+@keyframes tala-rise { from { opacity: 0; translate: 0 8px; } }
 
 .tala-stage.is-tuning .tala-pads { visibility: hidden; }
 .tala[data-mode="over"] .tala-pads { display: none; }
@@ -248,6 +273,15 @@
 .is-live .tala-pad kbd { min-width: 24px; padding: 2px 6px; font-size: 13px; background: var(--bg); border-radius: 999px; }
 .is-live .tala-pad.is-lit .tala-skin { color: var(--ink); background: none; scale: none; }
 .is-live .tala-pad.is-lit .tala-label { background: var(--terracotta); }
+.is-live .tala-pad.is-lit:is(.is-perfect, .is-good) .tala-label { background: var(--coin); }
+.is-live .tala-pad.is-lit:is(.is-perfect, .is-wrong) .tala-skin { background: none; box-shadow: none; }
+.is-live .tala-pad.is-lit.is-perfect .tala-label { box-shadow: 0 0 0 5px rgba(31, 79, 163, 0.28); }
+.is-live .tala-pad.is-lit.is-off .tala-label { background: rgba(255, 251, 243, 0.94); box-shadow: inset 0 0 0 2px var(--coin); }
+.is-live .tala-pad.is-lit.is-off .tala-skin { color: var(--text); }
+.is-live .tala-pad.is-next .tala-skin { box-shadow: none; }
+.is-live .tala-pad.is-next .tala-label { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+/* While he plays, the drum steps back. */
+[data-turn="listen"] .tala-pad:not(.is-lit) .tala-label { opacity: 0.55; }
 
 @container (max-width: 599px) {
     :is(.is-live, .is-tuning) .tala-hud { left: 0; justify-content: space-between; }
@@ -293,7 +327,12 @@
     border-radius: 10px;
 }
 .tala-note { min-height: 1.4em; margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: var(--muted); }
-.tala-copied:empty { display: none; }
+.tala-copied:empty, .tala-recap:empty { display: none; }
+.tala-recap { min-height: 0; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* On flat pads a long word in the bubble would run off a narrow screen, so it sits at his knees. */
+@media (max-width: 520px) {
+    .tala-stage:not(.is-live, .is-tuning) .tala-bubble { left: 50%; top: auto; bottom: -10px; translate: -50% 0; font-size: 26px; white-space: nowrap; text-shadow: 0 0 5px var(--bg), 0 0 5px var(--bg), 0 0 5px var(--bg); }
+}
 .tala-note.is-bad { color: var(--terracotta); }
 
 .tala-copy { min-height: 44px; margin-top: 8px; padding: 0 20px; font: inherit; font-weight: 600; color: var(--text); background: none; border: 1px solid var(--muted); border-radius: 999px; cursor: pointer; }
@@ -378,6 +417,7 @@
     .tala-over { padding: 8px 16px 10px; }
     .tala-final { font-size: 34px; }
     .tala-form { margin-top: 2px; }
+    .tala-recap { display: none; }
 }
 @media (max-width: 359px) { .tala-switch span { padding: 0 9px; font-size: 14px; } .tala-status { font-size: 19px; } }
 /* No keyboard on a phone, so no key names on the drum. */
