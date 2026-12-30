@@ -654,3 +654,6 @@ code {
 .sound-hint[hidden] { display: none; }
 @media (max-width: 639px) { .sound-hint { right: 48px; bottom: 14px; } }
 
+
+/* Tabbing to something at the bottom edge must not leave it under the trail. */
+html.has-trail { scroll-padding-bottom: 80px; }

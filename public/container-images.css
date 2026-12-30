@@ -1,0 +1,240 @@
+/* The containerImages project page. */
+
+.kicker a { color: inherit; }
+
+.ci-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 0 0 30px;
+    padding: 0;
+    list-style: none;
+    font-weight: 600;
+}
+
+/* Two images, one door. */
+.ci-lanes { display: grid; gap: 14px; margin: 0 0 8px; }
+.ci-lane {
+    padding: 16px 18px 18px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+}
+.ci-lane-name {
+    margin: 0 0 12px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--muted);
+}
+.ci-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    font-weight: 500;
+}
+.ci-flow li {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border: 1.5px solid var(--text);
+    background: var(--bg);
+}
+.ci-flow li + li { margin-left: 26px; position: relative; }
+.ci-flow li + li::before {
+    content: "→";
+    position: absolute;
+    left: -26px;
+    width: 26px;
+    text-align: center;
+    color: var(--muted);
+}
+.ci-flow .ci-gate { border-radius: 999px; border-style: dashed; }
+.ci-flow .ci-end { color: var(--ink); font-weight: 600; }
+.is-signed .ci-end { background: #2F6B3F; border-color: #2F6B3F; }
+.is-unsigned .ci-end { background: #A8361F; border-color: #A8361F; }
+
+.ci-steps,
+.ci-points { max-width: var(--measure); margin: 0 0 1.2rem; padding-left: 1.3em; }
+.ci-steps li,
+.ci-points li { padding: 4px 0; }
+
+.ci-code {
+    max-width: 100%;
+    margin: 0 0 1.2rem;
+    padding: 14px 16px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 14px;
+    line-height: 1.55;
+}
+.ci-code code { padding: 0; border: 0; background: none; font-size: inherit; }
+
+/* The slides: a strip that scrolls sideways and snaps to each slide. */
+.deck { max-width: 960px; }
+.deck-strip {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border: 2px solid var(--border);
+    background: var(--surface);
+}
+.deck-strip::-webkit-scrollbar { display: none; }
+.deck-strip li { flex: 0 0 100%; scroll-snap-align: center; }
+.deck-strip img { display: block; width: 100%; height: auto; }
+.deck-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 12px 0 0;
+}
+.deck-btn {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--text);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+.deck-btn:hover:not([aria-disabled="true"]) { background: var(--accent); color: var(--ink); }
+.deck-btn[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+.deck-count { min-width: 5ch; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+/* The walkthrough: one image, the pipeline it did or did not go through, and the three rules at the door. */
+.ci-demo { margin: 0 0 8px; }
+.ci-picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.ci-pick,
+.ci-again {
+    padding: 7px 14px;
+    border: 1.5px solid var(--text);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.ci-pick:hover,
+.ci-again:hover { background: var(--border); }
+.ci-pick[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
+
+.ci-stage {
+    display: grid;
+    gap: 18px;
+    padding: 18px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+}
+@media (min-width: 900px) {
+    .ci-stage { grid-template-columns: 190px minmax(0, 1.15fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+}
+
+.ci-image { display: grid; justify-items: start; gap: 8px; }
+.ci-crate {
+    width: 74px;
+    height: 54px;
+    border: 2px solid var(--text);
+    background:
+        repeating-linear-gradient(90deg, transparent 0 10px, var(--text) 10px 12px) 6px 0 / calc(100% - 12px) 100% no-repeat,
+        var(--bg);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+.ci-image[data-verdict="admitted"] .ci-crate { background-color: #CFE6D2; border-color: #2F6B3F; }
+.ci-image[data-verdict="rejected"] .ci-crate { background-color: #F1D2C9; border-color: #A8361F; }
+.ci-image-name { margin: 0; font-weight: 600; line-height: 1.3; }
+.ci-stamps { display: flex; flex-wrap: wrap; gap: 5px; min-height: 28px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.ci-stamps li {
+    padding: 1px 8px;
+    border: 1.5px solid #2F6B3F;
+    color: #24552F;
+    background: var(--bg);
+    font-weight: 600;
+    animation: ci-stamp 0.3s ease-out;
+}
+.ci-stamps li.is-odd { border-color: #8A5A00; color: #6E4800; }
+@keyframes ci-stamp { from { opacity: 0; scale: 1.5; rotate: -8deg; } }
+
+.ci-col-name { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.ci-track { margin: 0; padding: 0; list-style: none; }
+.ci-track li {
+    position: relative;
+    padding: 6px 8px 6px 34px;
+    font-size: 15px;
+    line-height: 1.45;
+    border-left: 3px solid transparent;
+    transition: background-color 0.25s, opacity 0.25s;
+}
+.ci-track .ci-what { color: var(--muted); }
+.ci-track code { font-size: 0.9em; }
+.ci-mark {
+    position: absolute;
+    left: 8px;
+    top: 9px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+    background: var(--bg);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 12px;
+    text-align: center;
+    color: var(--ink);
+}
+/* The line is kept while empty, so nothing below moves as the answers arrive. */
+.ci-state { display: block; min-height: 1.5em; font-size: 13px; font-weight: 600; line-height: 1.5; }
+
+.ci-track li[data-state="active"] { background: var(--bg); border-left-color: var(--coin); }
+.ci-track li[data-state="active"] .ci-mark { border-color: var(--coin); animation: ci-pulse 0.7s ease-in-out infinite alternate; }
+@keyframes ci-pulse { to { box-shadow: 0 0 0 5px rgba(31, 79, 163, 0.22); } }
+.ci-track li[data-state="done"] .ci-mark { background: #2F6B3F; border-color: #2F6B3F; }
+.ci-track li[data-state="done"] .ci-mark::before { content: "✓"; }
+.ci-track li[data-state="done"] .ci-state { color: #24552F; }
+.ci-track li[data-state="fail"] { background: #F6E1DA; border-left-color: #A8361F; }
+.ci-track li[data-state="fail"] .ci-mark { background: #A8361F; border-color: #A8361F; }
+.ci-track li[data-state="fail"] .ci-mark::before { content: "✕"; }
+.ci-track li[data-state="fail"] .ci-state { color: #8C2A17; }
+.ci-track li[data-state="odd"] .ci-mark { background: #8A5A00; border-color: #8A5A00; }
+.ci-track li[data-state="odd"] .ci-mark::before { content: "?"; }
+.ci-track li[data-state="odd"] .ci-state { color: #6E4800; }
+.ci-track li[data-state="skip"] strong,
+.ci-track li[data-state="skip"] code,
+.ci-track li[data-state="skip"] .ci-what { opacity: 0.72; }
+.ci-track li[data-state="skip"] .ci-mark { border-style: dashed; }
+.ci-track li[data-state="skip"] .ci-state { color: var(--muted); }
+
+.ci-verdict { min-height: 150px; margin: 14px 0 0; scroll-margin-bottom: 90px; }
+.ci-verdict-word {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 4px 14px;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 18px;
+    animation: ci-stamp 0.35s ease-out;
+}
+.ci-verdict-word.is-admitted { background: #2F6B3F; }
+.ci-verdict-word.is-rejected { background: #A8361F; }
+.ci-verdict-why { margin: 0; font-size: 15.5px; line-height: 1.5; }
+.ci-controls { margin: 12px 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    .ci-stamps li, .ci-verdict-word { animation: none; }
+    .ci-track li[data-state="active"] .ci-mark { animation: none; }
+}
+
+.ci-lanes[hidden],
+.ci-demo[hidden] { display: none; }

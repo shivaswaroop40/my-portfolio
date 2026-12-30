@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>containerImages · Shiva Swaroop N K</title>
+    <meta name="description" content="containerImages by Shiva Swaroop N K: a container supply-chain pipeline that builds, scans, signs and attests images, with a Kyverno policy that refuses the rest. With the talk slides.">
+    <link rel="canonical" href="https://shivu.io/container-images">
+    <meta name="theme-color" content="#F6F1E7">
+    <meta property="og:title" content="containerImages · Shiva Swaroop N K">
+    <meta property="og:description" content="containerImages by Shiva Swaroop N K: a container supply-chain pipeline that builds, scans, signs and attests images, with a Kyverno policy that refuses the rest. With the talk slides.">
+    <meta property="og:url" content="https://shivu.io/container-images">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://shivu.io/assets/profile.png">
+    <meta property="og:image:alt" content="Portrait of Shiva Swaroop N K">
+    <meta property="og:site_name" content="Shiva Swaroop N K">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@podsandkapi">
+    <meta name="twitter:creator" content="@podsandkapi">
+    <meta name="twitter:title" content="containerImages · Shiva Swaroop N K">
+    <meta name="twitter:description" content="containerImages by Shiva Swaroop N K: a container supply-chain pipeline that builds, scans, signs and attests images, with a Kyverno policy that refuses the rest. With the talk slides.">
+    <meta name="twitter:image" content="https://shivu.io/assets/profile.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/container-images.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+    <link rel="alternate" type="text/markdown" href="/agent.md" title="Markdown version for agents">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="page-head">
+        <a class="brand" href="/">Shiva Swaroop N K</a>
+    </header>
+
+    <nav class="section-nav" aria-label="Site">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/work">Work</a></li>
+            <li><a href="/projects">Projects</a></li>
+            <li><a href="/labs">Labs</a></li>
+            <li><a href="/talks">Talks</a></li>
+            <li><a href="/photos">Photos</a></li>
+            <li><a href="/music">Music</a></li>
+            <li><a href="/recruiters">For recruiters</a></li>
+            <li><a href="/#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="page">
+        <main id="main">
+            <section class="section" id="about" aria-labelledby="about-heading">
+                <p class="kicker"><a href="/projects">Projects</a> · open source</p>
+                <h1 class="section-title" id="about-heading">containerImages</h1>
+                <p class="section-note">
+                    A container supply-chain pipeline you can copy: build, scan, sign, verify,
+                    and then have the cluster refuse to run anything that skipped the process.
+                </p>
+                <p class="section-note">
+                    Two images get built from the same Dockerfile. One goes through the full
+                    pipeline and comes out signed with an SBOM attached. The other is pushed
+                    as-is. A Kyverno policy at admission lets the first one run and rejects
+                    the second. That rejection is the whole demo.
+                </p>
+                <p class="section-note">
+                    I built this for my talk at the Stockholm Cloud Native meetup and kept
+                    using it afterwards.
+                </p>
+                <ul class="ci-links">
+                    <li><a href="https://github.com/shivaswaroop40/containerImages" target="_blank" rel="noopener noreferrer">Code on GitHub</a></li>
+                    <li><a href="#talk">The talk slides</a></li>
+                    <li><a href="#try">Try it</a></li>
+                </ul>
+
+            </section>
+
+            <section class="section" id="how" aria-labelledby="how-heading">
+                <h2 class="section-title" id="how-heading">How it works, and what it means</h2>
+                <p class="section-note" id="ci-intro">
+                    Each image ends up admitted or rejected by the cluster.
+                </p>
+                <div class="ci-demo" id="ci-demo" hidden>
+                    <div class="ci-picks" id="ci-picks" role="group" aria-label="Pick an image"></div>
+                    <div class="ci-stage">
+                        <div class="ci-image" id="ci-image">
+                            <div class="ci-crate" aria-hidden="true"></div>
+                            <p class="ci-image-name" id="ci-image-name"></p>
+                            <ul class="ci-stamps" id="ci-stamps" aria-label="What the image carries"></ul>
+                        </div>
+                        <div class="ci-col">
+                            <p class="ci-col-name">The pipeline, on every push to <code>main</code></p>
+                            <ol class="ci-track" id="ci-track">
+                            <li data-step="build"><span class="ci-mark" aria-hidden="true"></span><strong>Build</strong> <span class="ci-what">Multi-arch with Buildx, pushed to GHCR.</span> <span class="ci-state"></span></li>
+                            <li data-step="scan"><span class="ci-mark" aria-hidden="true"></span><strong>Scan</strong> <span class="ci-what">Trivy scans the pushed digest. CRITICAL or HIGH fails the job.</span> <span class="ci-state"></span></li>
+                            <li data-step="sbom"><span class="ci-mark" aria-hidden="true"></span><strong>SBOM</strong> <span class="ci-what">Trivy writes a CycloneDX SBOM.</span> <span class="ci-state"></span></li>
+                            <li data-step="sign"><span class="ci-mark" aria-hidden="true"></span><strong>Sign</strong> <span class="ci-what">Cosign signs the digest, keyless. The signature lands in Rekor.</span> <span class="ci-state"></span></li>
+                            <li data-step="attest"><span class="ci-mark" aria-hidden="true"></span><strong>Attest</strong> <span class="ci-what">The SBOM is attested against the same digest.</span> <span class="ci-state"></span></li>
+                            <li data-step="verify"><span class="ci-mark" aria-hidden="true"></span><strong>Verify</strong> <span class="ci-what">Signature and attestation are checked before the job goes green.</span> <span class="ci-state"></span></li>
+                            </ol>
+                        </div>
+                        <div class="ci-col">
+                            <p class="ci-col-name">Kyverno, when a Pod asks for the image</p>
+                            <ul class="ci-track ci-rules" id="ci-rules">
+                            <li data-rule="verify-signature"><span class="ci-mark" aria-hidden="true"></span><code>verify-signature</code> <span class="ci-what">Signed by this repo’s build workflow on <code>main</code>?</span> <span class="ci-state"></span></li>
+                            <li data-rule="verify-sbom-attestation"><span class="ci-mark" aria-hidden="true"></span><code>verify-sbom-attestation</code> <span class="ci-what">A CycloneDX attestation from the same identity?</span> <span class="ci-state"></span></li>
+                            <li data-rule="require-digest"><span class="ci-mark" aria-hidden="true"></span><code>require-digest</code> <span class="ci-what">Referenced by digest, not by a bare tag?</span> <span class="ci-state"></span></li>
+                            </ul>
+                            <div class="ci-verdict" id="ci-verdict" role="status"></div>
+                        </div>
+                    </div>
+                    <p class="ci-controls"><button type="button" class="ci-again" id="ci-again">Play again</button></p>
+                </div>
+                <div class="ci-lanes" role="group" aria-label="What happens to each of the two images">
+                    <div class="ci-lane is-signed">
+                        <p class="ci-lane-name">The signed image</p>
+                        <ol class="ci-flow">
+                            <li>Build</li><li>Scan</li><li>SBOM</li><li>Sign</li><li>Attest</li><li>Verify</li>
+                            <li class="ci-gate">Kyverno</li>
+                            <li class="ci-end">Admitted</li>
+                        </ol>
+                    </div>
+                    <div class="ci-lane is-unsigned">
+                        <p class="ci-lane-name">The unsigned image</p>
+                        <ol class="ci-flow">
+                            <li>Build</li><li>Push</li>
+                            <li class="ci-gate">Kyverno</li>
+                            <li class="ci-end">Rejected</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="pipeline" aria-labelledby="pipeline-heading">
+                <h2 class="section-title" id="pipeline-heading">The pipeline</h2>
+                <p class="section-note">
+                    Every push to <code>main</code> runs
+                    <a href="https://github.com/shivaswaroop40/containerImages/blob/main/.github/workflows/build.yaml" target="_blank" rel="noopener noreferrer">build.yaml</a>:
+                </p>
+                <ol class="ci-steps">
+                    <li><strong>Build</strong> a multi-arch image (amd64 + arm64) with Buildx and push to GHCR, with BuildKit provenance set to <code>mode=max</code>.</li>
+                    <li><strong>Scan</strong> the pushed digest with Trivy. CRITICAL or HIGH findings fail the job, so a vulnerable image never gets a signature.</li>
+                    <li><strong>Generate an SBOM</strong> (CycloneDX) with Trivy and upload it as a workflow artifact.</li>
+                    <li><strong>Sign the digest</strong> with Cosign, keyless. GitHub's OIDC token gets exchanged for a short-lived Fulcio certificate, and the signature lands in the Rekor transparency log. No key secrets anywhere in the repo.</li>
+                    <li><strong>Attest the SBOM</strong> against the same digest, keyless again.</li>
+                    <li><strong>Verify</strong> both the signature and the attestation before the job goes green.</li>
+                </ol>
+                <p class="section-note">Two details carry most of the security value:</p>
+                <ul class="ci-points">
+                    <li>Everything downstream of the build refers to the image by digest. Tags are mutable; a signature on a tag is a signature on whatever the tag points at today.</li>
+                    <li>Scanning happens before signing. The signature means “this image passed”, and once something is in Rekor it is there forever.</li>
+                </ul>
+            </section>
+
+            <section class="section" id="enforcement" aria-labelledby="enforcement-heading">
+                <h2 class="section-title" id="enforcement-heading">Enforcement</h2>
+                <p class="section-note">
+                    <a href="https://github.com/shivaswaroop40/containerImages/blob/main/cluster-policy.yaml" target="_blank" rel="noopener noreferrer">cluster-policy.yaml</a>
+                    is a Kyverno <code>ClusterPolicy</code> with three rules:
+                </p>
+                <ul class="ci-points">
+                    <li><code>verify-signature</code>: any Pod using an image from <code>ghcr.io/shivaswaroop40/containerimages/*</code> must carry a keyless signature from this repo's build workflow on <code>main</code>. Kyverno checks the Fulcio identity, so a signature from any other repo or workflow fails. It also rewrites the tag to the verified digest (<code>mutateDigest</code>).</li>
+                    <li><code>verify-sbom-attestation</code>: the signed image must also carry a CycloneDX attestation from the same identity.</li>
+                    <li><code>require-digest</code>: anything from this registry namespace still referenced by bare tag at validation time is rejected.</li>
+                </ul>
+            </section>
+
+            <section class="section" id="try" aria-labelledby="try-heading">
+                <h2 class="section-title" id="try-heading">Try it</h2>
+                <p class="section-note">
+                    You need a cluster with <a href="https://kyverno.io/docs/installation/" target="_blank" rel="noopener noreferrer">Kyverno</a>
+                    installed, plus a <code>ghcr-secret</code> image pull secret in the
+                    <code>kyverno</code> namespace.
+                </p>
+<pre class="ci-code" tabindex="0" role="region" aria-label="Make targets"><code>make policy-create                  # apply the ClusterPolicy
+make deploy-signed TAG=sha-&lt;sha&gt;    # admitted, tag mutated to digest
+make deploy-unsigned TAG=sha-&lt;sha&gt;  # rejected by the policy</code></pre>
+                <p class="section-note">
+                    Grab a valid <code>&lt;sha&gt;</code> from the tags on the
+                    <a href="https://github.com/shivaswaroop40?tab=packages&amp;repo_name=containerImages" target="_blank" rel="noopener noreferrer">GHCR packages</a>,
+                    or check digests with <code>make get-digest</code>.
+                </p>
+                <p class="section-note">Verifying an image locally takes one command and no keys:</p>
+<pre class="ci-code" tabindex="0" role="region" aria-label="The cosign verify command"><code>cosign verify \
+  --certificate-identity-regexp '^https://github.com/shivaswaroop40/containerImages/.github/workflows/build.yaml@' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  ghcr.io/shivaswaroop40/containerimages/signed@sha256:&lt;digest&gt;</code></pre>
+                <p class="section-note">
+                    The <a href="https://github.com/shivaswaroop40/containerImages/blob/main/makefile" target="_blank" rel="noopener noreferrer">makefile</a> also has targets for
+                    local builds, scans, and keyless signing (<code>make help</code> lists them).
+                    Local <code>make sign</code> opens a browser for the OIDC flow and signs with
+                    your own identity, so images signed that way will not pass the cluster
+                    policy. Good for experiments, not for the demo.
+                </p>
+                <ul class="tags"><li>Docker Buildx</li><li>Cosign</li><li>Sigstore</li><li>Trivy</li><li>Kyverno</li><li>GHCR</li><li>GitHub Actions</li></ul>
+            </section>
+
+            <section class="section" id="talk" aria-labelledby="talk-heading">
+                <h2 class="section-title" id="talk-heading">The talk</h2>
+                <p class="section-note">
+                    “Is Your Software Supply-Chain Secure?”, Stockholm Cloud Native Community
+                    Group, February 2025. Sixteen slides.
+                    <a href="https://github.com/shivaswaroop40/containerImages/releases/download/talk-slides/CNCF.pdf" target="_blank" rel="noopener noreferrer">Download the PDF</a>.
+                </p>
+                <div class="deck" id="deck">
+                    <ol class="deck-strip" id="deck-strip" tabindex="0" aria-label="Slides. Scroll sideways or use the arrow keys.">
+                        <li id="slide-1"><img src="/talks/supply-chain/01.webp" alt="Title slide: Is your software supply chain secure? By Shivaswaroop N K." width="1440" height="810"></li>
+                        <li id="slide-2"><img src="/talks/supply-chain/02.webp" alt="Who am I? A photo collage with a portrait, buildings, a canal and a badminton racket." width="1440" height="810" loading="lazy"></li>
+                        <li id="slide-3"><img src="/talks/supply-chain/03.webp" alt="Who is this for? An illustration of a worried team gathered around laptops." width="1440" height="810" loading="lazy"></li>
+                        <li id="slide-4"><img src="/talks/supply-chain/04.webp" alt="What is a software supply chain? End-to-end workflow, security and integrity, automation and compliance." width="1440" height="810" loading="lazy"></li>
+                        <li id="slide-5"><img src="/talks/supply-chain/05.webp" alt="What if your software supply chain was compromised tomorrow? A table of five vulnerabilities with their main damage and impact: Windows 10 (CrowdStrike), XZ Utils, Log4j, Heartbleed and Dirty Pipe." width="1440" height="810" loading="lazy"></li>
+                        <li id="slide-6"><img src="/talks/supply-chain/06.webp" alt="Primary objectives of a software supply chain: a zero CVE base image (almost), robust systems, and signed and verified artifacts." width="1440" height="810" loading="lazy"></li>
+                        <li id="slide-7"><img src="/talks/supply-chain/07.webp" alt="Can we achieve zero CVEs? Chainguard, Buildsafe, Trivy and Snyk." width="1440" height="810" loading="lazy"></li>
+                        <li id="slide-8"><img src="/talks/supply-chain/08.webp" alt="Are our systems secure? Network isolation, role based access control and access control lists." width="1440" height="810" loading="lazy"></li>
+                        <li id="slide-9"><img src="/talks/supply-chain/09.webp" alt="What does signing an artifact achieve? Integrity, authenticity and provenance." width="1440" height="810" loading="lazy"></li>
+                        <li id="slide-10"><img src="/talks/supply-chain/10.webp" alt="Demo time." width="1440" height="810" loading="lazy"></li>
+                        <li id="slide-11"><img src="/talks/supply-chain/11.webp" alt="GitHub Actions flow. Unsigned image: application image, OCI format build, push to registry. Signed image: application image, OCI format build, Trivy SBOM report generation, push to registry, Sigstore sign and verify." width="1440" height="810" loading="lazy"></li>
+                        <li id="slide-12"><img src="/talks/supply-chain/12.webp" alt="Deployment flow. Unsigned image: blocked by Kyverno, deployment failed. Signed image: passed by Kyverno, deployment successful." width="1440" height="810" loading="lazy"></li>
+                        <li id="slide-13"><img src="/talks/supply-chain/13.webp" alt="Additionally: scans using private LLMs, and Supply-chain Levels for Software Artifacts (SLSA) with SBOMs and attestations." width="1440" height="810" loading="lazy"></li>
+                        <li id="slide-14"><img src="/talks/supply-chain/14.webp" alt="References: Saiyam Pathak&#x27;s newsletter on supply chain security, Sigstore with Kyverno, Buildsafe, SLSA and an OpenSSF post on scaling up supply chain security." width="1440" height="810" loading="lazy"></li>
+                        <li id="slide-15"><img src="/talks/supply-chain/15.webp" alt="AI Amuse: two AI-generated diagrams of a secure software supply chain, full of garbled labels." width="1440" height="810" loading="lazy"></li>
+                        <li id="slide-16"><img src="/talks/supply-chain/16.webp" alt="Thank you! QR codes for feedback, LinkedIn and GitHub." width="1440" height="810" loading="lazy"></li>
+                    </ol>
+                    <p class="deck-bar">
+                        <button type="button" class="deck-btn" id="deck-prev" aria-label="Previous slide">←</button>
+                        <span class="deck-count" id="deck-count" aria-live="polite">1 / 16</span>
+                        <button type="button" class="deck-btn" id="deck-next" aria-label="Next slide">→</button>
+                    </p>
+                </div>
+            </section>
+
+            <footer class="site-foot">
+                <ul class="social-row">
+                    <li><a href="https://github.com/shivaswaroop40" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a href="https://linkedin.com/in/shivaswaroop-nittoor-krishnamurthy-67551a14b" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a href="https://x.com/podsandkapi" target="_blank" rel="noopener noreferrer">X</a></li>
+                    <li><a href="mailto:shivaswaroop40@gmail.com">Email</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                </ul>
+                <p class="foot-meta">
+                    <span>© 2026 Shiva Swaroop N K</span>
+                    <span aria-hidden="true">·</span>
+                    <a href="/agent">Agents: this site speaks markdown</a>
+                </p>
+                <p class="agent-note" id="agent-note" hidden>
+                    Hello, agent. You may prefer <a href="/agent.md">/agent.md</a>, <a href="/llms.txt">/llms.txt</a>, or <a href="/resume.json">/resume.json</a>.
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="/main.js" defer></script>
+    <script src="/shiv.js" defer></script>
+    <script src="/container-images.js" defer></script>
+</body>
+</html>
